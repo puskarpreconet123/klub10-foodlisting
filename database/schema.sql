@@ -124,6 +124,15 @@ CREATE TABLE IF NOT EXISTS order_items (
 
 
 -- ============================================================
+-- SITE SETTINGS
+-- ============================================================
+CREATE TABLE IF NOT EXISTS site_settings (
+    setting_key VARCHAR(100) PRIMARY KEY,
+    setting_value TEXT DEFAULT NULL,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================================
 -- SEED DATA FOR TABLE: users
 -- ============================================================
 INSERT INTO users (id, name, email, password_hash, phone, address, role, created_at) VALUES (1, 'Admin', 'admin@klubb10.com', '$2y$12$65BrtFjMTAs1yptlvTi83.BG15.hZa4t39VI5W4Ivo7tXlVICc2ou', NULL, NULL, 'admin', '2026-06-20 06:34:08');

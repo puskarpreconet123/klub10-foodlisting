@@ -80,7 +80,7 @@ if (!empty($orderIds)) {
 
 <header class="site-header">
     <a href="<?= SITE_URL ?>/index.php" class="logo" aria-label="<?= SITE_NAME ?> Home">
-        <img src="<?= SITE_URL ?>/assets/images/logo-white.png" alt="<?= SITE_NAME ?> Logo">
+        <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= SITE_NAME ?> Logo">
     </a>
     <div class="header-right">
         <div class="user-menu">

@@ -3,7 +3,7 @@
     <div class="footer-grid">
         <div class="footer-col">
             <div class="footer-brand">
-                <img src="<?= SITE_URL ?>/assets/images/logo-white.png" alt="<?= SITE_NAME ?> Logo" class="footer-logo-img">
+                <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= SITE_NAME ?> Logo" class="footer-logo-img">
                 <div>
                     <div class="footer-brand-name"><?= SITE_FULL_NAME ?></div>
                     <div class="footer-tagline">Discover happiness.</div>

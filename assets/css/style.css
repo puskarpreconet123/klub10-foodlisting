@@ -132,7 +132,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Outfit', sans-serif; font-weight: 700; }
 }
 .hero-bg {
     position: absolute; inset: 0;
-    background: url('../images/hero-bg.png') center/cover no-repeat;
+    background: url('../images/hero-bg.jpg') center/cover no-repeat;
     opacity: .72;
 }
 /* Dark gradient overlay to improve text readability */

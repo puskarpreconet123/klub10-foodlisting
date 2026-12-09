@@ -27,7 +27,7 @@ $activeCoupons = $pdo->query("SELECT * FROM coupons WHERE active = 1 ORDER BY cr
 <!-- ─── Header ────────────────────────────────────────────── -->
 <header class="site-header">
     <a href="index.php" class="logo" aria-label="<?= SITE_NAME ?> Home">
-        <img src="<?= SITE_URL ?>/assets/images/logo-white.png" alt="<?= SITE_NAME ?> Logo">
+        <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= SITE_NAME ?> Logo">
     </a>
     <div class="header-right">
         <?php if ($user): ?>
@@ -48,11 +48,10 @@ $activeCoupons = $pdo->query("SELECT * FROM coupons WHERE active = 1 ORDER BY cr
 
 <!-- ─── Hero ──────────────────────────────────────────────── -->
 <section class="hero">
-    <div class="hero-bg"></div>
+    <div class="hero-bg" style="background-image: url('<?= escHtml(get_hero_bg()) ?>');"></div>
     <div class="hero-content">
-        <div class="hero-logo"><img src="<?= SITE_URL ?>/assets/images/logo-white.png" alt="<?= SITE_NAME ?> Logo"></div>
-        <h1 class="hero-title"><?= SITE_NAME ?></h1>
-        <p class="hero-official">Bar &amp; Sky Lounge · Gariahat, Kolkata</p>
+        <div class="hero-logo"><img src="<?= escHtml(get_site_logo()) ?>" alt="<?= SITE_NAME ?> Logo"></div>
+        <h1 class="hero-official">Bar &amp; Sky Lounge · Gariahat, Kolkata</h1>
         <p class="hero-subtitle">Every Table, a view like this... · Gourmet Food · Fresh Seafood · Curated Menus</p>
         <a href="#menu-sections" class="btn-hero" onclick="document.querySelector('.cat-nav-wrapper').scrollIntoView({behavior:'smooth'}); return false;">
             Order Online Now

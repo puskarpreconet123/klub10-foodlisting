@@ -64,3 +64,96 @@ function upload_image(array $file, string $prefix = 'item'): ?string {
     }
     return null;
 }
+
+function ensure_site_settings_table(PDO $pdo): void {
+    static $checked = false;
+    if ($checked) return;
+    $checked = true;
+    $pdo->exec("CREATE TABLE IF NOT EXISTS site_settings (
+        setting_key VARCHAR(100) PRIMARY KEY,
+        setting_value TEXT DEFAULT NULL,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )");
+}
+
+function get_site_setting(string $key, ?string $default = null): ?string {
+    global $pdo;
+    if (!isset($pdo) || !($pdo instanceof PDO)) {
+        return $default;
+    }
+    try {
+        ensure_site_settings_table($pdo);
+        $stmt = $pdo->prepare("SELECT setting_value FROM site_settings WHERE setting_key = ?");
+        $stmt->execute([$key]);
+        $val = $stmt->fetchColumn();
+        return ($val !== false && $val !== null && $val !== '') ? (string)$val : $default;
+    } catch (Throwable $e) {
+        return $default;
+    }
+}
+
+function set_site_setting(string $key, ?string $value): void {
+    global $pdo;
+    ensure_site_settings_table($pdo);
+    if ($value === null || $value === '') {
+        $stmt = $pdo->prepare("DELETE FROM site_settings WHERE setting_key = ?");
+        $stmt->execute([$key]);
+        return;
+    }
+    if (DB_CONNECTION === 'mysql') {
+        $stmt = $pdo->prepare("INSERT INTO site_settings (setting_key, setting_value, updated_at) VALUES (?, ?, CURRENT_TIMESTAMP) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value), updated_at = CURRENT_TIMESTAMP");
+        $stmt->execute([$key, $value]);
+    } else {
+        $stmt = $pdo->prepare("INSERT OR REPLACE INTO site_settings (setting_key, setting_value, updated_at) VALUES (?, ?, CURRENT_TIMESTAMP)");
+        $stmt->execute([$key, $value]);
+    }
+}
+
+function get_site_logo(): string {
+    $custom = get_site_setting('site_logo');
+    if ($custom) {
+        $diskPath = __DIR__ . '/../assets/images/brand/' . $custom;
+        if (is_file($diskPath)) {
+            return SITE_URL . '/assets/images/brand/' . rawurlencode($custom) . '?v=' . filemtime($diskPath);
+        }
+    }
+    return SITE_URL . '/assets/images/logo-white.png';
+}
+
+function get_hero_bg(): string {
+    $custom = get_site_setting('hero_bg');
+    if ($custom) {
+        $diskPath = __DIR__ . '/../assets/images/brand/' . $custom;
+        if (is_file($diskPath)) {
+            return SITE_URL . '/assets/images/brand/' . rawurlencode($custom) . '?v=' . filemtime($diskPath);
+        }
+    }
+    return SITE_URL . '/assets/images/hero-bg.jpg';
+}
+
+function upload_brand_image(array $file, string $prefix = 'logo'): ?string {
+    $allowed = [
+        'image/jpeg' => 'jpg',
+        'image/jpg'  => 'jpg',
+        'image/png'  => 'png',
+        'image/webp' => 'webp',
+        'image/svg+xml' => 'svg',
+    ];
+    $mime = $file['type'] ?? '';
+    if (!isset($allowed[$mime])) return null;
+    if (($file['size'] ?? 0) > 5 * 1024 * 1024) return null;
+
+    $brandDir = __DIR__ . '/../assets/images/brand/';
+    if (!is_dir($brandDir)) {
+        mkdir($brandDir, 0755, true);
+    }
+
+    $ext = $allowed[$mime];
+    $filename = $prefix . '_' . time() . '_' . rand(1000, 9999) . '.' . $ext;
+    $target = $brandDir . $filename;
+
+    if (move_uploaded_file($file['tmp_name'], $target)) {
+        return $filename;
+    }
+    return null;
+}

@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/auth_check.php';
 
 // If already logged in, redirect
@@ -34,7 +36,7 @@ $redirect_after = isset($_SESSION['checkout_redirect']) && $_SESSION['checkout_r
         <!-- Logo -->
         <div class="auth-logo">
             <div class="auth-logo-icon">
-                <img src="<?= SITE_URL ?>/assets/images/logo-white.png" alt="<?= SITE_NAME ?> Logo">
+                <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= SITE_NAME ?> Logo">
             </div>
             <h1><?= SITE_NAME ?></h1>
             <p class="auth-subtitle">

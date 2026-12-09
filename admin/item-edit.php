@@ -106,7 +106,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <aside class="admin-sidebar">
     <div class="sidebar-logo">
-        <img src="<?= SITE_URL ?>/assets/images/logo-white.png" alt="<?= SITE_NAME ?> Logo" class="sidebar-logo-img">
+        <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= SITE_NAME ?> Logo" class="sidebar-logo-img">
         <span class="sidebar-badge">Admin</span>
     </div>
     <nav class="sidebar-nav">
@@ -115,6 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <a href="<?= SITE_URL ?>/admin/menu.php" class="nav-link"><span class="nav-icon">🍽️</span> Menu Items</a>
         <a href="<?= SITE_URL ?>/admin/categories.php" class="nav-link"><span class="nav-icon">📁</span> Categories</a>
         <a href="<?= SITE_URL ?>/admin/coupons.php" class="nav-link"><span class="nav-icon">🏷</span> Coupons</a>
+        <a href="<?= SITE_URL ?>/admin/settings.php" class="nav-link"><span class="nav-icon">🎨</span> Branding &amp; Logo</a>
         <div class="nav-section-label">Actions</div>
         <a href="<?= SITE_URL ?>/admin/item-edit.php" class="nav-link active"><span class="nav-icon">➕</span> Add New Item</a>
         <a href="<?= SITE_URL ?>/index.php" class="nav-link" target="_blank"><span class="nav-icon">🌐</span> View Site</a>

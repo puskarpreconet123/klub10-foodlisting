@@ -32,7 +32,7 @@ $statusOptions = ['pending','received','preparing','out_for_delivery','delivered
 <!-- ─── Sidebar ─────────────────────────────────────────── -->
 <aside class="admin-sidebar">
     <div class="sidebar-logo">
-        <img src="<?= SITE_URL ?>/assets/images/logo-white.png" alt="<?= SITE_NAME ?> Logo" class="sidebar-logo-img">
+        <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= SITE_NAME ?> Logo" class="sidebar-logo-img">
         <span class="sidebar-badge">Admin</span>
     </div>
 
@@ -52,6 +52,9 @@ $statusOptions = ['pending','received','preparing','out_for_delivery','delivered
         </a>
         <a href="<?= SITE_URL ?>/admin/coupons.php" class="nav-link">
             <span class="nav-icon">🏷</span> Coupons
+        </a>
+        <a href="<?= SITE_URL ?>/admin/settings.php" class="nav-link">
+            <span class="nav-icon">🎨</span> Branding &amp; Logo
         </a>
         <div class="nav-section-label">Actions</div>
         <a href="<?= SITE_URL ?>/admin/item-edit.php" class="nav-link">
