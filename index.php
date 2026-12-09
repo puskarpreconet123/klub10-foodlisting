@@ -148,31 +148,7 @@ function copyCouponCode(code, element) {
             <!-- Loaded via JS -->
         </div>
 
-        <!-- ─── Site Footer ─────────────────────────────────────── -->
-        <footer class="site-footer">
-            <div class="footer-row">
-                <span class="footer-brand">
-                    <img src="<?= SITE_URL ?>/assets/images/logo-white.png" alt="<?= SITE_NAME ?> Logo" style="height: 26px; vertical-align: middle; margin-right: 8px;">
-                    <?= SITE_FULL_NAME ?>
-                </span>
-                <span class="footer-sep">|</span>
-                <span class="footer-address">No. 26, Banik Tower, Junction, Gol Park, Hindusthan Park, Gariahat, Kolkata, West Bengal 700029, India</span>
-            </div>
-            <div class="footer-row" style="margin-top: 10px; font-size: 0.82rem;">
-                <span>📞 <a href="tel:+918240437319" style="color:inherit;">+91 8240437319</a></span>
-                <span class="footer-sep">|</span>
-                <span>✉️ <a href="mailto:info@klubb10.com" style="color:inherit;">info@klubb10.com</a></span>
-                <span class="footer-sep">|</span>
-                <span>🕒 11:00 AM – 11:59 PM (Fri–Sat till 01:00 AM)</span>
-                <span class="footer-sep">|</span>
-                <a href="https://klubb10.com/" target="_blank" rel="noopener" style="color:var(--primary);">klubb10.com</a>
-                <span class="footer-sep">|</span>
-                <a href="https://klubb10.com/reserve-table" target="_blank" rel="noopener" style="color:inherit;">Reserve a Table</a>
-            </div>
-            <div class="footer-row" style="margin-top: 10px; font-size: 0.78rem; opacity: 0.8;">
-                <span class="footer-copy">Copyright &copy; <?= date('Y') ?> KLUBB 10 A Unit of KLUBB STORIES HOSPITALITY PVT. LTD. | All Rights Reserved.</span>
-            </div>
-        </footer>
+        <?php include __DIR__ . '/includes/footer.php'; ?>
 
     </main>
 
