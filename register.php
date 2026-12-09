@@ -28,7 +28,7 @@ $redirect_after = isset($_SESSION['checkout_redirect']) ? 'checkout' : '';
 
         <div class="auth-logo">
             <div class="auth-logo-icon">
-                <img src="<?= SITE_URL ?>/assets/images/logo.png" alt="<?= SITE_NAME ?> Logo">
+                <img src="<?= SITE_URL ?>/assets/images/logo-white.png" alt="<?= SITE_NAME ?> Logo">
             </div>
             <h1><?= SITE_NAME ?></h1>
             <p class="auth-subtitle">Create your account in seconds</p>

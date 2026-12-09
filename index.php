@@ -26,9 +26,8 @@ $activeCoupons = $pdo->query("SELECT * FROM coupons WHERE active = 1 ORDER BY cr
 
 <!-- ─── Header ────────────────────────────────────────────── -->
 <header class="site-header">
-    <a href="index.php" class="logo">
-        <img src="assets/images/logo.png" alt="<?= SITE_NAME ?> Logo">
-        <span><?= SITE_NAME ?></span>
+    <a href="index.php" class="logo" aria-label="<?= SITE_NAME ?> Home">
+        <img src="<?= SITE_URL ?>/assets/images/logo-white.png" alt="<?= SITE_NAME ?> Logo">
     </a>
     <div class="header-right">
         <?php if ($user): ?>

@@ -70,19 +70,21 @@ body::after {
     text-align: center; margin-bottom: 28px;
 }
 .auth-logo-icon {
-    width: 80px; height: 80px;
-    border-radius: 50%;
-    background: var(--white);
+    width: auto; height: auto;
+    border-radius: 14px;
+    background: var(--navy);
+    padding: 10px 22px;
     overflow: hidden;
     display: inline-flex; align-items: center; justify-content: center;
     margin-bottom: 12px;
     box-shadow: 0 8px 28px rgba(0,0,0,.2);
-    border: 3px solid var(--border);
+    border: 2px solid var(--border);
 }
 .auth-logo-icon img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
+    width: auto; height: 48px;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
 }
 .auth-logo h1 {
     font-family: 'Outfit', sans-serif;
