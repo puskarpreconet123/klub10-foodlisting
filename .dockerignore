@@ -1,0 +1,33 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Dev / Docs
+*.md
+!README.md
+
+# Environment secrets (never bake into image)
+.env
+.env.*
+.env.local
+
+# Node / package managers
+node_modules
+npm-debug.log
+yarn-error.log
+
+# Editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp
+.vscode
+.idea
+
+# Docker dev files (not needed inside container)
+docker-compose*.yml
+
+# Log files
+*.log

@@ -1,0 +1,47 @@
+# render.yaml — Render Blueprint
+# Deploy with: connect your GitHub repo to Render → New Blueprint
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: foodhouse-restaurant
+    env: docker
+    plan: free                    # Free tier
+    dockerfilePath: ./Dockerfile  # Dockerfile location
+    
+    # Health check path
+    healthCheckPath: /index.php
+
+    # Auto-deploy on push to main branch
+    autoDeploy: true
+
+    # Environment variables (set values in Render Dashboard)
+    envVars:
+      - key: SITE_URL
+        # Render provides this automatically via the service URL
+        # Set to your Render URL, e.g. https://foodhouse-restaurant.onrender.com
+        value: https://foodhouse-restaurant.onrender.com
+
+      - key: DB_HOST
+        sync: false   # Set this in Render Dashboard (your external MySQL host)
+
+      - key: DB_NAME
+        sync: false   # Set in Dashboard
+
+      - key: DB_USER
+        sync: false   # Set in Dashboard
+
+      - key: DB_PASS
+        sync: false   # Set in Dashboard (marked as secret)
+
+      - key: DB_PORT
+        value: "3306"
+
+      - key: STRIPE_PUBLIC_KEY
+        sync: false   # Set in Dashboard
+
+      - key: STRIPE_SECRET_KEY
+        sync: false   # Set in Dashboard (secret)
+
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false   # Set in Dashboard (secret)

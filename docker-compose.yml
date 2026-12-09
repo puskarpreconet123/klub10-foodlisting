@@ -1,0 +1,37 @@
+# docker-compose.yml — LOCAL DEVELOPMENT ONLY
+# NOT used on Render (Render only uses Dockerfile)
+#
+# Usage: docker compose up --build
+# Then visit: http://localhost:8080
+
+services:
+
+  # ─── Web App (PHP + Apache) ──────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: foodhouse_app
+    ports:
+      - "8080:80"
+    volumes:
+      # Live-reload your PHP files during development
+      - .:/var/www/html
+      # Keep uploaded images persistent across restarts
+      - foodhouse_uploads:/var/www/html/assets/images/menu
+    environment:
+      - DB_HOST=db
+      - DB_NAME=foodhouse
+      - DB_USER=foodhouse_user
+      - DB_PASS=foodhouse_pass
+      - DB_PORT=3306
+      - SITE_URL=http://localhost:8080
+      - STRIPE_PUBLIC_KEY=pk_test_REPLACE_ME
+      - STRIPE_SECRET_KEY=sk_test_REPLACE_ME
+      - STRIPE_WEBHOOK_SECRET=whsec_REPLACE_ME
+    restart: unless-stopped
+
+
+
+volumes:
+  foodhouse_uploads:
