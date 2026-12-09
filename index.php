@@ -50,7 +50,6 @@ $activeCoupons = $pdo->query("SELECT * FROM coupons WHERE active = 1 ORDER BY cr
 <section class="hero">
     <div class="hero-bg" style="background-image: url('<?= escHtml(get_hero_bg()) ?>');"></div>
     <div class="hero-content">
-        <div class="hero-logo"><img src="<?= escHtml(get_site_logo()) ?>" alt="<?= SITE_NAME ?> Logo"></div>
         <h1 class="hero-official">Bar &amp; Sky Lounge · Gariahat, Kolkata</h1>
         <p class="hero-subtitle">Every Table, a view like this... · Gourmet Food · Fresh Seafood · Curated Menus</p>
         <a href="#menu-sections" class="btn-hero" onclick="document.querySelector('.cat-nav-wrapper').scrollIntoView({behavior:'smooth'}); return false;">
