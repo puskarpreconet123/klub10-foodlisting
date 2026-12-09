@@ -1,5 +1,5 @@
 /* ============================================================
-   FoodHouse — Admin Panel Styles
+   KLUBB 10 — Admin Panel Styles
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
@@ -8,24 +8,24 @@
     --primary:       #F5A623;
     --primary-dark:  #D4891A;
     --primary-light: #FFF3D6;
-    --navy:          #1A1A2E;
-    --navy-light:    #2D2D44;
-    --sidebar-bg:    #0F0F1E;
+    --navy:          #111330;
+    --navy-light:    #1D214D;
+    --sidebar-bg:    #0D0F26;
     --text:          #1C1C1C;
     --text-muted:    #6B7280;
     --border:        #E5E7EB;
-    --bg:            #F4F6F9;
+    --bg:            #F6F7FB;
     --white:         #FFFFFF;
     --success:       #10B981;
     --warning:       #F59E0B;
     --danger:        #EF4444;
     --info:          #3B82F6;
     --sidebar-w:     260px;
-    --header-h:      64px;
+    --header-h:      68px;
     --transition:    .2s cubic-bezier(.4,0,.2,1);
-    --radius:        10px;
-    --radius-sm:     6px;
-    --card-shadow:   0 2px 12px rgba(0,0,0,.07);
+    --radius:        12px;
+    --radius-sm:     8px;
+    --card-shadow:   0 4px 18px rgba(17,19,48,.06);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -54,25 +54,23 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     transition: transform var(--transition);
 }
 .sidebar-logo {
-    padding: 24px 20px 20px;
-    border-bottom: 1px solid rgba(255,255,255,.07);
-    display: flex; align-items: center; gap: 12px;
+    padding: 20px 20px 18px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    display: flex; align-items: center; gap: 10px;
 }
-.sidebar-logo-icon {
-    width: 40px; height: 40px; border-radius: 10px;
-    background: var(--primary);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.3rem;
+.sidebar-logo-img {
+    height: 34px; width: auto;
+    max-width: 148px;
+    object-fit: contain;
+    display: block;
 }
-.sidebar-logo-text {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.1rem; font-weight: 700; color: var(--white);
-}
-.sidebar-logo-text span { color: var(--primary); }
 .sidebar-badge {
-    font-size: .6rem; font-weight: 700;
-    background: var(--primary); color: var(--navy);
-    padding: 1px 6px; border-radius: 999px;
+    font-size: .68rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .6px;
+    background: rgba(245,166,35,.16);
+    color: var(--primary);
+    border: 1px solid rgba(245,166,35,.35);
+    padding: 3px 9px; border-radius: 999px;
     margin-left: auto;
 }
 
@@ -93,9 +91,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .nav-link:hover { background: rgba(255,255,255,.07); color: var(--white); }
 .nav-link.active {
-    background: rgba(245,166,35,.15);
+    background: rgba(245,166,35,.14);
     color: var(--primary);
     font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--primary);
 }
 .nav-link .nav-icon { font-size: 1.1rem; width: 20px; text-align: center; }
 .nav-link .nav-badge {
@@ -111,6 +110,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .sidebar-user {
     display: flex; align-items: center; gap: 10px;
     padding: 10px 12px; border-radius: var(--radius-sm);
+    background: rgba(255,255,255,.04);
 }
 .sidebar-user-avatar {
     width: 36px; height: 36px; border-radius: 50%;
@@ -139,28 +139,31 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .admin-topbar {
     position: sticky; top: 0; z-index: 90;
-    background: var(--white);
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
     height: var(--header-h);
     display: flex; align-items: center;
     padding: 0 32px; gap: 16px;
-    box-shadow: 0 1px 4px rgba(0,0,0,.05);
+    box-shadow: 0 1px 6px rgba(17,19,48,.04);
 }
 .topbar-title {
     font-family: 'Outfit', sans-serif;
-    font-size: 1.2rem; font-weight: 700; color: var(--navy);
+    font-size: 1.25rem; font-weight: 800; color: var(--navy);
 }
 .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
 .topbar-btn {
-    padding: 8px 20px; border-radius: var(--radius);
-    font-size: .875rem; font-weight: 600;
+    padding: 9px 20px; border-radius: 999px;
+    font-size: .85rem; font-weight: 700;
     transition: var(--transition);
     display: flex; align-items: center; gap: 8px;
+    white-space: nowrap;
 }
 .btn-primary {
     background: var(--primary); color: var(--navy);
+    box-shadow: 0 2px 10px rgba(245,166,35,.28);
 }
-.btn-primary:hover { background: var(--primary-dark); }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
 .btn-secondary {
     border: 1.5px solid var(--border); color: var(--text-muted);
 }
@@ -299,16 +302,16 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 /* Action Buttons */
 .action-btn {
-    padding: 5px 10px; border-radius: var(--radius-sm);
+    padding: 6px 12px; border-radius: var(--radius-sm);
     font-size: .78rem; font-weight: 600;
     transition: var(--transition);
-    display: inline-flex; align-items: center; gap: 4px;
+    display: inline-flex; align-items: center; gap: 5px;
     white-space: nowrap;
 }
-.btn-edit   { color: var(--info); border: 1px solid var(--info); }
-.btn-edit:hover { background: var(--info); color: var(--white); }
-.btn-delete { color: var(--danger); border: 1px solid var(--danger); }
-.btn-delete:hover { background: var(--danger); color: var(--white); }
+.btn-edit   { color: var(--info); background: rgba(59,130,246,.08); border: 1px solid rgba(59,130,246,.28); }
+.btn-edit:hover { background: var(--info); color: var(--white); border-color: var(--info); }
+.btn-delete { color: var(--danger); background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.28); }
+.btn-delete:hover { background: var(--danger); color: var(--white); border-color: var(--danger); }
 
 /* Toggle Switch */
 .toggle-switch { position: relative; display: inline-block; width: 40px; height: 22px; }

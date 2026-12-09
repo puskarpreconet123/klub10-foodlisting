@@ -50,16 +50,15 @@ $categories = $pdo->query("SELECT c.*, COUNT(mi.id) as item_count FROM categorie
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Categories — Admin | <?= SITE_NAME ?></title>
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../assets/css/admin.css') ?>">
+    <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">
 </head>
 <body>
 <div class="admin-layout">
 
 <aside class="admin-sidebar">
     <div class="sidebar-logo">
-        <div class="sidebar-logo-icon" style="background: none;">
-            <img src="<?= SITE_URL ?>/assets/images/logo.png" alt="Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
-        </div>
-        <div class="sidebar-logo-text"><?= SITE_NAME ?> <span>Admin</span></div>
+        <img src="<?= SITE_URL ?>/assets/images/logo-white.png" alt="<?= SITE_NAME ?> Logo" class="sidebar-logo-img">
+        <span class="sidebar-badge">Admin</span>
     </div>
     <nav class="sidebar-nav">
         <div class="nav-section-label">Management</div>
