@@ -409,22 +409,25 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 /* Form Actions */
 .form-actions {
-    display: flex; align-items: center; gap: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding-top: 20px; border-top: 1px solid var(--border);
 }
 .btn-save {
-    padding: 12px 32px; border-radius: var(--radius);
+    padding: 12px 28px; border-radius: var(--radius);
     background: var(--primary); color: var(--navy);
-    font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700;
+    font-family: 'Outfit', sans-serif; font-size: .95rem; font-weight: 700;
     transition: var(--transition);
-    display: flex; align-items: center; gap: 8px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    white-space: nowrap;
 }
 .btn-save:hover { background: var(--primary-dark); transform: translateY(-1px); }
 .btn-cancel {
     padding: 12px 24px; border-radius: var(--radius);
     border: 1.5px solid var(--border); color: var(--text-muted);
-    font-size: .9rem; font-weight: 500;
+    font-size: .9rem; font-weight: 600;
     transition: var(--transition);
+    display: inline-flex; align-items: center; justify-content: center;
+    white-space: nowrap;
 }
 .btn-cancel:hover { border-color: var(--danger); color: var(--danger); }
 
@@ -482,4 +485,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     .table-card-header { padding: 16px; flex-direction: column; align-items: stretch; gap: 12px; }
     .table-filters { margin-left: 0; width: 100%; display: grid; grid-template-columns: 1fr; gap: 10px; }
     .filter-input, .filter-select { width: 100%; }
+    .form-card { padding: 18px 16px; }
+    .form-section-title { flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    .form-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
+    .btn-cancel, .btn-save { width: 100%; padding: 11px 12px; font-size: .88rem; }
 }

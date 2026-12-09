@@ -249,10 +249,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </div>
 
                         <div class="form-actions">
+                            <a href="<?= SITE_URL ?>/admin/menu.php" class="btn-cancel">Cancel</a>
                             <button type="submit" class="btn-save">
                                 <?= $isEdit ? '💾 Update Item' : '➕ Add Item' ?>
                             </button>
-                            <a href="<?= SITE_URL ?>/admin/menu.php" class="btn-cancel">Cancel</a>
                         </div>
                     </div>
                 </div>

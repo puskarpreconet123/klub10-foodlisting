@@ -89,13 +89,17 @@ function renderItemCard(item, cat) {
         ? `<div class="item-price"><span class="from">from </span>${CURRENCY}${parseFloat(item.sizes[0].price).toFixed(2)}</div>`
         : `<div class="item-price">${CURRENCY}${parseFloat(item.base_price).toFixed(2)}</div>`;
 
+    const sizeTagsHtml = (parseInt(item.has_sizes) === 1 && item.sizes?.length)
+        ? `<div class="item-tags">${item.sizes.map(s => `<span class="tag">${escHtml(s.label)}</span>`).join('')}</div>`
+        : '';
+
     return `
     <div class="item-card" data-item-id="${item.id}" data-cat-slug="${cat.slug}">
         ${imgHtml}
         <div class="item-info">
             <div class="item-name">${escHtml(item.name)}</div>
             ${item.description ? `<div class="item-desc">${escHtml(item.description)}</div>` : ''}
-            ${(parseInt(item.has_sizes) === 1 && item.sizes?.length) ? `<div class="item-tags"><span class="tag">Multiple sizes</span></div>` : ''}
+            ${sizeTagsHtml}
         </div>
         <div class="item-right">
             ${priceHtml}

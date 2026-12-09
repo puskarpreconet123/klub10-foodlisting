@@ -247,7 +247,7 @@ function copyCouponCode(code, element) {
 <!-- ─── Toast Container ────────────────────────────────────── -->
 <div class="toast-container" id="toast-container"></div>
 
-<script src="<?= SITE_URL ?>/assets/js/main.js"></script>
+<script src="<?= SITE_URL ?>/assets/js/main.js?v=<?= filemtime(__DIR__ . '/assets/js/main.js') ?>"></script>
 <script>
 function logoutUser() {
     fetch('<?= SITE_URL ?>/api/auth.php', {
