@@ -85,11 +85,11 @@ function place_order(): void {
         $pdo->beginTransaction();
 
         $stmt = $pdo->prepare("INSERT INTO orders 
-            (user_id, status, delivery_type, payment_method, payment_status, stripe_payment_intent, subtotal, delivery_fee, total, delivery_address, phone, notes, coupon_code, discount_amount)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
+            (user_id, status, delivery_type, payment_method, payment_status, subtotal, delivery_fee, total, delivery_address, phone, notes, coupon_code, discount_amount)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)");
         $stmt->execute([
             $user['id'], 'pending', $deliveryType, $paymentMethod,
-            $paymentStatus, $piId ?: null,
+            $paymentStatus,
             $subtotal, $deliveryFee, $total,
             $address, $phone, $notes,
             !empty($couponCode) ? $couponCode : null, $discountAmount

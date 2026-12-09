@@ -11,7 +11,7 @@ try {
 
     $pdo->exec($schema);
     echo "Database initialized successfully.\n";
-    echo "You can now log in with email: admin@foodhouse.com, password: admin123\n";
+    echo "You can now log in with email: admin@klubb10.com, password: admin123\n";
 
 } catch (PDOException $e) {
     echo "Error initializing database: " . $e->getMessage() . "\n";
