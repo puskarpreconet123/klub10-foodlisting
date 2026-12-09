@@ -81,9 +81,11 @@ function renderMenu(categories) {
 }
 
 function renderItemCard(item, cat) {
-    const imgHtml = item.image
-        ? `<img class="item-img" src="${SITE_URL}/assets/images/menu/${escHtml(item.image)}" alt="${escHtml(item.name)}" loading="lazy">`
-        : `<div class="item-img-placeholder">${cat.icon || '🍽️'}</div>`;
+    const defaultImg = `${SITE_URL}/assets/images/default-food.jpg`;
+    const imgSrc = item.image
+        ? `${SITE_URL}/assets/images/menu/${escHtml(item.image)}`
+        : defaultImg;
+    const imgHtml = `<img class="item-img" src="${imgSrc}" onerror="this.onerror=null;this.src='${defaultImg}';" alt="${escHtml(item.name)}" loading="lazy">`;
 
     const priceHtml = (parseInt(item.has_sizes) === 1 && item.sizes?.length)
         ? `<div class="item-price"><span class="from">from </span>${CURRENCY}${parseFloat(item.sizes[0].price).toFixed(2)}</div>`

@@ -89,12 +89,15 @@ $items = $pdo->query("
                         <?php else: foreach ($items as $item): ?>
                         <tr class="searchable-row">
                             <td>
-                                <?php if ($item['image']): ?>
-                                    <img src="<?= SITE_URL ?>/assets/images/menu/<?= escHtml($item['image']) ?>"
-                                         style="width:52px;height:42px;object-fit:cover;border-radius:6px;">
-                                <?php else: ?>
-                                    <div style="width:52px;height:42px;background:var(--bg);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🍽️</div>
-                                <?php endif; ?>
+                                <?php
+                                    $itemImgSrc = $item['image']
+                                        ? SITE_URL . '/assets/images/menu/' . escHtml($item['image'])
+                                        : SITE_URL . '/assets/images/default-food.jpg';
+                                ?>
+                                <img src="<?= $itemImgSrc ?>"
+                                     onerror="this.onerror=null;this.src='<?= SITE_URL ?>/assets/images/default-food.jpg';"
+                                     alt="<?= escHtml($item['name']) ?>"
+                                     style="width:52px;height:42px;object-fit:cover;border-radius:6px;">
                             </td>
                             <td><strong><?= escHtml($item['name']) ?></strong>
                                 <?php if ($item['description']): ?>
