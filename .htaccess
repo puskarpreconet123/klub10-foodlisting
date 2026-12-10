@@ -18,8 +18,8 @@ php_flag display_errors Off
     RewriteEngine On
 
     # Force HTTPS (uncomment on Render / production)
-    # RewriteCond %{HTTP:X-Forwarded-Proto} !https
-    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
     # Block direct access to includes
     RewriteRule ^includes/ - [F,L]

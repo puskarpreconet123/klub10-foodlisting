@@ -157,3 +157,22 @@ function upload_brand_image(array $file, string $prefix = 'logo'): ?string {
     }
     return null;
 }
+
+if (!defined('BOOTSTRAP_ICONS_CDN')) {
+    define('BOOTSTRAP_ICONS_CDN', 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
+}
+
+/**
+ * Render a category icon as a Bootstrap Icon when prefixed with `bi-`,
+ * or safely escape legacy emoji/text values from the database.
+ */
+function render_category_icon(string $icon): string {
+    $trimmed = trim($icon);
+    if ($trimmed === '') {
+        return '<i class="bi bi-egg-fried" aria-hidden="true"></i>';
+    }
+    if (preg_match('/^bi-[a-z0-9-]+$/i', $trimmed)) {
+        return '<i class="bi ' . strtolower($trimmed) . '" aria-hidden="true"></i>';
+    }
+    return escHtml($trimmed);
+}

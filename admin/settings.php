@@ -72,6 +72,7 @@ $hasCustomHero  = (bool)get_site_setting('hero_bg');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Branding &amp; Logo — Admin | <?= SITE_NAME ?></title>
+    <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../assets/css/admin.css') ?>">
     <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">
 </head>
@@ -85,14 +86,14 @@ $hasCustomHero  = (bool)get_site_setting('hero_bg');
     </div>
     <nav class="sidebar-nav">
         <div class="nav-section-label">Management</div>
-        <a href="<?= SITE_URL ?>/admin/index.php" class="nav-link"><span class="nav-icon">📋</span> Orders</a>
-        <a href="<?= SITE_URL ?>/admin/menu.php" class="nav-link"><span class="nav-icon">🍽️</span> Menu Items</a>
-        <a href="<?= SITE_URL ?>/admin/categories.php" class="nav-link"><span class="nav-icon">📁</span> Categories</a>
-        <a href="<?= SITE_URL ?>/admin/coupons.php" class="nav-link"><span class="nav-icon">🏷</span> Coupons</a>
-        <a href="<?= SITE_URL ?>/admin/settings.php" class="nav-link active"><span class="nav-icon">🎨</span> Branding &amp; Logo</a>
+        <a href="<?= SITE_URL ?>/admin/index.php" class="nav-link"><span class="nav-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span> Orders</a>
+        <a href="<?= SITE_URL ?>/admin/menu.php" class="nav-link"><span class="nav-icon"><i class="bi bi-egg-fried" aria-hidden="true"></i></span> Menu Items</a>
+        <a href="<?= SITE_URL ?>/admin/categories.php" class="nav-link"><span class="nav-icon"><i class="bi bi-folder" aria-hidden="true"></i></span> Categories</a>
+        <a href="<?= SITE_URL ?>/admin/coupons.php" class="nav-link"><span class="nav-icon"><i class="bi bi-tag" aria-hidden="true"></i></span> Coupons</a>
+        <a href="<?= SITE_URL ?>/admin/settings.php" class="nav-link active"><span class="nav-icon"><i class="bi bi-palette" aria-hidden="true"></i></span> Branding &amp; Logo</a>
         <div class="nav-section-label">Actions</div>
-        <a href="<?= SITE_URL ?>/admin/item-edit.php" class="nav-link"><span class="nav-icon">➕</span> Add New Item</a>
-        <a href="<?= SITE_URL ?>/index.php" class="nav-link" target="_blank"><span class="nav-icon">🌐</span> View Site</a>
+        <a href="<?= SITE_URL ?>/admin/item-edit.php" class="nav-link"><span class="nav-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span> Add New Item</a>
+        <a href="<?= SITE_URL ?>/index.php" class="nav-link" target="_blank"><span class="nav-icon"><i class="bi bi-globe" aria-hidden="true"></i></span> View Site</a>
     </nav>
     <div class="sidebar-footer">
         <div class="sidebar-user">
@@ -102,30 +103,30 @@ $hasCustomHero  = (bool)get_site_setting('hero_bg');
                 <div class="sidebar-user-role">Administrator</div>
             </div>
         </div>
-        <a href="<?= SITE_URL ?>/logout.php" class="sidebar-logout">🚪 Logout</a>
+        <a href="<?= SITE_URL ?>/logout.php" class="sidebar-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</a>
     </div>
 </aside>
 
 <main class="admin-main">
     <div class="admin-topbar">
-        <div class="topbar-title">🎨 Branding &amp; Logo</div>
+        <div class="topbar-title"><i class="bi bi-palette" aria-hidden="true"></i> Branding &amp; Logo</div>
         <div class="topbar-right">
-            <a href="<?= SITE_URL ?>/index.php" target="_blank" class="topbar-btn btn-secondary">🌐 View Site</a>
+            <a href="<?= SITE_URL ?>/index.php" target="_blank" class="topbar-btn btn-secondary"><i class="bi bi-globe" aria-hidden="true"></i> View Site</a>
         </div>
     </div>
 
     <div class="admin-content">
         <?php if ($successMsg): ?>
-            <div class="admin-alert success">✅ <?= escHtml($successMsg) ?></div>
+            <div class="admin-alert success"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> <?= escHtml($successMsg) ?></div>
         <?php endif; ?>
         <?php if ($errorMsg): ?>
-            <div class="admin-alert error">⚠️ <?= escHtml($errorMsg) ?></div>
+            <div class="admin-alert error"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i> <?= escHtml($errorMsg) ?></div>
         <?php endif; ?>
 
         <div class="form-grid-2">
             <!-- Site Logo Card -->
             <div class="form-card">
-                <div class="form-section-title">🏷️ Site Logo</div>
+                <div class="form-section-title"><i class="bi bi-tag" aria-hidden="true"></i> Site Logo</div>
                 <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:16px;">
                     Displayed in the site header, hero banner, footer, login/register pages, and admin sidebar.
                 </p>
@@ -144,21 +145,21 @@ $hasCustomHero  = (bool)get_site_setting('hero_bg');
                         <input type="file" id="site_logo" name="site_logo" accept="image/*" class="admin-input" required>
                     </div>
                     <div class="form-actions" style="justify-content:flex-start;">
-                        <button type="submit" class="btn-save">💾 Upload Logo</button>
+                        <button type="submit" class="btn-save"><i class="bi bi-floppy" aria-hidden="true"></i> Upload Logo</button>
                     </div>
                 </form>
 
                 <?php if ($hasCustomLogo): ?>
                 <form method="POST" style="margin-top:12px;">
                     <input type="hidden" name="action" value="reset_logo">
-                    <button type="submit" class="btn-cancel" onclick="return confirm('Reset site logo to default?')">↩ Reset to Default Logo</button>
+                    <button type="submit" class="btn-cancel" onclick="return confirm('Reset site logo to default?')"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset to Default Logo</button>
                 </form>
                 <?php endif; ?>
             </div>
 
             <!-- Hero Background Card -->
             <div class="form-card">
-                <div class="form-section-title">🖼 Hero Background</div>
+                <div class="form-section-title"><i class="bi bi-image" aria-hidden="true"></i> Hero Background</div>
                 <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:16px;">
                     Displayed as the full-width hero banner background on the storefront homepage.
                 </p>
@@ -177,14 +178,14 @@ $hasCustomHero  = (bool)get_site_setting('hero_bg');
                         <input type="file" id="hero_bg" name="hero_bg" accept="image/*" class="admin-input" required>
                     </div>
                     <div class="form-actions" style="justify-content:flex-start;">
-                        <button type="submit" class="btn-save">💾 Upload Background</button>
+                        <button type="submit" class="btn-save"><i class="bi bi-floppy" aria-hidden="true"></i> Upload Background</button>
                     </div>
                 </form>
 
                 <?php if ($hasCustomHero): ?>
                 <form method="POST" style="margin-top:12px;">
                     <input type="hidden" name="action" value="reset_hero">
-                    <button type="submit" class="btn-cancel" onclick="return confirm('Reset hero background to default?')">↩ Reset to Default Background</button>
+                    <button type="submit" class="btn-cancel" onclick="return confirm('Reset hero background to default?')"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset to Default Background</button>
                 </form>
                 <?php endif; ?>
             </div>

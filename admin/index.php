@@ -23,6 +23,7 @@ $statusOptions = ['pending','received','preparing','out_for_delivery','delivered
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin — Orders | <?= SITE_NAME ?></title>
+    <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../assets/css/admin.css') ?>">
     <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">
 </head>
@@ -39,29 +40,29 @@ $statusOptions = ['pending','received','preparing','out_for_delivery','delivered
     <nav class="sidebar-nav">
         <div class="nav-section-label">Management</div>
         <a href="<?= SITE_URL ?>/admin/index.php" class="nav-link active">
-            <span class="nav-icon">📋</span> Orders
+            <span class="nav-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span> Orders
             <?php if ($pendingOrders): ?>
                 <span class="nav-badge"><?= $pendingOrders ?></span>
             <?php endif; ?>
         </a>
         <a href="<?= SITE_URL ?>/admin/menu.php" class="nav-link">
-            <span class="nav-icon">🍽️</span> Menu Items
+            <span class="nav-icon"><i class="bi bi-egg-fried" aria-hidden="true"></i></span> Menu Items
         </a>
         <a href="<?= SITE_URL ?>/admin/categories.php" class="nav-link">
-            <span class="nav-icon">📁</span> Categories
+            <span class="nav-icon"><i class="bi bi-folder" aria-hidden="true"></i></span> Categories
         </a>
         <a href="<?= SITE_URL ?>/admin/coupons.php" class="nav-link">
-            <span class="nav-icon">🏷</span> Coupons
+            <span class="nav-icon"><i class="bi bi-tag" aria-hidden="true"></i></span> Coupons
         </a>
         <a href="<?= SITE_URL ?>/admin/settings.php" class="nav-link">
-            <span class="nav-icon">🎨</span> Branding &amp; Logo
+            <span class="nav-icon"><i class="bi bi-palette" aria-hidden="true"></i></span> Branding &amp; Logo
         </a>
         <div class="nav-section-label">Actions</div>
         <a href="<?= SITE_URL ?>/admin/item-edit.php" class="nav-link">
-            <span class="nav-icon">➕</span> Add New Item
+            <span class="nav-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span> Add New Item
         </a>
         <a href="<?= SITE_URL ?>/index.php" class="nav-link" target="_blank">
-            <span class="nav-icon">🌐</span> View Site
+            <span class="nav-icon"><i class="bi bi-globe" aria-hidden="true"></i></span> View Site
         </a>
     </nav>
 
@@ -73,14 +74,14 @@ $statusOptions = ['pending','received','preparing','out_for_delivery','delivered
                 <div class="sidebar-user-role">Administrator</div>
             </div>
         </div>
-        <a href="<?= SITE_URL ?>/logout.php" class="sidebar-logout">🚪 Logout</a>
+        <a href="<?= SITE_URL ?>/logout.php" class="sidebar-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</a>
     </div>
 </aside>
 
 <!-- ─── Main Content ─────────────────────────────────────── -->
 <main class="admin-main">
     <div class="admin-topbar">
-        <div class="topbar-title">📋 Orders Dashboard</div>
+        <div class="topbar-title"><i class="bi bi-clipboard-check" aria-hidden="true"></i> Orders Dashboard</div>
         <div class="topbar-right">
             <span style="font-size:.8rem;color:var(--text-muted);">
                 Last updated: <?= date('H:i') ?>
@@ -93,28 +94,28 @@ $statusOptions = ['pending','received','preparing','out_for_delivery','delivered
         <!-- Stats -->
         <div class="stats-grid">
             <div class="stat-card orders">
-                <div class="stat-icon">📦</div>
+                <div class="stat-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></div>
                 <div>
                     <div class="stat-value"><?= $totalOrders ?></div>
                     <div class="stat-label">Total Orders</div>
                 </div>
             </div>
             <div class="stat-card revenue">
-                <div class="stat-icon">💰</div>
+                <div class="stat-icon"><i class="bi bi-cash-coin" aria-hidden="true"></i></div>
                 <div>
                     <div class="stat-value"><?= APP_CURRENCY . number_format($totalRevenue, 0) ?></div>
                     <div class="stat-label">Total Revenue</div>
                 </div>
             </div>
             <div class="stat-card pending">
-                <div class="stat-icon">⏳</div>
+                <div class="stat-icon"><i class="bi bi-hourglass-split" aria-hidden="true"></i></div>
                 <div>
                     <div class="stat-value"><?= $pendingOrders ?></div>
                     <div class="stat-label">Active Orders</div>
                 </div>
             </div>
             <div class="stat-card items">
-                <div class="stat-icon">🍽️</div>
+                <div class="stat-icon"><i class="bi bi-egg-fried" aria-hidden="true"></i></div>
                 <div>
                     <div class="stat-value"><?= $totalItems ?></div>
                     <div class="stat-label">Menu Items</div>
@@ -166,9 +167,9 @@ $statusOptions = ['pending','received','preparing','out_for_delivery','delivered
                                  <?php endif; ?>
                              </td>
                             <td>
-                                <span class="payment-badge payment-cod">💵 COD</span>
+                                <span class="payment-badge payment-cod"><i class="bi bi-cash-stack" aria-hidden="true"></i> COD</span>
                             </td>
-                            <td><?= $o['delivery_type'] === 'delivery' ? '🚗' : '🏪' ?></td>
+                            <td><?= $o['delivery_type'] === 'delivery' ? '<i class="bi bi-truck" aria-hidden="true"></i>' : '<i class="bi bi-shop" aria-hidden="true"></i>' ?></td>
                             <td>
                                 <span class="status-badge <?= get_status_class($o['status']) ?>">
                                     <?= get_status_label($o['status']) ?>

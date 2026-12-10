@@ -25,23 +25,31 @@ $redirect_after = isset($_SESSION['checkout_redirect']) && $_SESSION['checkout_r
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login — <?= SITE_FULL_NAME ?></title>
     <meta name="description" content="Login to your <?= SITE_FULL_NAME ?> account to place orders.">
+    <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
+    <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/design-system.css?v=<?= filemtime(__DIR__ . '/assets/css/design-system.css') ?>">
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/auth.css?v=<?= filemtime(__DIR__ . '/assets/css/auth.css') ?>">
     <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">
 </head>
 <body>
 
 <div class="auth-container">
+    <a href="<?= SITE_URL ?>/index.php" class="auth-back-link">← Back to Menu</a>
     <div class="auth-card">
 
         <!-- Logo -->
         <div class="auth-logo">
             <div class="auth-logo-icon">
-                <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= SITE_NAME ?> Logo">
+                <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= escHtml(SITE_NAME) ?> Logo">
             </div>
-            <h1><?= SITE_NAME ?></h1>
+            <h1><?= escHtml(SITE_NAME) ?></h1>
             <p class="auth-subtitle">
-                <?= $redirect_after === 'checkout' ? 'Please login to continue checkout' : 'Welcome back! Sign in to your account' ?>
+                <?= $redirect_after === 'checkout' ? 'Please sign in to continue checkout' : 'Welcome back! Sign in to your account' ?>
             </p>
+        </div>
+
+        <div class="auth-switcher">
+            <a href="<?= SITE_URL ?>/login.php<?= $redirect_after === 'checkout' ? '?redirect=checkout' : '' ?>" class="auth-switch-tab active">Sign In</a>
+            <a href="<?= SITE_URL ?>/register.php<?= $redirect_after === 'checkout' ? '?redirect=checkout' : '' ?>" class="auth-switch-tab">Create Account</a>
         </div>
 
         <?php if ($redirect_after === 'checkout'): ?>
@@ -98,13 +106,6 @@ $redirect_after = isset($_SESSION['checkout_redirect']) && $_SESSION['checkout_r
             <a href="<?= SITE_URL ?>/register.php<?= $redirect_after === 'checkout' ? '?redirect=checkout' : '' ?>">Create one</a>
         </div>
 
-    </div>
-
-    <div class="back-link">
-        <a href="<?= SITE_URL ?>/index.php">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-            Back to Menu
-        </a>
     </div>
 </div>
 

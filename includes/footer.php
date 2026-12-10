@@ -1,11 +1,13 @@
 <!-- ─── Site Footer (KLUBB 10) ───────────────────────────── -->
-<footer class="site-footer">
+<footer class="site-footer" id="site-footer">
     <div class="footer-grid">
-        <div class="footer-col">
+        <div class="footer-col" id="about-section">
             <div class="footer-brand">
-                <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= SITE_NAME ?> Logo" class="footer-logo-img">
+                <span class="footer-logo-badge">
+                    <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= escHtml(SITE_NAME) ?> Logo" class="footer-logo-img">
+                </span>
                 <div>
-                    <div class="footer-brand-name"><?= SITE_FULL_NAME ?></div>
+                    <div class="footer-brand-name"><?= escHtml(SITE_FULL_NAME) ?></div>
                     <div class="footer-tagline">Discover happiness.</div>
                 </div>
             </div>
@@ -42,13 +44,13 @@
             </ul>
         </div>
 
-        <div class="footer-col">
+        <div class="footer-col" id="contact-section">
             <h4 class="footer-heading">Contact &amp; Reserve</h4>
-            <p class="footer-contact-item">📍 No. 26, Banik Tower, Junction, Gol Park, Hindusthan Park, Gariahat, Kolkata, West Bengal 700029, India</p>
-            <p class="footer-contact-item">📞 <a href="tel:+918240437319">+91 8240437319</a> · <a href="tel:+919830391144">+91 9830391144</a></p>
-            <p class="footer-contact-item">🎉 Corporate Event: <a href="tel:+916291301010">+91 6291301010</a></p>
-            <p class="footer-contact-item">✉️ <a href="mailto:info@klubb10.com">info@klubb10.com</a></p>
-            <p class="footer-contact-item">🕒 Sun–Thu: 11:00 AM – 11:59 PM · Fri–Sat: 11:00 AM – 01:00 AM</p>
+            <p class="footer-contact-item"><i class="bi bi-geo-alt" aria-hidden="true"></i> No. 26, Banik Tower, Junction, Gol Park, Hindusthan Park, Gariahat, Kolkata, West Bengal 700029, India</p>
+            <p class="footer-contact-item"><i class="bi bi-telephone" aria-hidden="true"></i> <a href="tel:+918240437319">+91 8240437319</a> · <a href="tel:+919830391144">+91 9830391144</a></p>
+            <p class="footer-contact-item"><i class="bi bi-calendar-event" aria-hidden="true"></i> Corporate Event: <a href="tel:+916291301010">+91 6291301010</a></p>
+            <p class="footer-contact-item"><i class="bi bi-envelope" aria-hidden="true"></i> <a href="mailto:info@klubb10.com">info@klubb10.com</a></p>
+            <p class="footer-contact-item"><i class="bi bi-clock" aria-hidden="true"></i> Sun–Thu: 11:00 AM – 11:59 PM · Fri–Sat: 11:00 AM – 01:00 AM</p>
             <a href="https://klubb10.com/reserve-table" target="_blank" rel="noopener" class="footer-reserve-btn">Reserve Now</a>
         </div>
     </div>

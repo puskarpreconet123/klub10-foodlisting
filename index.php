@@ -8,7 +8,7 @@ $user = is_logged_in() ? current_user() : null;
 $activeCoupons = $pdo->query("SELECT * FROM coupons WHERE active = 1 ORDER BY created_at DESC")->fetchAll();
 ?>
 <!DOCTYPE html>
-<html lang="en" 
+<html lang="en"
     data-site-url="<?= SITE_URL ?>"
     data-currency="<?= APP_CURRENCY ?>"
     data-logged-in="<?= is_logged_in() ? '1' : '0' ?>"
@@ -17,160 +17,150 @@ $activeCoupons = $pdo->query("SELECT * FROM coupons WHERE active = 1 ORDER BY cr
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= SITE_FULL_NAME ?> — Order Online</title>
-    <meta name="description" content="Welcome to <?= SITE_FULL_NAME ?>, a premier sky lounge in Gariahat, Kolkata, India. Enjoy gourmet food, fresh seafood, and chef-driven menus delivered fresh or ready for pickup.">
+    <title><?= escHtml(SITE_FULL_NAME) ?> — Order Online</title>
+    <meta name="description" content="Welcome to <?= escHtml(SITE_FULL_NAME) ?>, a premier sky lounge in Gariahat, Kolkata, India. Enjoy gourmet food, fresh seafood, and chef-driven menus delivered fresh or ready for pickup.">
+    <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
+    <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/design-system.css?v=<?= filemtime(__DIR__ . '/assets/css/design-system.css') ?>">
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>">
     <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">
 </head>
 <body>
 
-<!-- ─── Header ────────────────────────────────────────────── -->
-<header class="site-header">
-    <a href="index.php" class="logo" aria-label="<?= SITE_NAME ?> Home">
-        <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= SITE_NAME ?> Logo">
-    </a>
-    <div class="header-right">
-        <?php if ($user): ?>
-            <div class="user-menu">
-                <?php if ($user['role'] === 'admin'): ?>
-                    <a href="<?= SITE_URL ?>/admin/" class="btn-header btn-register">⚙ Admin</a>
-                <?php endif; ?>
-                <a href="<?= SITE_URL ?>/my-orders.php" class="btn-header btn-orders">📦 <span class="btn-text">My Orders</span></a>
-                <span class="user-name">👤 <span class="user-name-text"><?= escHtml($user['name']) ?></span></span>
-                <button class="btn-logout" onclick="logoutUser()">Logout</button>
+<?php
+$headerOptions = ['user' => $user];
+include __DIR__ . '/includes/header.php';
+?>
+
+<!-- ─── Storefront Hero ─────────────────────────────────────── -->
+<section class="hero-shell" id="hero-top">
+    <div class="hero-banner">
+        <div class="hero-bg-media" style="background-image: url('<?= escHtml(get_hero_bg()) ?>');" role="img" aria-label="<?= escHtml(SITE_FULL_NAME) ?> rooftop dining ambiance"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-inner k10-container">
+            <div class="hero-content">
+                <p class="hero-welcome k10-script">Welcome to</p>
+                <h1 class="hero-brand k10-display">
+                    KLUBB <span class="hero-brand-num">10</span>
+                </h1>
+                <p class="hero-subtitle">A Premium Dining Experience</p>
+                <p class="hero-desc">
+                    Delicious gourmet food, fresh seafood, and chef-driven menus from <?= escHtml(SITE_FULL_NAME) ?> in Gariahat, Kolkata — delivered fresh or ready for pickup.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#menu-sections" class="k10-btn k10-btn--gold k10-btn--lg hero-cta">
+                        Order Online Now <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <span class="hero-rating-pill">
+                        <i class="bi bi-star-fill" aria-hidden="true"></i>
+                        4.9 (35k+) · <?= escHtml(DELIVERY_TIME) ?>
+                    </span>
+                </div>
             </div>
-        <?php else: ?>
-            <a href="<?= SITE_URL ?>/login.php" class="btn-header btn-login">Login</a>
-            <a href="<?= SITE_URL ?>/register.php" class="btn-header btn-register">Sign Up</a>
+
+            <div class="hero-mood-accent" aria-hidden="true">
+                <span>Good Food</span>
+                <span>Good Mood</span>
+            </div>
+        </div>
+
+        <div class="hero-wave" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-highlights-wrap k10-container" id="hero-offers-wrap">
+        <div class="hero-highlights">
+            <div class="hero-highlight-item">
+                <span class="hero-highlight-icon"><i class="bi bi-award" aria-hidden="true"></i></span>
+                <div>
+                    <strong>Fresh Food</strong>
+                    <span>Prepared fresh to order</span>
+                </div>
+            </div>
+            <div class="hero-highlight-item">
+                <span class="hero-highlight-icon"><i class="bi bi-scooter" aria-hidden="true"></i></span>
+                <div>
+                    <strong>Fast Delivery</strong>
+                    <span><?= escHtml(DELIVERY_TIME) ?> · Free above <?= format_price(FREE_DELIVERY_ABOVE) ?></span>
+                </div>
+            </div>
+            <div class="hero-highlight-item">
+                <span class="hero-highlight-icon"><i class="bi bi-star-fill" aria-hidden="true"></i></span>
+                <div>
+                    <strong>Premium Restaurant</strong>
+                    <span>Sky Lounge · Min. <?= format_price(MIN_ORDER) ?></span>
+                </div>
+            </div>
+        </div>
+
+        <?php if (!empty($activeCoupons)): ?>
+        <div class="hero-coupons" id="hero-offers">
+            <?php foreach ($activeCoupons as $coupon): ?>
+                <div class="coupon-chip" onclick="copyCouponCode('<?= escHtml($coupon['code']) ?>', this)" role="button" tabindex="0">
+                    <div class="coupon-chip-val">
+                        <?= $coupon['type'] === 'percent' ? intval($coupon['value']) . '%' : format_price($coupon['value']) ?> OFF
+                    </div>
+                    <div class="coupon-chip-meta">
+                        <span class="coupon-chip-code"><?= escHtml($coupon['code']) ?></span>
+                        <span class="coupon-chip-min">Min. <?= format_price($coupon['min_order']) ?></span>
+                    </div>
+                    <span class="coupon-card-copy-badge">Copy</span>
+                </div>
+            <?php endforeach; ?>
+        </div>
         <?php endif; ?>
     </div>
-</header>
-
-<!-- ─── Hero ──────────────────────────────────────────────── -->
-<section class="hero">
-    <div class="hero-bg" style="background-image: url('<?= escHtml(get_hero_bg()) ?>');"></div>
-    <div class="hero-content">
-        <h1 class="hero-official">Bar &amp; Sky Lounge · Gariahat, Kolkata</h1>
-        <p class="hero-subtitle">Every Table, a view like this... · Gourmet Food · Fresh Seafood · Curated Menus</p>
-        <a href="#menu-sections" class="btn-hero" onclick="document.querySelector('.cat-nav-wrapper').scrollIntoView({behavior:'smooth'}); return false;">
-            Order Online Now
-        </a>
-    </div>
 </section>
-
-<!-- ─── Info Bar ──────────────────────────────────────────── -->
-<div class="info-bar">
-    <div class="info-item">⭐ 4.9 <span style="color:#6B7280">(35k+ guests)</span></div>
-    <div class="info-item">🏷 Min. order: <?= format_price(MIN_ORDER) ?></div>
-    <div class="info-item">⏱ <?= DELIVERY_TIME ?></div>
-    <div class="badge-open">Open Now</div>
-    <div class="info-item" style="margin-left:auto;font-size:.8rem;color:#F5A623;">
-        🚗 Free delivery above <?= format_price(FREE_DELIVERY_ABOVE) ?>
-    </div>
-</div>
-
-<?php if (!empty($activeCoupons)): ?>
-<!-- ─── Coupon Banner ─────────────────────────────────────── -->
-<div class="coupons-banner-section">
-    <div class="coupons-banner-title">
-        <span>🏷️</span> Special Offers & Coupons <small>(Click card to copy code)</small>
-    </div>
-    <div class="coupons-slider">
-        <?php foreach ($activeCoupons as $coupon): ?>
-            <div class="coupon-banner-card" onclick="copyCouponCode('<?= escHtml($coupon['code']) ?>', this)">
-                <div class="coupon-card-value">
-                    <?= $coupon['type'] === 'percent' ? intval($coupon['value']) . '%' : format_price($coupon['value']) ?> OFF
-                </div>
-                <div class="coupon-card-details">
-                    <div class="coupon-card-code"><?= escHtml($coupon['code']) ?></div>
-                    <div class="coupon-card-min">Min. order: <?= format_price($coupon['min_order']) ?></div>
-                </div>
-                <div class="coupon-card-copy-badge">Copy</div>
-            </div>
-        <?php endforeach; ?>
-    </div>
-</div>
-<script>
-function copyCouponCode(code, element) {
-    if (!navigator.clipboard) {
-        const input = document.createElement('input');
-        input.value = code;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        document.body.removeChild(input);
-    } else {
-        navigator.clipboard.writeText(code);
-    }
-    
-    const badge = element.querySelector('.coupon-card-copy-badge');
-    const originalText = badge.textContent;
-    badge.textContent = 'Copied! ✓';
-    badge.classList.add('copied');
-    element.classList.add('copied-card');
-    
-    if (typeof showToast === 'function') {
-        showToast('Coupon code "' + code + '" copied to clipboard!', 'success');
-    }
-    
-    setTimeout(() => {
-        badge.textContent = originalText;
-        badge.classList.remove('copied');
-        element.classList.remove('copied-card');
-    }, 2000);
-}
-</script>
-<?php endif; ?>
 
 <!-- ─── Main Layout ────────────────────────────────────────── -->
 <div class="main-container">
 
     <!-- ─── Menu Area ─────────────────────────────────────── -->
     <main class="menu-area">
-
-        <!-- Category Nav Panel Wrapper -->
         <div class="cat-nav-wrapper">
             <div class="search-bar">
-                <span class="search-icon">🔍</span>
-                <input type="search" id="search-input" class="search-input" placeholder="Search dishes...">
+                <span class="search-icon"><i class="bi bi-search" aria-hidden="true"></i></span>
+                <input type="search" id="search-input" class="search-input" placeholder="Search dishes, seafood, biryani, desserts...">
             </div>
-            <div class="cat-nav-divider"></div>
             <nav class="cat-nav" id="cat-nav" aria-label="Food categories">
                 <!-- Built by JS -->
             </nav>
         </div>
 
-        <!-- Menu Sections -->
         <div id="menu-sections">
             <!-- Loaded via JS -->
         </div>
-
-        <?php include __DIR__ . '/includes/footer.php'; ?>
-
     </main>
 
     <!-- ─── Cart Sidebar ──────────────────────────────────── -->
     <aside class="cart-sidebar">
         <div class="cart-header">
             <div class="cart-title">
-                🛒 Your Cart
-                <span class="cart-count-badge" id="cart-count-badge">0</span>
-                <button class="cart-close-mobile" id="cart-close-mobile" aria-label="Close Cart">✕</button>
+                <span><i class="bi bi-cart3" aria-hidden="true"></i> Your Cart <span class="cart-count-badge" id="cart-count-badge">0</span></span>
+                <button type="button" class="cart-close-mobile" id="cart-close-mobile" aria-label="Close Cart"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
             </div>
             <div class="delivery-toggle">
-                <button class="delivery-btn active" data-type="delivery">🚗 Delivery</button>
-                <button class="delivery-btn" data-type="pickup">🏪 Pickup</button>
+                <button type="button" class="delivery-btn active" data-type="delivery"><i class="bi bi-truck" aria-hidden="true"></i> Delivery</button>
+                <button type="button" class="delivery-btn" data-type="pickup"><i class="bi bi-shop" aria-hidden="true"></i> Pickup</button>
             </div>
-            <div class="discount-badge">📦 Free delivery above <?= format_price(FREE_DELIVERY_ABOVE) ?></div>
+            <div class="free-delivery-box">
+                <div class="free-delivery-row">
+                    <span id="free-delivery-text">Add <?= format_price(FREE_DELIVERY_ABOVE) ?> for free delivery</span>
+                    <span class="threshold"><?= format_price(FREE_DELIVERY_ABOVE) ?></span>
+                </div>
+                <div class="free-delivery-track">
+                    <div class="free-delivery-fill" id="free-delivery-fill"></div>
+                </div>
+            </div>
         </div>
 
-        <div class="cart-items" id="cart-items">
-        </div>
+        <div class="cart-items" id="cart-items"></div>
 
-        <div id="cart-empty" class="cart-items">
+        <div id="cart-empty" class="cart-empty-wrap">
             <div class="cart-empty">
-                <div class="cart-empty-icon">🛒</div>
-                <p class="cart-empty-text">Your cart is empty.<br>Add some delicious items!</p>
+                <div class="cart-empty-icon"><i class="bi bi-bag" aria-hidden="true"></i></div>
+                <p class="cart-empty-title">Your cart is empty</p>
+                <p class="cart-empty-text">Add dishes from the menu to get started.</p>
             </div>
         </div>
 
@@ -190,31 +180,57 @@ function copyCouponCode(code, element) {
                 </div>
             </div>
 
-            <button class="btn-checkout" id="btn-checkout" onclick="proceedToCheckout()">
-                🛍 Go to Checkout
+            <button type="button" class="btn-checkout" id="btn-checkout" onclick="proceedToCheckout()">
+                Proceed to Checkout →
             </button>
 
             <div class="payment-icons">
-                <div class="payment-icon">💵 COD</div>
-                <div class="payment-icon">🇮🇳 INR (<?= APP_CURRENCY ?>)</div>
+                <span class="payment-icon"><i class="bi bi-cash-stack" aria-hidden="true"></i> Cash on Delivery</span>
+                <span class="payment-icon"><i class="bi bi-currency-rupee" aria-hidden="true"></i> INR (<?= APP_CURRENCY ?>)</span>
             </div>
         </div>
     </aside>
 
 </div><!-- /.main-container -->
 
-<!-- ─── Floating Cart (Mobile) ────────────────────────────── -->
-<button class="floating-cart" id="floating-cart" aria-label="View Cart">
-    🛒
+<?php include __DIR__ . '/includes/footer.php'; ?>
+
+<!-- ─── Mobile Cart Backdrop & Floating Button ─────────────── -->
+<div class="cart-backdrop" id="cart-backdrop"></div>
+<button type="button" class="floating-cart" id="floating-cart" aria-label="View Cart">
     <span class="fc-badge" id="floating-badge">0</span>
+    <span class="fc-label">View Cart</span>
+    <span class="fc-total" id="fc-total"></span>
 </button>
+
+<!-- ─── Mobile Bottom Navigation ────────────────────────────── -->
+<nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="<?= SITE_URL ?>/index.php" class="mobile-bottom-link active">
+        <i class="bi bi-house-door-fill" aria-hidden="true"></i>
+        <span>Home</span>
+    </a>
+    <button type="button" class="mobile-bottom-link" id="bottom-cart-btn" aria-label="Open Cart">
+        <span class="mobile-bottom-icon-wrap">
+            <i class="bi bi-cart3" aria-hidden="true"></i>
+            <span class="mobile-bottom-badge" id="bottom-cart-badge">0</span>
+        </span>
+        <span>Cart</span>
+    </button>
+    <a href="<?= $user ? SITE_URL . '/my-orders.php' : SITE_URL . '/login.php' ?>" class="mobile-bottom-link">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span><?= $user ? 'Orders' : 'Account' ?></span>
+    </a>
+</nav>
 
 <!-- ─── Item Modal ─────────────────────────────────────────── -->
 <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
     <div class="modal-box" id="item-modal">
+        <div class="modal-media" id="modal-media">
+            <img id="modal-img" src="" alt="">
+            <button type="button" class="modal-close modal-close--float" onclick="closeModal()" aria-label="Close">✕</button>
+        </div>
         <div class="modal-header">
             <h2 class="modal-title" id="modal-title">Item Name</h2>
-            <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
         </div>
 
         <div class="modal-body">
@@ -231,11 +247,11 @@ function copyCouponCode(code, element) {
 
         <div class="modal-footer">
             <div class="qty-stepper">
-                <button class="qty-btn" onclick="changeQty(-1)" aria-label="Decrease">−</button>
+                <button type="button" class="qty-btn" onclick="changeQty(-1)" aria-label="Decrease">−</button>
                 <span class="qty-val" id="modal-qty">1</span>
-                <button class="qty-btn" onclick="changeQty(1)" aria-label="Increase">+</button>
+                <button type="button" class="qty-btn" onclick="changeQty(1)" aria-label="Increase">+</button>
             </div>
-            <button class="btn-add-cart" id="btn-add-cart" onclick="addToCartFromModal()">
+            <button type="button" class="btn-add-cart" id="btn-add-cart" onclick="addToCartFromModal()">
                 Add to Cart
             </button>
         </div>
@@ -247,14 +263,31 @@ function copyCouponCode(code, element) {
 
 <script src="<?= SITE_URL ?>/assets/js/main.js?v=<?= filemtime(__DIR__ . '/assets/js/main.js') ?>"></script>
 <script>
-function logoutUser() {
-    fetch('<?= SITE_URL ?>/api/auth.php', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-        body: 'action=logout'
-    }).then(r => r.json()).then(d => {
-        if (d.success) window.location.href = d.redirect;
-    });
+function copyCouponCode(code, element) {
+    const fallbackCopy = () => {
+        const input = document.createElement('input');
+        input.value = code;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+    };
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        fallbackCopy();
+    } else {
+        navigator.clipboard.writeText(code).catch(fallbackCopy);
+    }
+    const badge = element.querySelector('.coupon-card-copy-badge');
+    const originalText = badge.textContent;
+    badge.textContent = 'Copied! ✓';
+    badge.classList.add('copied');
+    if (typeof showToast === 'function') {
+        showToast('Coupon code "' + code + '" copied to clipboard!', 'success');
+    }
+    setTimeout(() => {
+        badge.textContent = originalText;
+        badge.classList.remove('copied');
+    }, 2000);
 }
 </script>
 </body>

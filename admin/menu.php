@@ -19,6 +19,7 @@ $items = $pdo->query("
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menu Items — Admin | <?= SITE_NAME ?></title>
+    <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../assets/css/admin.css') ?>">
     <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">
 </head>
@@ -32,14 +33,14 @@ $items = $pdo->query("
     </div>
     <nav class="sidebar-nav">
         <div class="nav-section-label">Management</div>
-        <a href="<?= SITE_URL ?>/admin/index.php" class="nav-link"><span class="nav-icon">📋</span> Orders</a>
-        <a href="<?= SITE_URL ?>/admin/menu.php" class="nav-link active"><span class="nav-icon">🍽️</span> Menu Items</a>
-        <a href="<?= SITE_URL ?>/admin/categories.php" class="nav-link"><span class="nav-icon">📁</span> Categories</a>
-        <a href="<?= SITE_URL ?>/admin/coupons.php" class="nav-link"><span class="nav-icon">🏷</span> Coupons</a>
-        <a href="<?= SITE_URL ?>/admin/settings.php" class="nav-link"><span class="nav-icon">🎨</span> Branding &amp; Logo</a>
+        <a href="<?= SITE_URL ?>/admin/index.php" class="nav-link"><span class="nav-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span> Orders</a>
+        <a href="<?= SITE_URL ?>/admin/menu.php" class="nav-link active"><span class="nav-icon"><i class="bi bi-egg-fried" aria-hidden="true"></i></span> Menu Items</a>
+        <a href="<?= SITE_URL ?>/admin/categories.php" class="nav-link"><span class="nav-icon"><i class="bi bi-folder" aria-hidden="true"></i></span> Categories</a>
+        <a href="<?= SITE_URL ?>/admin/coupons.php" class="nav-link"><span class="nav-icon"><i class="bi bi-tag" aria-hidden="true"></i></span> Coupons</a>
+        <a href="<?= SITE_URL ?>/admin/settings.php" class="nav-link"><span class="nav-icon"><i class="bi bi-palette" aria-hidden="true"></i></span> Branding &amp; Logo</a>
         <div class="nav-section-label">Actions</div>
-        <a href="<?= SITE_URL ?>/admin/item-edit.php" class="nav-link"><span class="nav-icon">➕</span> Add New Item</a>
-        <a href="<?= SITE_URL ?>/index.php" class="nav-link" target="_blank"><span class="nav-icon">🌐</span> View Site</a>
+        <a href="<?= SITE_URL ?>/admin/item-edit.php" class="nav-link"><span class="nav-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span> Add New Item</a>
+        <a href="<?= SITE_URL ?>/index.php" class="nav-link" target="_blank"><span class="nav-icon"><i class="bi bi-globe" aria-hidden="true"></i></span> View Site</a>
     </nav>
     <div class="sidebar-footer">
         <div class="sidebar-user">
@@ -49,13 +50,13 @@ $items = $pdo->query("
                 <div class="sidebar-user-role">Administrator</div>
             </div>
         </div>
-        <a href="<?= SITE_URL ?>/logout.php" class="sidebar-logout">🚪 Logout</a>
+        <a href="<?= SITE_URL ?>/logout.php" class="sidebar-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</a>
     </div>
 </aside>
 
 <main class="admin-main">
     <div class="admin-topbar">
-        <div class="topbar-title">🍽️ Menu Items</div>
+        <div class="topbar-title"><i class="bi bi-egg-fried" aria-hidden="true"></i> Menu Items</div>
         <div class="topbar-right">
             <a href="<?= SITE_URL ?>/admin/item-edit.php" class="topbar-btn btn-primary">+ Add New Item</a>
         </div>
@@ -116,8 +117,8 @@ $items = $pdo->query("
                                 </label>
                             </td>
                             <td>
-                                <a href="<?= SITE_URL ?>/admin/item-edit.php?id=<?= $item['id'] ?>" class="action-btn btn-edit">Edit ✎</a>
-                                <button class="action-btn btn-delete btn-delete-item" data-item-id="<?= $item['id'] ?>" style="margin-left:4px;">🗑 Del</button>
+                                <a href="<?= SITE_URL ?>/admin/item-edit.php?id=<?= $item['id'] ?>" class="action-btn btn-edit"><i class="bi bi-pencil" aria-hidden="true"></i> Edit</a>
+                                <button class="action-btn btn-delete btn-delete-item" data-item-id="<?= $item['id'] ?>" style="margin-left:4px;"><i class="bi bi-trash" aria-hidden="true"></i> Del</button>
                             </td>
                         </tr>
                         <?php endforeach; endif; ?>

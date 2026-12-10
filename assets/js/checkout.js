@@ -44,14 +44,30 @@ function renderOrderSummary() {
     updateTotals();
 }
 
-let deliveryType = 'delivery';
+let deliveryType = sessionStorage.getItem('fh_delivery_type') || 'delivery';
+
+function syncCheckoutDeliveryUI() {
+    document.querySelectorAll('.checkout-delivery-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.type === deliveryType);
+    });
+    const addrGroup = document.getElementById('address-group');
+    const addrInput = document.getElementById('address');
+    if (addrGroup) {
+        addrGroup.style.display = deliveryType === 'pickup' ? 'none' : '';
+    }
+    if (addrInput) {
+        addrInput.required = deliveryType !== 'pickup';
+    }
+}
 
 function setupDeliveryToggle() {
+    syncCheckoutDeliveryUI();
+    updateTotals();
     document.querySelectorAll('.checkout-delivery-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             deliveryType = btn.dataset.type;
-            document.querySelectorAll('.checkout-delivery-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            sessionStorage.setItem('fh_delivery_type', deliveryType);
+            syncCheckoutDeliveryUI();
             updateTotals();
         });
     });
@@ -109,8 +125,10 @@ async function submitOrder() {
     const phone   = form.querySelector('#phone').value.trim();
     const notes   = form.querySelector('#notes').value.trim();
 
-    if (!address || !phone) {
-        showError('Please fill in your delivery address and phone number.');
+    if (!phone || (deliveryType === 'delivery' && !address)) {
+        showError(deliveryType === 'pickup'
+            ? 'Please fill in your phone number.'
+            : 'Please fill in your delivery address and phone number.');
         btn.disabled = false;
         btn.classList.remove('loading');
         return;

@@ -1,0 +1,286 @@
+<?php
+/**
+ * Shared customer-facing sticky deep-burgundy header.
+ *
+ * Optional $headerOptions:
+ *   - minimal (bool): Minimal distraction-free header (used on checkout.php)
+ *   - user (array|null): Logged-in user row from current_user()
+ */
+$opts = $headerOptions ?? [];
+$minimal = !empty($opts['minimal']);
+$headerUser = $opts['user'] ?? (isset($user) ? $user : null);
+$currentPage = basename($_SERVER['PHP_SELF'] ?? 'index.php');
+$isHome = ($currentPage === 'index.php');
+?>
+<header class="site-header<?= $minimal ? ' site-header--minimal' : '' ?>" id="site-header">
+    <div class="header-inner k10-container">
+        <a href="<?= SITE_URL ?>/index.php" class="logo" aria-label="<?= escHtml(SITE_NAME) ?> Home">
+            <span class="logo-badge">
+                <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= escHtml(SITE_NAME) ?> Logo">
+            </span>
+            <span class="logo-meta">
+                <strong class="logo-title"><?= escHtml(SITE_NAME) ?></strong>
+                <small class="logo-subtitle">Bar &amp; Sky Lounge</small>
+            </span>
+        </a>
+
+        <?php if (!$minimal): ?>
+        <nav class="header-nav" aria-label="Main navigation">
+            <a href="<?= SITE_URL ?>/index.php#hero-top" class="header-nav-link<?= $isHome ? ' active' : '' ?>" data-nav="home">Home</a>
+            <a href="<?= SITE_URL ?>/index.php#hero-offers" class="header-nav-link" data-nav="offers">Offers</a>
+
+            <div class="nav-dropdown" id="header-menu-dropdown-wrap">
+                <a href="<?= SITE_URL ?>/index.php#menu-sections" class="header-nav-link nav-dropdown-trigger" data-nav="menu" aria-haspopup="true" aria-expanded="false">
+                    Menu <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                </a>
+                <div class="nav-dropdown-menu" id="header-menu-dropdown" role="menu">
+                    <a href="<?= SITE_URL ?>/index.php#menu-sections" class="nav-dropdown-item" role="menuitem">
+                        <i class="bi bi-grid" aria-hidden="true"></i> All Menu Items
+                    </a>
+                </div>
+            </div>
+        
+            <a href="<?= SITE_URL ?>/index.php#contact-section" class="header-nav-link" data-nav="contact">Contact</a>
+        </nav>
+
+        <div class="header-search-wrap">
+            <div class="k10-search header-search">
+                <span class="k10-search__icon"><i class="bi bi-search" aria-hidden="true"></i></span>
+                <input type="search" id="header-search-input" class="k10-search__input" placeholder="Search dishes..." aria-label="Search dishes">
+            </div>
+        </div>
+        <?php endif; ?>
+
+        <div class="header-right">
+            <?php if ($minimal): ?>
+                <a href="<?= SITE_URL ?>/index.php" class="k10-btn k10-btn--ghost k10-btn--sm">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Menu
+                </a>
+            <?php else: ?>
+                <button type="button" class="header-cart-btn" id="header-cart-btn" aria-label="View Cart">
+                    <i class="bi bi-cart3" aria-hidden="true"></i>
+                    <span class="header-cart-badge" id="header-cart-badge">0</span>
+                </button>
+
+                <?php if ($headerUser): ?>
+                    <div class="user-menu">
+                        <?php if (($headerUser['role'] ?? '') === 'admin'): ?>
+                            <a href="<?= SITE_URL ?>/admin/" class="btn-header btn-ghost" title="Admin Panel">
+                                <i class="bi bi-gear" aria-hidden="true"></i> <span class="btn-text">Admin</span>
+                            </a>
+                        <?php endif; ?>
+                        <a href="<?= SITE_URL ?>/my-orders.php" class="btn-header btn-ghost<?= $currentPage === 'my-orders.php' ? ' active' : '' ?>">
+                            <i class="bi bi-box-seam" aria-hidden="true"></i> <span class="btn-text">My Orders</span>
+                        </a>
+                        <span class="user-pill">
+                            <i class="bi bi-person" aria-hidden="true"></i>
+                            <span class="user-name-text"><?= escHtml($headerUser['name']) ?></span>
+                        </span>
+                        <button type="button" class="btn-header btn-logout" onclick="logoutUser()">
+                            <i class="bi bi-box-arrow-right" aria-hidden="true"></i> <span class="btn-text">Logout</span>
+                        </button>
+                    </div>
+                <?php else: ?>
+                    <a href="<?= SITE_URL ?>/login.php" class="k10-btn k10-btn--gold k10-btn--sm header-auth-btn">
+                        <i class="bi bi-person" aria-hidden="true"></i>
+                        <span>Login / Sign Up</span>
+                    </a>
+                <?php endif; ?>
+
+                <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav-drawer">
+                    <i class="bi bi-list" aria-hidden="true"></i>
+                </button>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <?php if (!$minimal): ?>
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+        <div class="mobile-nav-links">
+            <a href="<?= SITE_URL ?>/index.php#hero-top" class="mobile-nav-link<?= $isHome ? ' active' : '' ?>" data-nav="home">
+                <i class="bi bi-house-door" aria-hidden="true"></i> Home
+            </a>
+            <a href="<?= SITE_URL ?>/index.php#menu-sections" class="mobile-nav-link" data-nav="menu">
+                <i class="bi bi-book" aria-hidden="true"></i> Menu
+            </a>
+            <a href="<?= SITE_URL ?>/index.php#about-section" class="mobile-nav-link" data-nav="about">
+                <i class="bi bi-info-circle" aria-hidden="true"></i> About
+            </a>
+            <a href="<?= SITE_URL ?>/index.php#hero-offers" class="mobile-nav-link" data-nav="offers">
+                <i class="bi bi-tag" aria-hidden="true"></i> Offers
+            </a>
+            <a href="<?= SITE_URL ?>/index.php#contact-section" class="mobile-nav-link" data-nav="contact">
+                <i class="bi bi-telephone" aria-hidden="true"></i> Contact
+            </a>
+        </div>
+        <div class="mobile-nav-actions">
+            <?php if ($headerUser): ?>
+                <a href="<?= SITE_URL ?>/my-orders.php" class="k10-btn k10-btn--ghost k10-btn--block">
+                    <i class="bi bi-box-seam" aria-hidden="true"></i> My Orders
+                </a>
+                <?php if (($headerUser['role'] ?? '') === 'admin'): ?>
+                    <a href="<?= SITE_URL ?>/admin/" class="k10-btn k10-btn--outline-gold k10-btn--block">
+                        <i class="bi bi-gear" aria-hidden="true"></i> Admin Panel
+                    </a>
+                <?php endif; ?>
+                <button type="button" class="k10-btn k10-btn--burgundy k10-btn--block" onclick="logoutUser()">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout (<?= escHtml($headerUser['name']) ?>)
+                </button>
+            <?php else: ?>
+                <a href="<?= SITE_URL ?>/login.php" class="k10-btn k10-btn--gold k10-btn--block">
+                    <i class="bi bi-person" aria-hidden="true"></i> Login / Sign Up
+                </a>
+            <?php endif; ?>
+        </div>
+    </div>
+    <?php endif; ?>
+</header>
+<?php if (!$minimal): ?>
+<script>
+if (typeof logoutUser !== 'function') {
+    function logoutUser() {
+        fetch('<?= SITE_URL ?>/api/auth.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'action=logout'
+        }).then(function(r) { return r.json(); }).then(function(d) {
+            if (d.success) window.location.href = d.redirect;
+        });
+    }
+}
+(function() {
+    var toggle = document.getElementById('mobile-nav-toggle');
+    var drawer = document.getElementById('mobile-nav-drawer');
+    if (toggle && drawer) {
+        var setDrawerState = function(open) {
+            drawer.classList.toggle('is-open', open);
+            drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            toggle.innerHTML = open
+                ? '<i class="bi bi-x-lg" aria-hidden="true"></i>'
+                : '<i class="bi bi-list" aria-hidden="true"></i>';
+        };
+        toggle.addEventListener('click', function() {
+            setDrawerState(!drawer.classList.contains('is-open'));
+        });
+        drawer.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', function() { setDrawerState(false); });
+        });
+    }
+
+    var headerCartBtn = document.getElementById('header-cart-btn');
+    if (headerCartBtn) {
+        headerCartBtn.addEventListener('click', function() {
+            var sidebar = document.querySelector('.cart-sidebar');
+            var backdrop = document.getElementById('cart-backdrop');
+            if (!sidebar) {
+                window.location.href = '<?= SITE_URL ?>/index.php#menu-sections';
+                return;
+            }
+            if (window.innerWidth <= 1024) {
+                sidebar.classList.add('mobile-open');
+                if (backdrop) backdrop.classList.add('open');
+            } else {
+                sidebar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                sidebar.classList.add('cart-bump');
+                setTimeout(function() { sidebar.classList.remove('cart-bump'); }, 450);
+            }
+        });
+    }
+
+    var headerSearch = document.getElementById('header-search-input');
+    if (headerSearch && !document.getElementById('menu-sections')) {
+        headerSearch.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && headerSearch.value.trim()) {
+                window.location.href = '<?= SITE_URL ?>/index.php?q=' + encodeURIComponent(headerSearch.value.trim());
+            }
+        });
+    }
+
+    var headerBadge = document.getElementById('header-cart-badge');
+    if (headerBadge && !document.getElementById('menu-sections')) {
+        try {
+            var savedCart = JSON.parse(sessionStorage.getItem('fh_cart') || '[]');
+            var totalQty = savedCart.reduce(function(sum, item) { return sum + (parseInt(item.qty, 10) || 0); }, 0);
+            headerBadge.textContent = totalQty;
+        } catch (_) {}
+    }
+
+    // Active nav state tracking for single-page sections on index.php
+    var initNavSpy = function() {
+        var navLinks = document.querySelectorAll('.header-nav-link[data-nav], .mobile-nav-link[data-nav]');
+        if (!navLinks.length || !document.getElementById('menu-sections')) return;
+        var manualNavLockUntil = 0;
+        var setActiveNav = function(key) {
+            navLinks.forEach(function(el) {
+                el.classList.toggle('active', el.getAttribute('data-nav') === key);
+            });
+        };
+
+        var hashToKey = function(hash) {
+            if (hash === '#menu-sections' || hash.indexOf('#cat-') === 0) return 'menu';
+            if (hash === '#about-section') return 'about';
+            if (hash === '#hero-offers' || hash === '#hero-offers-wrap') return 'offers';
+            if (hash === '#contact-section' || hash === '#site-footer') return 'contact';
+            return 'home';
+        };
+
+        if (window.location.hash) {
+            setActiveNav(hashToKey(window.location.hash));
+            manualNavLockUntil = Date.now() + 900;
+        }
+
+        navLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                var key = link.getAttribute('data-nav');
+                if (key) {
+                    setActiveNav(key);
+                    manualNavLockUntil = Date.now() + 900;
+                }
+            });
+        });
+
+        window.addEventListener('hashchange', function() {
+            setActiveNav(hashToKey(window.location.hash));
+            manualNavLockUntil = Date.now() + 900;
+        });
+
+        window.addEventListener('scroll', function() {
+            if (Date.now() < manualNavLockUntil) return;
+            var scrollY = window.scrollY;
+            var winH = window.innerHeight;
+            var docH = document.documentElement.scrollHeight;
+            var footerEl = document.getElementById('site-footer');
+            var menuEl = document.getElementById('menu-sections');
+            var offersEl = document.getElementById('hero-offers') || document.getElementById('hero-offers-wrap');
+            var headerH = (document.getElementById('site-header') || {}).offsetHeight || 74;
+
+            if (footerEl && (scrollY + winH >= docH - 60 || footerEl.getBoundingClientRect().top <= winH * 0.55)) {
+                var currentActive = document.querySelector('.header-nav-link.active');
+                var curKey = currentActive ? currentActive.getAttribute('data-nav') : '';
+                if (curKey !== 'about' && curKey !== 'contact') {
+                    setActiveNav('contact');
+                }
+                return;
+            }
+            if (menuEl && menuEl.getBoundingClientRect().top <= headerH + 140) {
+                setActiveNav('menu');
+                return;
+            }
+            if (offersEl && offersEl.getBoundingClientRect().top <= headerH + 160 && scrollY > 120) {
+                setActiveNav('offers');
+                return;
+            }
+            setActiveNav('home');
+        }, { passive: true });
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initNavSpy);
+    } else {
+        initNavSpy();
+    }
+})();
+</script>
+<?php endif; ?>

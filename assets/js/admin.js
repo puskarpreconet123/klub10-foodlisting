@@ -269,7 +269,7 @@ function initMobileSidebar() {
     // Only inject button if screen is small enough or just let CSS handle visibility
     const hamburger = document.createElement('button');
     hamburger.className = 'admin-hamburger';
-    hamburger.innerHTML = '☰';
+    hamburger.innerHTML = '<i class="bi bi-list" aria-hidden="true"></i>';
     hamburger.style.cssText = 'font-size:1.5rem; color:var(--navy); margin-right:12px; display:none;';
     
     // Insert before the title

@@ -1,0 +1,605 @@
+/* ============================================================
+   KLUBB 10 — Premium Rooftop Restobar Design System
+   Phase 2: Design Tokens & Reusable UI Primitives
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+    /* ─── Brand Palette ────────────────────────────────────── */
+    --k10-burgundy:           #570D1B;
+    --k10-burgundy-dark:      #300711;
+    --k10-burgundy-deep:      #1D0409;
+    --k10-burgundy-mid:       #6E1324;
+    --k10-burgundy-soft:      rgba(87, 13, 27, 0.45);
+
+    --k10-gold:               #F5B52E;
+    --k10-gold-hover:         #FFC64B;
+    --k10-gold-deep:          #D4941A;
+    --k10-gold-soft:          rgba(245, 181, 46, 0.14);
+    --k10-gold-border:        rgba(245, 181, 46, 0.32);
+
+    --k10-cream:              #FFF5E6;
+    --k10-cream-muted:        #F4E3CA;
+    --k10-cream-border:       #E8D2B5;
+
+    --k10-white:              #FFFFFF;
+    --k10-charcoal:           #21191B;
+    --k10-charcoal-muted:     #635155;
+
+    /* ─── Semantic Text & Surface Tokens ───────────────────── */
+    --k10-text-light:         #FFFFFF;
+    --k10-text-light-muted:   #DEC8CC;
+    --k10-text-light-subtle:  #B08F96;
+    --k10-text-dark:          var(--k10-charcoal);
+    --k10-text-dark-muted:    var(--k10-charcoal-muted);
+
+    --k10-surface-dark:       var(--k10-burgundy-dark);
+    --k10-surface-elevated:   var(--k10-burgundy);
+    --k10-surface-glass:      rgba(48, 7, 17, 0.78);
+    --k10-surface-cream:      var(--k10-cream);
+    --k10-border-dark:        rgba(255, 245, 230, 0.12);
+    --k10-border-dark-strong: rgba(255, 245, 230, 0.22);
+
+    /* ─── Semantic Status Colors (Accessible) ──────────────── */
+    --k10-success:            #16A34A;
+    --k10-success-soft:       rgba(22, 163, 74, 0.16);
+    --k10-warning:            #F5B52E;
+    --k10-warning-soft:       rgba(245, 181, 46, 0.18);
+    --k10-danger:             #EF4444;
+    --k10-danger-soft:        rgba(239, 68, 68, 0.16);
+    --k10-info:               #38BDF8;
+    --k10-info-soft:          rgba(56, 189, 248, 0.16);
+
+    /* ─── Gradients ────────────────────────────────────────── */
+    --k10-grad-page:          radial-gradient(circle at 20% 0%, #570D1B 0%, #300711 52%, #1D0409 100%);
+    --k10-grad-burgundy:      linear-gradient(135deg, #6E1324 0%, #570D1B 50%, #300711 100%);
+    --k10-grad-gold:          linear-gradient(135deg, #FFD063 0%, #F5B52E 55%, #D99516 100%);
+    --k10-grad-hero-overlay:  linear-gradient(90deg, rgba(29, 4, 9, 0.94) 0%, rgba(48, 7, 17, 0.78) 48%, rgba(48, 7, 17, 0.25) 100%);
+    --k10-grad-card-overlay:  linear-gradient(180deg, rgba(29, 4, 9, 0.04) 0%, rgba(29, 4, 9, 0.35) 55%, rgba(29, 4, 9, 0.88) 100%);
+
+    /* ─── Shadows & Glows ──────────────────────────────────── */
+    --k10-shadow-xs:          0 2px 6px rgba(15, 2, 5, 0.22);
+    --k10-shadow-sm:          0 6px 16px rgba(15, 2, 5, 0.28);
+    --k10-shadow-card:        0 14px 32px -8px rgba(12, 2, 4, 0.45);
+    --k10-shadow-float:       0 24px 52px -12px rgba(10, 1, 3, 0.62);
+    --k10-shadow-gold:        0 8px 22px -6px rgba(245, 181, 46, 0.45);
+    --k10-ring-gold:          0 0 0 3px rgba(245, 181, 46, 0.28);
+
+    /* ─── Typography Scale ─────────────────────────────────── */
+    --k10-font-display:       'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --k10-font-serif:         'Playfair Display', Georgia, serif;
+    --k10-font-sans:          'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --k10-text-xs:            0.75rem;    /* 12px */
+    --k10-text-sm:            0.84rem;    /* 13.5px */
+    --k10-text-base:          0.95rem;    /* 15px */
+    --k10-text-lg:            1.125rem;   /* 18px */
+    --k10-text-xl:            clamp(1.25rem, 1.8vw, 1.5rem);
+    --k10-text-2xl:           clamp(1.6rem, 2.5vw, 2.1rem);
+    --k10-text-display:       clamp(2.1rem, 4.2vw, 3.4rem);
+
+    /* ─── Spacing Scale (4px base) ─────────────────────────── */
+    --k10-space-1:            4px;
+    --k10-space-2:            8px;
+    --k10-space-3:            12px;
+    --k10-space-4:            16px;
+    --k10-space-5:            20px;
+    --k10-space-6:            24px;
+    --k10-space-8:            32px;
+    --k10-space-10:           40px;
+    --k10-space-12:           48px;
+    --k10-space-16:           64px;
+
+    /* ─── Border Radii ─────────────────────────────────────── */
+    --k10-radius-xs:          8px;
+    --k10-radius-sm:          12px;
+    --k10-radius-md:          16px;
+    --k10-radius-lg:          20px;
+    --k10-radius-xl:          24px;
+    --k10-radius-pill:        9999px;
+
+    /* ─── Layout & Motion ──────────────────────────────────── */
+    --k10-container-max:      1360px;
+    --k10-header-h:           74px;
+    --k10-sidebar-w:          380px;
+    --k10-ease-expo:          cubic-bezier(0.16, 1, 0.3, 1);
+    --k10-ease-spring:        cubic-bezier(0.34, 1.56, 0.64, 1);
+    --k10-transition:         0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   Typography Primitives
+   ============================================================ */
+.k10-display {
+    font-family: var(--k10-font-display);
+    font-size: var(--k10-text-display);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--k10-white);
+}
+
+.k10-h1 {
+    font-family: var(--k10-font-display);
+    font-size: var(--k10-text-2xl);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+}
+
+.k10-h2 {
+    font-family: var(--k10-font-display);
+    font-size: var(--k10-text-xl);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+}
+
+.k10-h3 {
+    font-family: var(--k10-font-display);
+    font-size: var(--k10-text-lg);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.k10-script {
+    font-family: var(--k10-font-serif);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--k10-cream);
+}
+
+.k10-eyebrow {
+    font-family: var(--k10-font-sans);
+    font-size: var(--k10-text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--k10-gold);
+}
+
+.k10-text-gold { color: var(--k10-gold); }
+.k10-text-cream { color: var(--k10-cream); }
+.k10-text-muted-light { color: var(--k10-text-light-muted); }
+.k10-text-muted-dark { color: var(--k10-text-dark-muted); }
+
+/* ============================================================
+   Reusable Button Primitives
+   ============================================================ */
+.k10-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--k10-space-2);
+    padding: 11px 22px;
+    border-radius: var(--k10-radius-pill);
+    font-family: var(--k10-font-display);
+    font-size: var(--k10-text-sm);
+    font-weight: 700;
+    line-height: 1;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.2s var(--k10-ease-spring),
+                background-color var(--k10-transition),
+                box-shadow var(--k10-transition),
+                border-color var(--k10-transition),
+                color var(--k10-transition);
+}
+
+.k10-btn:active { transform: scale(0.96); }
+.k10-btn:focus-visible { outline: none; box-shadow: var(--k10-ring-gold); }
+.k10-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.k10-btn--gold {
+    background: var(--k10-grad-gold);
+    color: var(--k10-charcoal);
+    box-shadow: var(--k10-shadow-gold);
+}
+.k10-btn--gold:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.k10-btn--burgundy {
+    background: var(--k10-grad-burgundy);
+    color: var(--k10-white);
+    border-color: rgba(255, 245, 230, 0.16);
+    box-shadow: var(--k10-shadow-sm);
+}
+.k10-btn--burgundy:hover:not(:disabled) {
+    background: var(--k10-burgundy-mid);
+    transform: translateY(-1px);
+}
+
+.k10-btn--cream {
+    background: var(--k10-cream);
+    color: var(--k10-charcoal);
+    border-color: var(--k10-cream-border);
+}
+.k10-btn--cream:hover:not(:disabled) {
+    background: var(--k10-white);
+}
+
+.k10-btn--ghost {
+    background: rgba(255, 245, 230, 0.08);
+    color: var(--k10-cream);
+    border-color: var(--k10-border-dark);
+}
+.k10-btn--ghost:hover:not(:disabled) {
+    background: rgba(255, 245, 230, 0.16);
+    border-color: var(--k10-border-dark-strong);
+    color: var(--k10-white);
+}
+
+.k10-btn--outline-gold {
+    background: transparent;
+    color: var(--k10-gold);
+    border-color: var(--k10-gold-border);
+}
+.k10-btn--outline-gold:hover:not(:disabled) {
+    background: var(--k10-gold-soft);
+    border-color: var(--k10-gold);
+}
+
+.k10-btn--sm { padding: 8px 14px; font-size: var(--k10-text-xs); }
+.k10-btn--lg { padding: 14px 28px; font-size: var(--k10-text-base); }
+.k10-btn--block { width: 100%; }
+.k10-btn--icon { width: 40px; height: 40px; padding: 0; border-radius: 50%; }
+
+/* Quantity Stepper Primitive */
+.k10-qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--k10-white);
+    border: 1px solid var(--k10-cream-border);
+    border-radius: var(--k10-radius-pill);
+    padding: 3px;
+}
+
+.k10-qty__btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--k10-charcoal);
+    background: var(--k10-cream);
+    transition: background-color 0.18s ease, transform 0.15s ease;
+}
+.k10-qty__btn:hover { background: var(--k10-gold); color: var(--k10-charcoal); }
+.k10-qty__btn:active { transform: scale(0.9); }
+
+.k10-qty__val {
+    min-width: 24px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--k10-charcoal);
+}
+
+/* ============================================================
+   Reusable Card Primitives
+   ============================================================ */
+.k10-card {
+    border-radius: var(--k10-radius-lg);
+    padding: var(--k10-space-5);
+    transition: transform var(--k10-transition),
+                box-shadow var(--k10-transition),
+                border-color var(--k10-transition);
+}
+
+.k10-card--dark {
+    background: var(--k10-burgundy-dark);
+    border: 1px solid var(--k10-border-dark);
+    color: var(--k10-text-light);
+    box-shadow: var(--k10-shadow-card);
+}
+
+.k10-card--burgundy {
+    background: var(--k10-grad-burgundy);
+    border: 1px solid var(--k10-border-dark-strong);
+    color: var(--k10-text-light);
+    box-shadow: var(--k10-shadow-card);
+}
+
+.k10-card--cream {
+    background: var(--k10-cream);
+    border: 1px solid var(--k10-cream-border);
+    color: var(--k10-charcoal);
+    box-shadow: var(--k10-shadow-float);
+}
+
+.k10-card--glass {
+    background: var(--k10-surface-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--k10-border-dark);
+    color: var(--k10-text-light);
+    box-shadow: var(--k10-shadow-card);
+}
+
+.k10-card--interactive:hover {
+    transform: translateY(-4px);
+    border-color: var(--k10-gold-border);
+    box-shadow: var(--k10-shadow-float);
+}
+
+/* ============================================================
+   Input & Search Field Primitives
+   ============================================================ */
+.k10-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--k10-space-2);
+}
+
+.k10-label {
+    font-size: var(--k10-text-xs);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--k10-cream);
+}
+
+.k10-card--cream .k10-label {
+    color: var(--k10-charcoal);
+}
+
+.k10-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.k10-input-icon {
+    position: absolute;
+    left: 14px;
+    color: var(--k10-gold);
+    display: inline-flex;
+    pointer-events: none;
+    font-size: 0.95rem;
+}
+
+.k10-input,
+.k10-textarea {
+    width: 100%;
+    background: rgba(29, 4, 9, 0.65);
+    border: 1px solid var(--k10-border-dark-strong);
+    border-radius: var(--k10-radius-sm);
+    padding: 12px 16px;
+    color: var(--k10-white);
+    font-family: var(--k10-font-sans);
+    font-size: var(--k10-text-base);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.k10-input--with-icon { padding-left: 42px; }
+.k10-input::placeholder,
+.k10-textarea::placeholder { color: var(--k10-text-light-subtle); }
+
+.k10-input:focus,
+.k10-textarea:focus {
+    border-color: var(--k10-gold);
+    box-shadow: var(--k10-ring-gold);
+    background: rgba(29, 4, 9, 0.85);
+}
+
+/* Light-surface input variant (for Cream cards / Checkout) */
+.k10-input--cream {
+    background: var(--k10-white);
+    border-color: var(--k10-cream-border);
+    color: var(--k10-charcoal);
+}
+.k10-input--cream::placeholder { color: #9A878B; }
+.k10-input--cream:focus {
+    background: var(--k10-white);
+    border-color: var(--k10-burgundy);
+    box-shadow: 0 0 0 3px rgba(87, 13, 27, 0.14);
+}
+
+/* Search Pill Primitive */
+.k10-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.k10-search__icon {
+    position: absolute;
+    left: 16px;
+    color: var(--k10-gold);
+    display: inline-flex;
+    pointer-events: none;
+}
+
+.k10-search__input {
+    width: 100%;
+    height: 44px;
+    padding: 0 18px 0 44px;
+    border-radius: var(--k10-radius-pill);
+    background: rgba(29, 4, 9, 0.72);
+    border: 1px solid var(--k10-border-dark-strong);
+    color: var(--k10-white);
+    font-size: var(--k10-text-sm);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.k10-search__input::placeholder { color: var(--k10-text-light-subtle); }
+.k10-search__input:focus {
+    border-color: var(--k10-gold);
+    box-shadow: var(--k10-ring-gold);
+    background: rgba(29, 4, 9, 0.92);
+}
+
+/* ============================================================
+   Badges, Pills & Status Indicators
+   ============================================================ */
+.k10-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: var(--k10-radius-pill);
+    font-family: var(--k10-font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+}
+
+.k10-badge--popular {
+    background: #C81E3A;
+    color: var(--k10-white);
+    box-shadow: var(--k10-shadow-xs);
+}
+
+.k10-badge--gold {
+    background: var(--k10-gold);
+    color: var(--k10-charcoal);
+}
+
+.k10-badge--burgundy {
+    background: var(--k10-burgundy);
+    color: var(--k10-cream);
+    border: 1px solid var(--k10-border-dark-strong);
+}
+
+/* Veg / Non-Veg Dietary Square Indicator */
+.k10-diet {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1.5px solid #16A34A;
+    background: rgba(255, 255, 255, 0.95);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.k10-diet::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #16A34A;
+}
+.k10-diet--nonveg { border-color: #DC2626; }
+.k10-diet--nonveg::after { background: #DC2626; }
+
+/* Category / Filter Pill */
+.k10-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: var(--k10-radius-pill);
+    background: rgba(29, 4, 9, 0.6);
+    border: 1px solid var(--k10-border-dark);
+    color: var(--k10-cream);
+    font-family: var(--k10-font-display);
+    font-size: var(--k10-text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: var(--k10-transition);
+}
+.k10-pill:hover {
+    background: rgba(87, 13, 27, 0.85);
+    border-color: var(--k10-gold-border);
+    color: var(--k10-white);
+}
+.k10-pill.active,
+.k10-pill--active {
+    background: var(--k10-grad-gold);
+    border-color: transparent;
+    color: var(--k10-charcoal);
+    font-weight: 700;
+    box-shadow: var(--k10-shadow-gold);
+}
+
+/* Order Status Pills */
+.k10-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--k10-radius-pill);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    letter-spacing: 0.02em;
+}
+.k10-status--pending   { background: var(--k10-warning-soft); color: #FFD166; border: 1px solid rgba(245, 181, 46, 0.35); }
+.k10-status--received  { background: var(--k10-info-soft); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.35); }
+.k10-status--preparing { background: rgba(251, 146, 60, 0.18); color: #FDBA74; border: 1px solid rgba(251, 146, 60, 0.35); }
+.k10-status--delivery  { background: var(--k10-gold-soft); color: var(--k10-gold); border: 1px solid var(--k10-gold-border); }
+.k10-status--delivered { background: var(--k10-success-soft); color: #4ADE80; border: 1px solid rgba(74, 222, 128, 0.35); }
+.k10-status--cancelled { background: var(--k10-danger-soft); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+/* ============================================================
+   Layout & Divider Utilities
+   ============================================================ */
+.k10-container {
+    width: 100%;
+    max-width: var(--k10-container-max);
+    margin: 0 auto;
+    padding-left: var(--k10-space-6);
+    padding-right: var(--k10-space-6);
+}
+
+.k10-divider {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent 0%, var(--k10-gold-border) 50%, transparent 100%);
+    border: none;
+}
+
+/* ============================================================
+   Responsive Token & Primitive Adjustments
+   ============================================================ */
+@media (max-width: 1024px) {
+    :root {
+        --k10-header-h: 66px;
+    }
+    .k10-container {
+        padding-left: var(--k10-space-5);
+        padding-right: var(--k10-space-5);
+    }
+}
+
+@media (max-width: 640px) {
+    :root {
+        --k10-header-h: 58px;
+    }
+    .k10-container {
+        padding-left: var(--k10-space-4);
+        padding-right: var(--k10-space-4);
+    }
+    .k10-input,
+    .k10-textarea,
+    .k10-search__input {
+        font-size: 16px; /* Prevents iOS zoom on focus */
+    }
+    .k10-btn--lg {
+        padding: 12px 22px;
+        font-size: var(--k10-text-sm);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

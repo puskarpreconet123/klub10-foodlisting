@@ -98,6 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $isEdit ? 'Edit Item' : 'Add Item' ?> — Admin | <?= SITE_NAME ?></title>
+    <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../assets/css/admin.css') ?>">
     <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">
 </head>
@@ -111,14 +112,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
     <nav class="sidebar-nav">
         <div class="nav-section-label">Management</div>
-        <a href="<?= SITE_URL ?>/admin/index.php" class="nav-link"><span class="nav-icon">📋</span> Orders</a>
-        <a href="<?= SITE_URL ?>/admin/menu.php" class="nav-link"><span class="nav-icon">🍽️</span> Menu Items</a>
-        <a href="<?= SITE_URL ?>/admin/categories.php" class="nav-link"><span class="nav-icon">📁</span> Categories</a>
-        <a href="<?= SITE_URL ?>/admin/coupons.php" class="nav-link"><span class="nav-icon">🏷</span> Coupons</a>
-        <a href="<?= SITE_URL ?>/admin/settings.php" class="nav-link"><span class="nav-icon">🎨</span> Branding &amp; Logo</a>
+        <a href="<?= SITE_URL ?>/admin/index.php" class="nav-link"><span class="nav-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span> Orders</a>
+        <a href="<?= SITE_URL ?>/admin/menu.php" class="nav-link"><span class="nav-icon"><i class="bi bi-egg-fried" aria-hidden="true"></i></span> Menu Items</a>
+        <a href="<?= SITE_URL ?>/admin/categories.php" class="nav-link"><span class="nav-icon"><i class="bi bi-folder" aria-hidden="true"></i></span> Categories</a>
+        <a href="<?= SITE_URL ?>/admin/coupons.php" class="nav-link"><span class="nav-icon"><i class="bi bi-tag" aria-hidden="true"></i></span> Coupons</a>
+        <a href="<?= SITE_URL ?>/admin/settings.php" class="nav-link"><span class="nav-icon"><i class="bi bi-palette" aria-hidden="true"></i></span> Branding &amp; Logo</a>
         <div class="nav-section-label">Actions</div>
-        <a href="<?= SITE_URL ?>/admin/item-edit.php" class="nav-link active"><span class="nav-icon">➕</span> Add New Item</a>
-        <a href="<?= SITE_URL ?>/index.php" class="nav-link" target="_blank"><span class="nav-icon">🌐</span> View Site</a>
+        <a href="<?= SITE_URL ?>/admin/item-edit.php" class="nav-link active"><span class="nav-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span> Add New Item</a>
+        <a href="<?= SITE_URL ?>/index.php" class="nav-link" target="_blank"><span class="nav-icon"><i class="bi bi-globe" aria-hidden="true"></i></span> View Site</a>
     </nav>
     <div class="sidebar-footer">
         <div class="sidebar-user">
@@ -128,13 +129,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="sidebar-user-role">Administrator</div>
             </div>
         </div>
-        <a href="<?= SITE_URL ?>/logout.php" class="sidebar-logout">🚪 Logout</a>
+        <a href="<?= SITE_URL ?>/logout.php" class="sidebar-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</a>
     </div>
 </aside>
 
 <main class="admin-main">
     <div class="admin-topbar">
-        <div class="topbar-title"><?= $isEdit ? '✏️ Edit Item' : '➕ Add New Item' ?></div>
+        <div class="topbar-title"><?= $isEdit ? '<i class="bi bi-pencil" aria-hidden="true"></i> Edit Item' : '<i class="bi bi-plus-lg" aria-hidden="true"></i> Add New Item' ?></div>
         <div class="topbar-right">
             <a href="<?= SITE_URL ?>/admin/menu.php" class="topbar-btn btn-secondary">← Back to Menu</a>
         </div>
@@ -156,7 +157,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div>
                     <div class="form-card">
                         <div class="form-section">
-                            <div class="form-section-title">📋 Basic Information</div>
+                            <div class="form-section-title"><i class="bi bi-card-text" aria-hidden="true"></i> Basic Information</div>
                             <div class="form-grid-2">
                                 <div class="admin-form-group">
                                     <label class="admin-label">Item Name *</label>
@@ -195,8 +196,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <div class="admin-form-group">
                                     <label class="admin-label">Status</label>
                                     <select name="is_active" class="admin-select">
-                                        <option value="1" <?= (($item['is_active'] ?? 1) == 1) ? 'selected' : '' ?>>✅ Active</option>
-                                        <option value="0" <?= (($item['is_active'] ?? 1) == 0) ? 'selected' : '' ?>>🚫 Inactive</option>
+                                        <option value="1" <?= (($item['is_active'] ?? 1) == 1) ? 'selected' : '' ?>>Active</option>
+                                        <option value="0" <?= (($item['is_active'] ?? 1) == 0) ? 'selected' : '' ?>>Inactive</option>
                                     </select>
                                 </div>
                             </div>
@@ -205,7 +206,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <!-- Sizes Section -->
                         <div class="form-section">
                             <div class="form-section-title">
-                                📏 Size Options
+                                <i class="bi bi-rulers" aria-hidden="true"></i> Size Options
                                 <label style="display:flex;align-items:center;gap:8px;font-weight:400;font-size:.875rem;cursor:pointer;">
                                     <label class="toggle-switch" style="margin:0;">
                                         <input type="checkbox" id="has-sizes-toggle" name="has_sizes" value="1"
@@ -252,7 +253,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div class="form-actions">
                             <a href="<?= SITE_URL ?>/admin/menu.php" class="btn-cancel">Cancel</a>
                             <button type="submit" class="btn-save">
-                                <?= $isEdit ? '💾 Update Item' : '➕ Add Item' ?>
+                                <?= $isEdit ? '<i class="bi bi-floppy" aria-hidden="true"></i> Update Item' : '<i class="bi bi-plus-lg" aria-hidden="true"></i> Add Item' ?>
                             </button>
                         </div>
                     </div>
@@ -261,9 +262,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <!-- Image Upload -->
                 <div>
                     <div class="form-card">
-                        <div class="form-section-title">🖼 Item Image</div>
+                        <div class="form-section-title"><i class="bi bi-image" aria-hidden="true"></i> Item Image</div>
                         <div class="img-upload-area" id="image-upload-area">
-                            <div class="img-upload-icon">📷</div>
+                            <div class="img-upload-icon"><i class="bi bi-camera" aria-hidden="true"></i></div>
                             <div class="img-upload-text">Click or drag to upload<br><small>JPG, PNG, WebP — Max 5MB</small></div>
                             <input type="file" name="image" id="image-input" accept="image/*" style="display:none;">
                         </div>
@@ -280,7 +281,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <?php if ($isEdit): ?>
                     <div class="form-card" style="margin-top:16px;">
-                        <div class="form-section-title">🔗 Quick Links</div>
+                        <div class="form-section-title"><i class="bi bi-link-45deg" aria-hidden="true"></i> Quick Links</div>
                         <a href="<?= SITE_URL ?>/index.php" target="_blank"
                            style="display:block;padding:10px;background:var(--bg);border-radius:8px;font-size:.85rem;color:var(--navy);">
                            👁 View on Menu →
@@ -301,7 +302,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 function showLoading(form) {
     const btn = form.querySelector('.btn-save');
     if(btn) {
-        btn.innerHTML = '⏳ Saving...';
+        btn.innerHTML = '<i class="bi bi-hourglass-split" aria-hidden="true"></i> Saving...';
         btn.style.opacity = '0.7';
         btn.style.pointerEvents = 'none';
     }

@@ -171,7 +171,7 @@ function admin_action(string $act): void {
         case 'update_category':
             $id    = intval($_POST['id'] ?? 0);
             $name  = sanitize($_POST['name'] ?? '');
-            $icon  = sanitize($_POST['icon'] ?? '🍽️');
+            $icon  = sanitize($_POST['icon'] ?? 'bi-egg-fried');
             $order = intval($_POST['sort_order'] ?? 0);
 
             if (!$name) { json_response(['success' => false, 'message' => 'Name required.']); }

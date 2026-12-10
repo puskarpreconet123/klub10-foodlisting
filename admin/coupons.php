@@ -61,6 +61,7 @@ $coupons = $pdo->query("SELECT * FROM coupons ORDER BY created_at DESC")->fetchA
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coupons — Admin | <?= SITE_NAME ?></title>
+    <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../assets/css/admin.css') ?>">
     <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">
 </head>
@@ -75,14 +76,14 @@ $coupons = $pdo->query("SELECT * FROM coupons ORDER BY created_at DESC")->fetchA
     </div>
     <nav class="sidebar-nav">
         <div class="nav-section-label">Management</div>
-        <a href="<?= SITE_URL ?>/admin/index.php" class="nav-link"><span class="nav-icon">📋</span> Orders</a>
-        <a href="<?= SITE_URL ?>/admin/menu.php" class="nav-link"><span class="nav-icon">🍽️</span> Menu Items</a>
-        <a href="<?= SITE_URL ?>/admin/categories.php" class="nav-link"><span class="nav-icon">📁</span> Categories</a>
-        <a href="<?= SITE_URL ?>/admin/coupons.php" class="nav-link active"><span class="nav-icon">🏷</span> Coupons</a>
-        <a href="<?= SITE_URL ?>/admin/settings.php" class="nav-link"><span class="nav-icon">🎨</span> Branding &amp; Logo</a>
+        <a href="<?= SITE_URL ?>/admin/index.php" class="nav-link"><span class="nav-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span> Orders</a>
+        <a href="<?= SITE_URL ?>/admin/menu.php" class="nav-link"><span class="nav-icon"><i class="bi bi-egg-fried" aria-hidden="true"></i></span> Menu Items</a>
+        <a href="<?= SITE_URL ?>/admin/categories.php" class="nav-link"><span class="nav-icon"><i class="bi bi-folder" aria-hidden="true"></i></span> Categories</a>
+        <a href="<?= SITE_URL ?>/admin/coupons.php" class="nav-link active"><span class="nav-icon"><i class="bi bi-tag" aria-hidden="true"></i></span> Coupons</a>
+        <a href="<?= SITE_URL ?>/admin/settings.php" class="nav-link"><span class="nav-icon"><i class="bi bi-palette" aria-hidden="true"></i></span> Branding &amp; Logo</a>
         <div class="nav-section-label">Actions</div>
-        <a href="<?= SITE_URL ?>/admin/item-edit.php" class="nav-link"><span class="nav-icon">➕</span> Add New Item</a>
-        <a href="<?= SITE_URL ?>/index.php" class="nav-link" target="_blank"><span class="nav-icon">🌐</span> View Site</a>
+        <a href="<?= SITE_URL ?>/admin/item-edit.php" class="nav-link"><span class="nav-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span> Add New Item</a>
+        <a href="<?= SITE_URL ?>/index.php" class="nav-link" target="_blank"><span class="nav-icon"><i class="bi bi-globe" aria-hidden="true"></i></span> View Site</a>
     </nav>
     <div class="sidebar-footer">
         <div class="sidebar-user">
@@ -92,14 +93,14 @@ $coupons = $pdo->query("SELECT * FROM coupons ORDER BY created_at DESC")->fetchA
                 <div class="sidebar-user-role">Administrator</div>
             </div>
         </div>
-        <a href="<?= SITE_URL ?>/logout.php" class="sidebar-logout">🚪 Logout</a>
+        <a href="<?= SITE_URL ?>/logout.php" class="sidebar-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</a>
     </div>
 </aside>
 
 <!-- ─── Main Content ─────────────────────────────────────── -->
 <main class="admin-main">
     <div class="admin-topbar">
-        <div class="topbar-title">🏷 Discount Coupons</div>
+        <div class="topbar-title"><i class="bi bi-tag" aria-hidden="true"></i> Discount Coupons</div>
     </div>
 
     <div class="admin-content">
@@ -161,12 +162,12 @@ $coupons = $pdo->query("SELECT * FROM coupons ORDER BY created_at DESC")->fetchA
                                 </form>
                             </td>
                             <td>
-                                <a href="?edit=<?= $coupon['id'] ?>" class="action-btn btn-edit">Edit✎</a>
+                                <a href="?edit=<?= $coupon['id'] ?>" class="action-btn btn-edit"><i class="bi bi-pencil" aria-hidden="true"></i> Edit</a>
                                 <form method="POST" style="display:inline;"
                                       onsubmit="return confirm('Delete coupon <?= escHtml($coupon['code']) ?>?')">
                                     <input type="hidden" name="action" value="delete">
                                     <input type="hidden" name="id" value="<?= $coupon['id'] ?>">
-                                    <button type="submit" class="action-btn btn-delete">🗑 Del</button>
+                                    <button type="submit" class="action-btn btn-delete"><i class="bi bi-trash" aria-hidden="true"></i> Del</button>
                                 </form>
                             </td>
                         </tr>
@@ -187,7 +188,7 @@ $coupons = $pdo->query("SELECT * FROM coupons ORDER BY created_at DESC")->fetchA
             ?>
             <div class="form-card">
                 <h3 style="font-family:'Outfit',sans-serif;font-weight:700;color:var(--navy);margin-bottom:20px;">
-                    <?= $editCoupon ? '✏️ Edit Coupon' : '➕ Add Coupon' ?>
+                    <?= $editCoupon ? '<i class="bi bi-pencil" aria-hidden="true"></i> Edit Coupon' : '<i class="bi bi-plus-lg" aria-hidden="true"></i> Add Coupon' ?>
                 </h3>
                 <form method="POST">
                     <input type="hidden" name="action" value="<?= $editCoupon ? 'edit' : 'add' ?>">
@@ -231,7 +232,7 @@ $coupons = $pdo->query("SELECT * FROM coupons ORDER BY created_at DESC")->fetchA
 
                     <div class="form-actions">
                         <button type="submit" class="btn-save">
-                            <?= $editCoupon ? '💾 Update Coupon' : '➕ Add Coupon' ?>
+                            <?= $editCoupon ? '<i class="bi bi-floppy" aria-hidden="true"></i> Update Coupon' : '<i class="bi bi-plus-lg" aria-hidden="true"></i> Add Coupon' ?>
                         </button>
                         <?php if ($editCoupon): ?>
                         <a href="<?= SITE_URL ?>/admin/coupons.php" class="btn-cancel">Cancel</a>
