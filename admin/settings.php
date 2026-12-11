@@ -35,6 +35,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         set_site_setting('site_logo', null);
         $successMsg = 'Site logo reset to default.';
+    } elseif ($action === 'upload_logo_light') {
+        if (!empty($_FILES['site_logo_light']['name'])) {
+            $oldLogo = get_site_setting('site_logo_light');
+            $uploaded = upload_brand_image($_FILES['site_logo_light'], 'logo_light');
+            if ($uploaded) {
+                if ($oldLogo && is_file(__DIR__ . '/../assets/images/brand/' . $oldLogo)) {
+                    @unlink(__DIR__ . '/../assets/images/brand/' . $oldLogo);
+                }
+                set_site_setting('site_logo_light', $uploaded);
+                $successMsg = 'Light theme logo updated successfully.';
+            } else {
+                $errorMsg = 'Invalid light logo file. Please upload a PNG, JPG, WebP, or SVG image (max 5MB).';
+            }
+        } else {
+            $errorMsg = 'Please choose a light theme logo image file to upload.';
+        }
+    } elseif ($action === 'reset_logo_light') {
+        $oldLogo = get_site_setting('site_logo_light');
+        if ($oldLogo && is_file(__DIR__ . '/../assets/images/brand/' . $oldLogo)) {
+            @unlink(__DIR__ . '/../assets/images/brand/' . $oldLogo);
+        }
+        set_site_setting('site_logo_light', null);
+        $successMsg = 'Light theme logo removed. Using adaptive burgundy plate in light mode.';
     } elseif ($action === 'upload_hero') {
         if (!empty($_FILES['hero_bg']['name'])) {
             $oldHero = get_site_setting('hero_bg');
@@ -61,10 +84,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$currentLogoUrl = get_site_logo();
-$currentHeroUrl = get_hero_bg();
-$hasCustomLogo  = (bool)get_site_setting('site_logo');
-$hasCustomHero  = (bool)get_site_setting('hero_bg');
+$currentLogoUrl      = get_site_logo();
+$currentLightLogoUrl = get_site_logo_light();
+$currentHeroUrl      = get_hero_bg();
+$hasCustomLogo       = (bool)get_site_setting('site_logo');
+$hasCustomLightLogo  = (bool)get_site_setting('site_logo_light');
+$hasCustomHero       = (bool)get_site_setting('hero_bg');
 ?>
 <!DOCTYPE html>
 <html lang="en" data-site-url="<?= SITE_URL ?>">
@@ -153,6 +178,43 @@ $hasCustomHero  = (bool)get_site_setting('hero_bg');
                 <form method="POST" style="margin-top:12px;">
                     <input type="hidden" name="action" value="reset_logo">
                     <button type="submit" class="btn-cancel" onclick="return confirm('Reset site logo to default?')"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset to Default Logo</button>
+                </form>
+                <?php endif; ?>
+
+                <hr style="border:none;border-top:1px solid var(--border);margin:24px 0 20px;">
+
+                <div class="form-section-title" style="font-size:.98rem;"><i class="bi bi-sun" aria-hidden="true"></i> Light Theme Logo (Optional)</div>
+                <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:14px;">
+                    Upload a dark-text / transparent logo for Light Mode. If not set, the default logo is shown on a compact burgundy plate.
+                </p>
+
+                <div style="background:#FFF8F2;border:1px solid #EAD5D0;border-radius:var(--radius);padding:20px;text-align:center;margin-bottom:16px;">
+                    <?php if ($currentLightLogoUrl): ?>
+                        <img src="<?= escHtml($currentLightLogoUrl) ?>" alt="Light Theme Logo" style="height:56px;width:auto;max-width:100%;object-fit:contain;margin:0 auto;">
+                        <div style="font-size:.75rem;color:#795F64;margin-top:8px;">Custom light-theme logo active</div>
+                    <?php else: ?>
+                        <span style="display:inline-flex;padding:6px 14px;border-radius:10px;background:linear-gradient(135deg,#6E1324 0%,#570D1B 50%,#300711 100%);">
+                            <img src="<?= escHtml($currentLogoUrl) ?>" alt="Fallback Light Preview" style="height:44px;width:auto;max-width:100%;object-fit:contain;">
+                        </span>
+                        <div style="font-size:.75rem;color:#795F64;margin-top:8px;">No light logo uploaded — using adaptive burgundy plate</div>
+                    <?php endif; ?>
+                </div>
+
+                <form method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="action" value="upload_logo_light">
+                    <div class="admin-form-group">
+                        <label class="admin-label" for="site_logo_light">Upload Light Theme Logo (PNG, JPG, WebP, SVG)</label>
+                        <input type="file" id="site_logo_light" name="site_logo_light" accept="image/*" class="admin-input" required>
+                    </div>
+                    <div class="form-actions" style="justify-content:flex-start;">
+                        <button type="submit" class="btn-save"><i class="bi bi-floppy" aria-hidden="true"></i> Upload Light Logo</button>
+                    </div>
+                </form>
+
+                <?php if ($hasCustomLightLogo): ?>
+                <form method="POST" style="margin-top:12px;">
+                    <input type="hidden" name="action" value="reset_logo_light">
+                    <button type="submit" class="btn-cancel" onclick="return confirm('Remove light theme logo and use adaptive burgundy plate?')"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Remove Light Logo</button>
                 </form>
                 <?php endif; ?>
             </div>

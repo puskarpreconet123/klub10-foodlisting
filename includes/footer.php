@@ -3,8 +3,12 @@
     <div class="footer-grid">
         <div class="footer-col" id="about-section">
             <div class="footer-brand">
-                <span class="footer-logo-badge">
-                    <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= escHtml(SITE_NAME) ?> Logo" class="footer-logo-img">
+                <?php $footerLightLogoUrl = get_site_logo_light(); ?>
+                <span class="footer-logo-badge<?= $footerLightLogoUrl ? ' has-light-logo' : '' ?>">
+                    <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= escHtml(SITE_NAME) ?> Logo" class="footer-logo-img logo-img--dark">
+                    <?php if ($footerLightLogoUrl): ?>
+                        <img src="<?= escHtml($footerLightLogoUrl) ?>" alt="<?= escHtml(SITE_NAME) ?> Logo" class="footer-logo-img logo-img--light">
+                    <?php endif; ?>
                 </span>
                 <div>
                     <div class="footer-brand-name"><?= escHtml(SITE_FULL_NAME) ?></div>

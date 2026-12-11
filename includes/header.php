@@ -14,9 +14,13 @@ $isHome = ($currentPage === 'index.php');
 ?>
 <header class="site-header<?= $minimal ? ' site-header--minimal' : '' ?>" id="site-header">
     <div class="header-inner k10-container">
+        <?php $lightLogoUrl = get_site_logo_light(); ?>
         <a href="<?= SITE_URL ?>/index.php" class="logo" aria-label="<?= escHtml(SITE_NAME) ?> Home">
-            <span class="logo-badge">
-                <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= escHtml(SITE_NAME) ?> Logo">
+            <span class="logo-badge<?= $lightLogoUrl ? ' has-light-logo' : '' ?>">
+                <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= escHtml(SITE_NAME) ?> Logo" class="logo-img--dark">
+                <?php if ($lightLogoUrl): ?>
+                    <img src="<?= escHtml($lightLogoUrl) ?>" alt="<?= escHtml(SITE_NAME) ?> Logo" class="logo-img--light">
+                <?php endif; ?>
             </span>
         </a>
 
@@ -88,7 +92,11 @@ $isHome = ($currentPage === 'index.php');
                 <?php endif; ?>
 
                 <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav-drawer">
-                    <i class="bi bi-list" aria-hidden="true"></i>
+                    <span class="hamburger-box" aria-hidden="true">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </span>
                 </button>
             <?php endif; ?>
         </div>
@@ -101,14 +109,11 @@ $isHome = ($currentPage === 'index.php');
             <a href="<?= SITE_URL ?>/index.php#hero-top" class="mobile-nav-link<?= $isHome ? ' active' : '' ?>" data-nav="home">
                 <i class="bi bi-house-door" aria-hidden="true"></i> Home
             </a>
-            <a href="<?= SITE_URL ?>/index.php#menu-sections" class="mobile-nav-link" data-nav="menu">
-                <i class="bi bi-book" aria-hidden="true"></i> Menu
-            </a>
-            <a href="<?= SITE_URL ?>/index.php#about-section" class="mobile-nav-link" data-nav="about">
-                <i class="bi bi-info-circle" aria-hidden="true"></i> About
-            </a>
             <a href="<?= SITE_URL ?>/index.php#hero-offers" class="mobile-nav-link" data-nav="offers">
                 <i class="bi bi-tag" aria-hidden="true"></i> Offers
+            </a>
+            <a href="<?= SITE_URL ?>/index.php#menu-sections" class="mobile-nav-link" data-nav="menu">
+                <i class="bi bi-book" aria-hidden="true"></i> Menu
             </a>
             <a href="<?= SITE_URL ?>/index.php#contact-section" class="mobile-nav-link" data-nav="contact">
                 <i class="bi bi-telephone" aria-hidden="true"></i> Contact
@@ -156,17 +161,26 @@ if (typeof logoutUser !== 'function') {
     if (toggle && drawer) {
         var setDrawerState = function(open) {
             drawer.classList.toggle('is-open', open);
+            toggle.classList.toggle('is-open', open);
             drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
             toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-            toggle.innerHTML = open
-                ? '<i class="bi bi-x-lg" aria-hidden="true"></i>'
-                : '<i class="bi bi-list" aria-hidden="true"></i>';
         };
-        toggle.addEventListener('click', function() {
+        toggle.addEventListener('click', function(e) {
+            e.stopPropagation();
             setDrawerState(!drawer.classList.contains('is-open'));
         });
         drawer.querySelectorAll('a').forEach(function(link) {
             link.addEventListener('click', function() { setDrawerState(false); });
+        });
+        document.addEventListener('click', function(e) {
+            if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !toggle.contains(e.target)) {
+                setDrawerState(false);
+            }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+                setDrawerState(false);
+            }
         });
     }
 

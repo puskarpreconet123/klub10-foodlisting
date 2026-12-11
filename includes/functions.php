@@ -120,6 +120,17 @@ function get_site_logo(): string {
     return SITE_URL . '/assets/images/logo-white.png';
 }
 
+function get_site_logo_light(): string {
+    $custom = get_site_setting('site_logo_light');
+    if ($custom) {
+        $diskPath = __DIR__ . '/../assets/images/brand/' . $custom;
+        if (is_file($diskPath)) {
+            return SITE_URL . '/assets/images/brand/' . rawurlencode($custom) . '?v=' . filemtime($diskPath);
+        }
+    }
+    return '';
+}
+
 function get_hero_bg(): string {
     $custom = get_site_setting('hero_bg');
     if ($custom) {
