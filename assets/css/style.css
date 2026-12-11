@@ -145,20 +145,30 @@ h1, h2, h3, h4, h5, h6 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, rgba(87, 13, 27, 0.9) 0%, rgba(29, 4, 9, 0.95) 100%);
-    border: 1px solid var(--k10-gold-border);
-    padding: 6px 10px;
-    border-radius: 12px;
-    box-shadow: var(--k10-shadow-xs);
-    transition: transform 0.2s var(--ease-spring), border-color 0.2s ease;
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    transition: transform 0.2s var(--ease-spring);
 }
 
 .site-header .logo:hover .logo-badge {
     transform: scale(1.03);
-    border-color: var(--k10-gold);
 }
 
-.logo-badge img { height: 26px; width: auto; object-fit: contain; }
+.logo-badge img { height: 36px; width: auto; object-fit: contain; }
+[data-theme="light"] .logo-badge,
+[data-theme="light"] .footer-logo-badge {
+    background: var(--k10-grad-burgundy);
+    border: 1px solid var(--k10-accent-border);
+    padding: 5px 12px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(53, 18, 28, 0.14);
+}
+[data-theme="light"] .logo-badge img,
+[data-theme="light"] .footer-logo-img {
+    height: 30px;
+}
 
 .logo-meta { display: flex; flex-direction: column; line-height: 1.15; }
 .logo-title {
@@ -1770,8 +1780,8 @@ h1, h2, h3, h4, h5, h6 {
 .site-footer { background: var(--k10-footer-bg); border-top: 1px solid var(--k10-accent-border); color: var(--k10-text-secondary); padding: 48px 28px 28px; margin-top: auto; }
 .footer-grid { max-width: 1380px; margin: 0 auto 30px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 28px; }
 .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.footer-logo-badge { display: inline-flex; align-items: center; justify-content: center; background: var(--k10-burgundy); border: 1px solid var(--k10-gold-border); padding: 6px 10px; border-radius: 10px; }
-.footer-logo-img { height: 28px; width: auto; object-fit: contain; }
+.footer-logo-badge { display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; padding: 0; }
+.footer-logo-img { height: 36px; width: auto; object-fit: contain; }
 .footer-brand-name { font-family: var(--k10-font-display); font-weight: 800; color: var(--k10-text-primary); font-size: 1rem; }
 .footer-tagline { font-size: 0.78rem; color: var(--k10-accent); font-weight: 600; }
 .footer-desc { font-size: 0.82rem; line-height: 1.55; margin-bottom: 14px; color: var(--k10-text-secondary); }
