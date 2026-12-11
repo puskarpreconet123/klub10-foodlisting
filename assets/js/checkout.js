@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderOrderSummary();
     setupForm();
     setupDeliveryToggle();
+    setupPaymentToggle();
     setupLocationPicker();
     setupCoupon();
 });
@@ -116,10 +117,34 @@ function setupForm() {
     });
 }
 
+function setupPaymentToggle() {
+    const options = document.querySelectorAll('.payment-option[data-method]');
+    if (!options.length) return;
+    options.forEach(btn => {
+        btn.addEventListener('click', () => {
+            paymentMethod = btn.dataset.method || 'cod';
+            options.forEach(opt => {
+                const isActive = opt === btn;
+                opt.classList.toggle('payment-option--active', isActive);
+                opt.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+            const errEl = document.getElementById('checkout-error');
+            if (errEl) errEl.style.display = 'none';
+        });
+    });
+}
+
 async function submitOrder() {
     const btn = document.getElementById('btn-place-order');
     btn.disabled = true;
     btn.classList.add('loading');
+
+    if (paymentMethod === 'online') {
+        showError('Online payment is coming in a future update. Please select Cash on Delivery / Pay on Pickup to place your order.');
+        btn.disabled = false;
+        btn.classList.remove('loading');
+        return;
+    }
 
     const form = document.getElementById('checkout-form');
     const address = form.querySelector('#address').value.trim();

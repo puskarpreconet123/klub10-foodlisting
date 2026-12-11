@@ -123,24 +123,24 @@ include __DIR__ . '/includes/header.php';
                     <div class="form-card-title">
                         <span>2. Payment Method</span>
                     </div>
-                    <div class="payment-options-list">
-                        <div class="payment-option payment-option--active">
+                    <div class="payment-options-list" role="radiogroup" aria-label="Payment Method">
+                        <button type="button" class="payment-option payment-option--active" data-method="cod" aria-pressed="true">
                             <span class="payment-option-icon"><i class="bi bi-cash-stack" aria-hidden="true"></i></span>
                             <div class="payment-option-body">
                                 <div class="payment-option-title">Cash on Delivery / Pay on Pickup</div>
                                 <div class="payment-option-sub">Pay in INR (<?= APP_CURRENCY ?>) when your order arrives</div>
                             </div>
                             <span class="payment-selected-badge"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Selected</span>
-                        </div>
+                        </button>
 
-                        <div class="payment-option payment-option--disabled" aria-disabled="true" title="Coming in future updates">
+                        <button type="button" class="payment-option" data-method="online" aria-pressed="false">
                             <span class="payment-option-icon"><i class="bi bi-credit-card-2-front" aria-hidden="true"></i></span>
                             <div class="payment-option-body">
                                 <div class="payment-option-title">Pay Online (UPI / Cards / NetBanking)</div>
                                 <div class="payment-option-sub">Fast digital payments — coming in future updates</div>
                             </div>
                             <span class="payment-soon-badge">Coming Soon</span>
-                        </div>
+                        </button>
                     </div>
                 </div>
 
