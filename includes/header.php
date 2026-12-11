@@ -18,10 +18,6 @@ $isHome = ($currentPage === 'index.php');
             <span class="logo-badge">
                 <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= escHtml(SITE_NAME) ?> Logo">
             </span>
-            <span class="logo-meta">
-                <strong class="logo-title"><?= escHtml(SITE_NAME) ?></strong>
-                <small class="logo-subtitle">Bar &amp; Sky Lounge</small>
-            </span>
         </a>
 
         <?php if (!$minimal): ?>
@@ -52,6 +48,10 @@ $isHome = ($currentPage === 'index.php');
         <?php endif; ?>
 
         <div class="header-right">
+            <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
+                <span class="theme-toggle-icon theme-toggle-icon--sun" aria-hidden="true"><i class="bi bi-sun-fill"></i></span>
+                <span class="theme-toggle-icon theme-toggle-icon--moon" aria-hidden="true"><i class="bi bi-moon-stars-fill"></i></span>
+            </button>
             <?php if ($minimal): ?>
                 <a href="<?= SITE_URL ?>/index.php" class="k10-btn k10-btn--ghost k10-btn--sm">
                     <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Menu
@@ -136,6 +136,7 @@ $isHome = ($currentPage === 'index.php');
     </div>
     <?php endif; ?>
 </header>
+<script src="<?= SITE_URL ?>/assets/js/theme.js?v=<?= filemtime(__DIR__ . '/../assets/js/theme.js') ?>"></script>
 <?php if (!$minimal): ?>
 <script>
 if (typeof logoutUser !== 'function') {
@@ -232,11 +233,18 @@ if (typeof logoutUser !== 'function') {
         }
 
         navLinks.forEach(function(link) {
-            link.addEventListener('click', function() {
+            link.addEventListener('click', function(e) {
                 var key = link.getAttribute('data-nav');
                 if (key) {
                     setActiveNav(key);
                     manualNavLockUntil = Date.now() + 900;
+                    if (key === 'home' && document.getElementById('hero-top')) {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        if (window.location.hash) {
+                            history.replaceState(null, '', window.location.pathname + window.location.search);
+                        }
+                    }
                 }
             });
         });

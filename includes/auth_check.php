@@ -27,6 +27,7 @@ function current_user(): array {
         'id'    => $_SESSION['user_id'] ?? null,
         'name'  => $_SESSION['user_name'] ?? '',
         'email' => $_SESSION['user_email'] ?? '',
+        'phone' => $_SESSION['user_phone'] ?? '',
         'role'  => $_SESSION['user_role'] ?? 'customer',
     ];
 }

@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderOrderSummary();
     setupForm();
     setupDeliveryToggle();
+    setupLocationPicker();
     setupCoupon();
 });
 
@@ -242,4 +243,100 @@ function showCouponMessage(text, type) {
     msg.textContent = text;
     msg.className = `coupon-message ${type}`;
     msg.style.display = 'block';
+}
+
+// ─── Current Location Picker (Geolocation + Reverse Geocode) ───
+function setupLocationPicker() {
+    const btn = document.getElementById('btn-use-location');
+    const addrInput = document.getElementById('address');
+    if (!btn || !addrInput) return;
+
+    btn.addEventListener('click', () => {
+        requestCurrentLocation(false);
+    });
+
+    // If user already granted location permission and address is empty, auto-fill it
+    if (deliveryType === 'delivery' && !addrInput.value.trim() && navigator.permissions && navigator.permissions.query) {
+        navigator.permissions.query({ name: 'geolocation' }).then((status) => {
+            if (status.state === 'granted' && !addrInput.value.trim()) {
+                requestCurrentLocation(true);
+            }
+        }).catch(() => {});
+    }
+}
+
+function setLocationStatus(message, type) {
+    const statusEl = document.getElementById('location-status');
+    if (!statusEl) return;
+    statusEl.textContent = message || '';
+    statusEl.className = 'location-status' + (type ? ` is-${type}` : '');
+}
+
+function requestCurrentLocation(isAuto) {
+    const btn = document.getElementById('btn-use-location');
+    const addrInput = document.getElementById('address');
+    if (!btn || !addrInput) return;
+
+    if (!('geolocation' in navigator)) {
+        if (!isAuto) {
+            setLocationStatus('Geolocation is not supported by your browser. Please enter your address manually.', 'error');
+        }
+        return;
+    }
+
+    const originalHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="bi bi-arrow-repeat" aria-hidden="true"></i> <span>Locating...</span>';
+    setLocationStatus('Requesting your current location...', '');
+
+    navigator.geolocation.getCurrentPosition(
+        async (position) => {
+            const { latitude, longitude } = position.coords;
+            try {
+                const formatted = await reverseGeocode(latitude, longitude);
+                addrInput.value = formatted;
+                setLocationStatus('Current location detected. You can add flat/landmark details if needed.', 'success');
+            } catch (_) {
+                addrInput.value = `Lat: ${latitude.toFixed(5)}, Lng: ${longitude.toFixed(5)}`;
+                setLocationStatus('Coordinates detected. Please add your street/flat details.', 'success');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        },
+        (err) => {
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+            if (isAuto) {
+                setLocationStatus('', '');
+                return;
+            }
+            if (err.code === err.PERMISSION_DENIED) {
+                setLocationStatus('Location permission denied. Please allow location access or enter your address manually.', 'error');
+            } else if (err.code === err.POSITION_UNAVAILABLE) {
+                setLocationStatus('Location unavailable. Please enter your address manually.', 'error');
+            } else {
+                setLocationStatus('Location request timed out. Please try again or enter your address manually.', 'error');
+            }
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+    );
+}
+
+async function reverseGeocode(lat, lon) {
+    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`;
+    const res = await fetch(url, {
+        headers: { 'Accept': 'application/json' }
+    });
+    if (!res.ok) throw new Error('Reverse geocoding failed');
+    const data = await res.json();
+    const a = data.address || {};
+    const parts = [
+        [a.house_number, a.road].filter(Boolean).join(' '),
+        a.neighbourhood || a.suburb || a.residential,
+        a.city || a.town || a.village || a.county,
+        a.state,
+        a.postcode
+    ].filter(Boolean);
+    return parts.length ? parts.join(', ') : (data.display_name || `${lat.toFixed(5)}, ${lon.toFixed(5)}`);
 }

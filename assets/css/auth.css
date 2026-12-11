@@ -5,12 +5,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    --bg:           #1D0409;
-    --surface:      #FFF5E6;
-    --surface-muted:#F4E3CA;
-    --ink:          #21191B;
-    --ink-muted:    #635155;
-    --border:       #E8D2B5;
+    --bg:           var(--k10-bg-main, #300711);
+    --surface:      var(--k10-card-elevated, #FFF5E6);
+    --surface-muted:var(--k10-card-elevated-muted, #F4E3CA);
+    --ink:          var(--k10-card-elevated-ink, #21191B);
+    --ink-muted:    var(--k10-card-elevated-ink-muted, #635155);
+    --border:       var(--k10-card-elevated-border, #E8D2B5);
     --emerald:      #16A34A;
     --emerald-soft: #ECFDF5;
     --danger:       #DC2626;
@@ -23,7 +23,7 @@
 
 body {
     font-family: var(--k10-font-sans, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
-    background: var(--k10-burgundy-deep, #1D0409);
+    background: var(--k10-bg-main, #300711);
     background-image: var(--k10-grad-page, radial-gradient(circle at 20% 0%, #570D1B 0%, #300711 52%, #1D0409 100%));
     color: var(--ink);
     min-height: 100vh;
@@ -39,19 +39,26 @@ body {
     max-width: 440px;
 }
 
+.auth-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
 .auth-back-link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     font-size: 0.84rem;
     font-weight: 600;
-    color: var(--k10-gold, #F5B52E);
+    color: var(--k10-accent, #F5B52E);
     text-decoration: none;
-    margin-bottom: 14px;
-    transition: opacity 0.18s ease;
+    transition: opacity 0.18s ease, color 0.18s ease;
 }
 
-.auth-back-link:hover { opacity: 0.85; color: var(--k10-cream, #FFF5E6); }
+.auth-back-link:hover { opacity: 0.85; color: var(--k10-text-primary, #FFF5E6); }
 
 @keyframes cardIn {
     from { opacity: 0; transform: translateY(12px); }
@@ -63,7 +70,7 @@ body {
     border: 1px solid var(--border);
     border-radius: 22px;
     padding: 32px 28px;
-    box-shadow: 0 18px 40px -16px rgba(17, 24, 39, 0.12);
+    box-shadow: var(--k10-shadow-float, 0 18px 40px -16px rgba(17, 24, 39, 0.12));
     animation: cardIn 0.4s var(--ease-expo);
 }
 
@@ -99,6 +106,7 @@ body {
 }
 
 .auth-subtitle {
+    margin-top: 5vh;
     font-size: 0.86rem;
     color: var(--ink-muted);
 }

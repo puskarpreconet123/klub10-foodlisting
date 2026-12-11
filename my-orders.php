@@ -29,6 +29,7 @@ if (!empty($orderIds)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Orders — <?= escHtml(SITE_FULL_NAME) ?></title>
     <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
+    <?php include __DIR__ . '/includes/theme_head.php'; ?>
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/design-system.css?v=<?= filemtime(__DIR__ . '/assets/css/design-system.css') ?>">
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>">
     <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">

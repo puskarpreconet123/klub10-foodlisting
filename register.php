@@ -21,6 +21,7 @@ $redirect_after = isset($_SESSION['checkout_redirect']) ? 'checkout' : '';
     <title>Create Account — <?= SITE_FULL_NAME ?></title>
     <meta name="description" content="Register for a <?= SITE_FULL_NAME ?> account to enjoy gourmet food delivery &amp; takeaway in Kolkata.">
     <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
+    <?php include __DIR__ . '/includes/theme_head.php'; ?>
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/design-system.css?v=<?= filemtime(__DIR__ . '/assets/css/design-system.css') ?>">
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/auth.css?v=<?= filemtime(__DIR__ . '/assets/css/auth.css') ?>">
     <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">
@@ -28,14 +29,19 @@ $redirect_after = isset($_SESSION['checkout_redirect']) ? 'checkout' : '';
 <body>
 
 <div class="auth-container">
-    <a href="<?= SITE_URL ?>/index.php" class="auth-back-link">← Back to Menu</a>
+    <div class="auth-topbar">
+        <a href="<?= SITE_URL ?>/index.php" class="auth-back-link">← Back to Menu</a>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
+            <span class="theme-toggle-icon theme-toggle-icon--sun" aria-hidden="true"><i class="bi bi-sun-fill"></i></span>
+            <span class="theme-toggle-icon theme-toggle-icon--moon" aria-hidden="true"><i class="bi bi-moon-stars-fill"></i></span>
+        </button>
+    </div>
     <div class="auth-card">
 
         <div class="auth-logo">
             <div class="auth-logo-icon">
                 <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= escHtml(SITE_NAME) ?> Logo">
             </div>
-            <h1><?= escHtml(SITE_NAME) ?></h1>
             <p class="auth-subtitle">Create your account in seconds</p>
         </div>
 
@@ -191,5 +197,6 @@ document.getElementById('reg-form').addEventListener('submit', async function(e)
     }
 });
 </script>
+<script src="<?= SITE_URL ?>/assets/js/theme.js?v=<?= filemtime(__DIR__ . '/assets/js/theme.js') ?>"></script>
 </body>
 </html>

@@ -42,6 +42,7 @@ function handle_login(): void {
     $_SESSION['user_id']    = $user['id'];
     $_SESSION['user_name']  = $user['name'];
     $_SESSION['user_email'] = $user['email'];
+    $_SESSION['user_phone'] = $user['phone'] ?? '';
     $_SESSION['user_role']  = $user['role'];
 
     $redirect = $user['role'] === 'admin' ? SITE_URL . '/admin/' : SITE_URL . '/index.php';
@@ -89,6 +90,7 @@ function handle_register(): void {
     $_SESSION['user_id']    = $userId;
     $_SESSION['user_name']  = $name;
     $_SESSION['user_email'] = $email;
+    $_SESSION['user_phone'] = $phone;
     $_SESSION['user_role']  = 'customer';
 
     $redirect = SITE_URL . '/index.php';
