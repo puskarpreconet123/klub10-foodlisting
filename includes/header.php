@@ -13,6 +13,27 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 $isHome = ($currentPage === 'index.php');
 ?>
 <header class="site-header<?= $minimal ? ' site-header--minimal' : '' ?>" id="site-header">
+    <?php if (!$minimal): ?>
+    <div class="pwa-install-strip" id="pwa-install-strip" role="region" aria-label="Install app">
+        <div class="pwa-strip-inner k10-container">
+            <div class="pwa-strip-info">
+                <span class="pwa-strip-icon"><i class="bi bi-phone" aria-hidden="true"></i></span>
+                <div class="pwa-strip-text">
+                    <strong>Download to use as an app</strong>
+                    <span>Full-screen ordering &amp; quick shortcut</span>
+                </div>
+            </div>
+            <div class="pwa-strip-actions">
+                <button type="button" class="pwa-strip-btn" id="pwa-install-btn">
+                    <i class="bi bi-download" aria-hidden="true"></i> Install
+                </button>
+                <button type="button" class="pwa-strip-close" id="pwa-strip-close" aria-label="Dismiss install banner">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
     <div class="header-inner k10-container">
         <?php $lightLogoUrl = get_site_logo_light(); ?>
         <a href="<?= SITE_URL ?>/index.php" class="logo" aria-label="<?= escHtml(SITE_NAME) ?> Home">
@@ -184,6 +205,22 @@ if (typeof logoutUser !== 'function') {
         });
     }
 
+    var menuDropdownWrap = document.getElementById('header-menu-dropdown-wrap');
+    var menuDropdown = document.getElementById('header-menu-dropdown');
+    if (menuDropdownWrap && menuDropdown) {
+        menuDropdown.addEventListener('click', function(e) {
+            var item = e.target.closest('.nav-dropdown-item');
+            if (!item) return;
+            menuDropdownWrap.classList.add('is-closed');
+            if (document.activeElement && menuDropdownWrap.contains(document.activeElement)) {
+                document.activeElement.blur();
+            }
+        });
+        menuDropdownWrap.addEventListener('mouseleave', function() {
+            menuDropdownWrap.classList.remove('is-closed');
+        });
+    }
+
     var headerCartBtn = document.getElementById('header-cart-btn');
     if (headerCartBtn) {
         headerCartBtn.addEventListener('click', function() {
@@ -302,6 +339,97 @@ if (typeof logoutUser !== 'function') {
         document.addEventListener('DOMContentLoaded', initNavSpy);
     } else {
         initNavSpy();
+    }
+
+    // PWA Install & Shortcut Support
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            navigator.serviceWorker.register('<?= SITE_URL ?>/sw.js').catch(function() {});
+        });
+    }
+
+    var installStrip = document.getElementById('pwa-install-strip');
+    var installBtn = document.getElementById('pwa-install-btn');
+    var stripCloseBtn = document.getElementById('pwa-strip-close');
+    var deferredPrompt = null;
+    var isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.matchMedia('(display-mode: minimal-ui)').matches ||
+        window.navigator.standalone === true ||
+        document.referrer.indexOf('android-app://') === 0;
+    var isInstalledOrDismissed = false;
+    try {
+        isInstalledOrDismissed = localStorage.getItem('k10_pwa_installed') === '1' ||
+            sessionStorage.getItem('k10_pwa_strip_dismissed') === '1';
+    } catch (_) {}
+
+    var hideInstallStrip = function() {
+        if (installStrip) installStrip.style.display = 'none';
+    };
+
+    if (installStrip && (isStandalone || isInstalledOrDismissed)) {
+        hideInstallStrip();
+    }
+
+    if (navigator.getInstalledRelatedApps) {
+        navigator.getInstalledRelatedApps().then(function(apps) {
+            if (apps && apps.length > 0) {
+                hideInstallStrip();
+                try { localStorage.setItem('k10_pwa_installed', '1'); } catch (_) {}
+            }
+        }).catch(function() {});
+    }
+
+    if (stripCloseBtn && installStrip) {
+        stripCloseBtn.addEventListener('click', function() {
+            hideInstallStrip();
+            try { sessionStorage.setItem('k10_pwa_strip_dismissed', '1'); } catch (_) {}
+        });
+    }
+
+    window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installStrip && !isStandalone && !isInstalledOrDismissed) {
+            installStrip.classList.add('can-install');
+        }
+    });
+
+    window.addEventListener('appinstalled', function() {
+        deferredPrompt = null;
+        isInstalledOrDismissed = true;
+        hideInstallStrip();
+        try { localStorage.setItem('k10_pwa_installed', '1'); } catch (_) {}
+        if (typeof showToast === 'function') {
+            showToast('KLUBB 10 app installed!', 'success');
+        }
+    });
+
+    if (installBtn) {
+        installBtn.addEventListener('click', function() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(function(choice) {
+                    if (choice && choice.outcome === 'accepted') {
+                        isInstalledOrDismissed = true;
+                        hideInstallStrip();
+                        try { localStorage.setItem('k10_pwa_installed', '1'); } catch (_) {}
+                    }
+                    deferredPrompt = null;
+                });
+                return;
+            }
+            var ua = navigator.userAgent || '';
+            var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+            var msg = isIOS
+                ? 'Tap the Share button at the bottom and choose "Add to Home Screen".'
+                : 'Open browser menu (⋮) and tap "Install app" or "Add to Home screen".';
+            if (typeof showToast === 'function') {
+                showToast(msg, 'info');
+            } else {
+                alert(msg);
+            }
+        });
     }
 })();
 </script>

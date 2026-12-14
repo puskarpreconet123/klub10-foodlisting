@@ -1,0 +1,25 @@
+{
+  "name": "KLUBB 10 Bar & Sky Lounge",
+  "short_name": "KLUBB 10",
+  "description": "Order gourmet food, fresh seafood, and chef-driven menus from KLUBB 10 Bar & Sky Lounge.",
+  "start_url": "./index.php",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1D0409",
+  "theme_color": "#300711",
+  "icons": [
+    {
+      "src": "assets/images/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

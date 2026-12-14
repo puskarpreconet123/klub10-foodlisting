@@ -289,6 +289,12 @@ h1, h2, h3, h4, h5, h6 {
     visibility: visible;
     transform: translateY(0);
 }
+.nav-dropdown.is-closed .nav-dropdown-menu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    pointer-events: none;
+}
 
 .nav-dropdown-item {
     display: flex;
@@ -318,6 +324,97 @@ h1, h2, h3, h4, h5, h6 {
     height: 38px;
     font-size: 0.83rem;
 }
+
+/* PWA Install Banner Strip */
+.pwa-install-strip {
+    display: none;
+    background: linear-gradient(90deg, rgba(29, 4, 9, 0.98) 0%, rgba(87, 13, 27, 0.96) 50%, rgba(29, 4, 9, 0.98) 100%);
+    border-bottom: 1px solid var(--k10-gold-border);
+    padding: 7px 0;
+}
+.pwa-install-strip.can-install {
+    display: block;
+}
+@media all and (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
+    .pwa-install-strip { display: none !important; }
+}
+.pwa-strip-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.pwa-strip-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+.pwa-strip-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--k10-gold-soft);
+    border: 1px solid var(--k10-gold-border);
+    color: var(--k10-gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+.pwa-strip-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    min-width: 0;
+}
+.pwa-strip-text strong {
+    font-family: var(--k10-font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--k10-white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.pwa-strip-text span {
+    font-size: 0.68rem;
+    color: var(--k10-text-light-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.pwa-strip-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.pwa-strip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--k10-grad-gold);
+    color: var(--k10-charcoal);
+    font-family: var(--k10-font-display);
+    font-size: 0.74rem;
+    font-weight: 800;
+    box-shadow: var(--k10-shadow-xs);
+}
+.pwa-strip-close {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--k10-text-light-muted);
+    font-size: 0.75rem;
+}
+.pwa-strip-close:hover { color: var(--k10-white); background: rgba(255, 245, 230, 0.1); }
 
 /* Header Cart Button */
 .header-cart-btn {
@@ -1877,6 +1974,8 @@ h1, h2, h3, h4, h5, h6 {
 
     .header-inner { gap: 8px; }
     .header-right { gap: 6px; }
+    .header-cart-btn { display: none; }
+    .pwa-install-strip { display: block; }
     .logo-badge { padding: 0; border-radius: 10px; }
     .logo-badge img { height: 26px; }
     [data-theme="light"] .logo-badge:not(.has-light-logo) { padding: 4px 9px; }
@@ -1886,8 +1985,14 @@ h1, h2, h3, h4, h5, h6 {
     .btn-header { padding: 7px 11px; font-size: 0.78rem; min-height: 36px; }
     .user-pill { padding: 6px 10px; font-size: 0.76rem; }
 
-    .hero-banner { min-height: 295px; }
-    .hero-inner { padding-top: 28px; padding-bottom: 32px; }
+    .hero-shell {
+        min-height: calc(100dvh - var(--header-h) - 62px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .hero-banner { min-height: 310px; flex: 1; }
+    .hero-inner { padding-top: 24px; padding-bottom: 26px; }
     .hero-desc { font-size: 0.84rem; margin-bottom: 18px; }
     .hero-rating-pill { display: none; }
     .hero-highlights { grid-template-columns: 1fr; gap: 8px; }

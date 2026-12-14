@@ -46,7 +46,11 @@ if (!empty($user['id'])) {
     data-free-delivery-above="<?= FREE_DELIVERY_ABOVE ?>">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#300711">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="<?= SITE_URL ?>/manifest.webmanifest">
     <title>Checkout — <?= escHtml(SITE_FULL_NAME) ?></title>
     <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
     <?php include __DIR__ . '/includes/theme_head.php'; ?>

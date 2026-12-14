@@ -683,6 +683,16 @@
     }
 }
 
+a, button, [role="button"], input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+[role="button"]:focus:not(:focus-visible) {
+    outline: none;
+}
+
 /* ============================================================
    Theme Toggle Button (Sun / Moon)
    ============================================================ */

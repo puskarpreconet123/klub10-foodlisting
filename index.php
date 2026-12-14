@@ -16,9 +16,14 @@ $activeCoupons = $pdo->query("SELECT * FROM coupons WHERE active = 1 ORDER BY cr
     data-free-delivery-above="<?= FREE_DELIVERY_ABOVE ?>">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#300711">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
     <title><?= escHtml(SITE_FULL_NAME) ?> — Order Online</title>
     <meta name="description" content="Welcome to <?= escHtml(SITE_FULL_NAME) ?>, a premier sky lounge in Gariahat, Kolkata, India. Enjoy gourmet food, fresh seafood, and chef-driven menus delivered fresh or ready for pickup.">
+    <link rel="manifest" href="<?= SITE_URL ?>/manifest.webmanifest">
     <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
     <?php include __DIR__ . '/includes/theme_head.php'; ?>
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/design-system.css?v=<?= filemtime(__DIR__ . '/assets/css/design-system.css') ?>">
