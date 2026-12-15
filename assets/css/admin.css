@@ -449,6 +449,8 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
     flex-direction: column;
     min-height: 100vh;
     min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
     transition: margin-left var(--transition);
 }
 
@@ -1836,7 +1838,7 @@ tr[data-active="0"] .item-title-cell {
     }
     .admin-sidebar.open { transform: translateX(0); }
     .admin-main { margin-left: 0; }
-    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .topbar-search-wrap { max-width: 240px; }
 }
 
@@ -1881,6 +1883,81 @@ tr[data-active="0"] .item-title-cell {
     .menu-table td.col-sizes { grid-column: 1 / span 3; grid-row: 3; }
     .menu-table td.col-status { grid-column: 1 / span 2; grid-row: 4; display: flex; align-items: center; }
     .menu-table td.col-actions { grid-column: 3; grid-row: 4; display: flex; justify-content: flex-end; }
+
+    /* Responsive Categories Cards on Mobile */
+    .cat-table thead { display: none; }
+    .cat-table, .cat-table tbody, .cat-table tr, .cat-table td { display: block; width: 100%; }
+    .cat-table tbody tr.cat-row {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 42px 1fr auto;
+        gap: 10px 12px;
+        align-items: center;
+    }
+    .cat-table td { padding: 0; border-bottom: none; }
+    .cat-table td.col-cat-icon    { grid-column: 1; grid-row: 1; }
+    .cat-table td.col-cat-name    { grid-column: 2; grid-row: 1; min-width: 0; }
+    .cat-table td.col-cat-actions { grid-column: 3; grid-row: 1; display: flex; justify-content: flex-end; }
+    .cat-table td.col-cat-status  { grid-column: 1 / span 2; grid-row: 2; }
+    .cat-table td.col-cat-sort    { grid-column: 2; grid-row: 2; justify-self: end; font-size: .78rem; width: auto; }
+    .cat-table td.col-cat-sort::before { content: 'Sort #'; color: var(--text-muted); font-weight: 500; }
+    .cat-table td.col-cat-items   { grid-column: 3; grid-row: 2; justify-self: end; }
+    .cat-table td.col-cat-items .status-badge::after { content: ' items'; font-weight: 600; }
+
+    /* Responsive Coupons Cards on Mobile */
+    .coupon-table thead { display: none; }
+    .coupon-table, .coupon-table tbody, .coupon-table tr, .coupon-table td { display: block; width: 100%; }
+    .coupon-table tbody tr.coupon-row {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 10px 12px;
+        align-items: center;
+    }
+    .coupon-table td { padding: 0; border-bottom: none; }
+    .coupon-table td.col-coupon-code    { grid-column: 1; grid-row: 1; font-size: .95rem; }
+    .coupon-table td.col-coupon-val     { grid-column: 2; grid-row: 1; text-align: right; color: var(--primary); }
+    .coupon-table td.col-coupon-actions { grid-column: 3; grid-row: 1; display: flex; justify-content: flex-end; }
+    .coupon-table td.col-coupon-type    { grid-column: 1; grid-row: 2; }
+    .coupon-table td.col-coupon-min     { grid-column: 2; grid-row: 2; font-size: .78rem; color: var(--text-muted); text-align: right; }
+    .coupon-table td.col-coupon-min::before { content: 'Min: '; }
+    .coupon-table td.col-coupon-status  { grid-column: 3; grid-row: 2; justify-self: end; }
+
+    /* Responsive Orders Cards on Mobile */
+    .orders-table thead { display: none; }
+    .orders-table, .orders-table tbody, .orders-table tr, .orders-table td { display: block; width: 100%; }
+    .orders-table tbody tr.order-row {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 10px 10px;
+        align-items: center;
+    }
+    .orders-table td { padding: 0; border-bottom: none; }
+    .orders-table td.col-order-id       { grid-column: 1; grid-row: 1; font-size: .92rem; }
+    .orders-table td.col-order-customer { grid-column: 2; grid-row: 1; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .orders-table td.col-order-total    { grid-column: 3; grid-row: 1; text-align: right; }
+    .orders-table td.col-order-date     { grid-column: 1 / span 2; grid-row: 2; color: var(--text-muted); }
+    .orders-table td.col-order-payment  { display: none; }
+    .orders-table td.col-order-delivery { display: none; }
+    .orders-table td.col-order-status   { grid-column: 3; grid-row: 2; justify-self: end; }
+    .orders-table td.col-order-actions  { grid-column: 1 / span 3; grid-row: 3; padding-top: 4px; }
+    .orders-table td.col-order-actions .status-select { flex: 1; min-width: 0; height: 36px; }
+    .orders-table td.col-order-actions .btn-update { height: 36px; padding: 0 16px; }
+
+    .table-footer { padding: 14px 16px; }
+}
+
+@media (max-width: 480px) {
+    .icon-picker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .stats-grid { gap: 10px; }
+    .stat-card { padding: 14px 12px; gap: 10px; min-width: 0; }
+    .stat-icon { width: 38px; height: 38px; font-size: 1.05rem; border-radius: 10px; }
+    .stat-value { font-size: 1.2rem; }
+    .stat-label { font-size: .72rem; }
 }
 
 /* ─── Premium Motion, Press Feedback, Modals & Skeletons ──── */

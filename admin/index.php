@@ -120,7 +120,7 @@ require __DIR__ . '/../includes/admin_sidebar.php';
             </div>
 
             <div style="overflow-x:auto;">
-                <table class="data-table" id="orders-table">
+                <table class="data-table orders-table" id="orders-table">
                     <thead>
                         <tr>
                             <th>Order ID</th>
@@ -138,25 +138,25 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                         <tr><td colspan="8" style="text-align:center;padding:40px;color:var(--text-muted);">No orders yet.</td></tr>
                         <?php else: foreach ($orders as $o): ?>
                         <tr class="order-row searchable-row" data-status="<?= $o['status'] ?>">
-                            <td><strong>#<?= $o['id'] ?></strong></td>
-                            <td><?= escHtml($o['customer_name']) ?></td>
-                            <td style="white-space:nowrap;font-size:.8rem;"><?= date('d M, H:i', strtotime($o['created_at'])) ?></td>
-                             <td>
+                            <td class="col-order-id"><strong>#<?= $o['id'] ?></strong></td>
+                            <td class="col-order-customer"><?= escHtml($o['customer_name']) ?></td>
+                            <td class="col-order-date" style="white-space:nowrap;font-size:.8rem;"><?= date('d M, H:i', strtotime($o['created_at'])) ?></td>
+                             <td class="col-order-total">
                                  <strong><?= APP_CURRENCY . number_format($o['total'], 2) ?></strong>
                                  <?php if (!empty($o['coupon_code'])): ?>
                                      <br><small style="color:var(--danger);font-size:.7rem;white-space:nowrap;">Discount: -<?= APP_CURRENCY . number_format($o['discount_amount'], 2) ?> (<?= escHtml($o['coupon_code']) ?>)</small>
                                  <?php endif; ?>
                              </td>
-                            <td>
+                            <td class="col-order-payment">
                                 <span class="payment-badge payment-cod"><i class="bi bi-cash-stack" aria-hidden="true"></i> COD</span>
                             </td>
-                            <td><?= $o['delivery_type'] === 'delivery' ? '<i class="bi bi-truck" aria-hidden="true"></i>' : '<i class="bi bi-shop" aria-hidden="true"></i>' ?></td>
-                            <td>
+                            <td class="col-order-delivery"><?= $o['delivery_type'] === 'delivery' ? '<i class="bi bi-truck" aria-hidden="true"></i>' : '<i class="bi bi-shop" aria-hidden="true"></i>' ?></td>
+                            <td class="col-order-status">
                                 <span class="status-badge <?= get_status_class($o['status']) ?>">
                                     <?= get_status_label($o['status']) ?>
                                 </span>
                             </td>
-                            <td>
+                            <td class="col-order-actions">
                                 <div style="display:flex;gap:6px;align-items:center;">
                                     <select class="status-select">
                                         <?php foreach ($statusOptions as $s): ?>

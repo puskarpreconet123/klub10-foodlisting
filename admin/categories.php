@@ -190,7 +190,7 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                     </div>
                 </div>
                 <div style="overflow-x:auto;">
-                <table class="data-table" id="categories-table">
+                <table class="data-table cat-table" id="categories-table">
                     <thead>
                         <tr>
                             <th>Icon</th>
@@ -210,16 +210,16 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                         </tr>
                         <?php else: foreach ($categories as $cat): ?>
                         <tr class="cat-row searchable-row">
-                            <td>
+                            <td class="col-cat-icon">
                                 <span class="cat-icon-badge">
                                     <?= render_category_icon($cat['icon'] ?? '', $cat['name']) ?>
                                 </span>
                             </td>
-                            <td>
+                            <td class="col-cat-name">
                                 <div class="cat-name-primary"><?= escHtml($cat['name']) ?></div>
                                 <div class="cat-slug-sub">/<?= escHtml($cat['slug']) ?></div>
                             </td>
-                            <td>
+                            <td class="col-cat-status">
                                 <form method="POST" style="display:inline;">
                                     <input type="hidden" name="action" value="toggle_status">
                                     <input type="hidden" name="id" value="<?= $cat['id'] ?>">
@@ -232,9 +232,9 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                                     </button>
                                 </form>
                             </td>
-                            <td class="row-index"><?= (int) $cat['sort_order'] ?></td>
-                            <td><span class="status-badge status-received"><?= (int) $cat['item_count'] ?></span></td>
-                            <td>
+                            <td class="row-index col-cat-sort"><?= (int) $cat['sort_order'] ?></td>
+                            <td class="col-cat-items"><span class="status-badge status-received"><?= (int) $cat['item_count'] ?></span></td>
+                            <td class="col-cat-actions">
                                 <div class="actions-cell">
                                     <a href="?edit=<?= $cat['id'] ?>#category-form-card"
                                        class="btn-icon-action btn-edit"

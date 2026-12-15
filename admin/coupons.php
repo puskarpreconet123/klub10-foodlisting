@@ -106,7 +106,7 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                     <div class="table-card-title">All Coupons (<?= count($coupons) ?>)</div>
                 </div>
                 <div style="overflow-x:auto;">
-                <table class="data-table" id="coupons-table">
+                <table class="data-table coupon-table" id="coupons-table">
                     <thead>
                         <tr>
                             <th>Code</th>
@@ -122,19 +122,17 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                         <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted);">No coupons created yet.</td></tr>
                         <?php else: foreach ($coupons as $coupon): ?>
                         <tr class="coupon-row searchable-row">
-                            <td><strong style="letter-spacing:0.5px;"><?= escHtml($coupon['code']) ?></strong></td>
-                            <td>
+                            <td class="col-coupon-code"><strong style="letter-spacing:0.5px;"><?= escHtml($coupon['code']) ?></strong></td>
+                            <td class="col-coupon-type">
                                 <span class="status-badge status-received">
                                     <?= $coupon['type'] === 'percent' ? 'Percentage' : 'Fixed' ?>
                                 </span>
                             </td>
-                            <td>
-                                <strong>
-                                    <?= $coupon['type'] === 'percent' ? $coupon['value'] . '%' : APP_CURRENCY . number_format($coupon['value'], 2) ?>
-                                </strong>
+                            <td class="col-coupon-val price-cell">
+                                <?= $coupon['type'] === 'percent' ? $coupon['value'] . '%' : APP_CURRENCY . number_format($coupon['value'], 2) ?>
                             </td>
-                            <td><?= APP_CURRENCY . number_format($coupon['min_order'], 2) ?></td>
-                            <td>
+                            <td class="col-coupon-min"><?= APP_CURRENCY . number_format($coupon['min_order'], 2) ?></td>
+                            <td class="col-coupon-status">
                                 <form method="POST" style="display:inline;">
                                     <input type="hidden" name="action" value="toggle_status">
                                     <input type="hidden" name="id" value="<?= $coupon['id'] ?>">
@@ -147,14 +145,26 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                                     </button>
                                 </form>
                             </td>
-                            <td>
-                                <a href="?edit=<?= $coupon['id'] ?>" class="action-btn btn-edit"><i class="bi bi-pencil" aria-hidden="true"></i> Edit</a>
-                                <form method="POST" style="display:inline;"
-                                      onsubmit="return confirm('Delete coupon <?= escHtml($coupon['code']) ?>?')">
-                                    <input type="hidden" name="action" value="delete">
-                                    <input type="hidden" name="id" value="<?= $coupon['id'] ?>">
-                                    <button type="submit" class="action-btn btn-delete"><i class="bi bi-trash" aria-hidden="true"></i> Del</button>
-                                </form>
+                            <td class="col-coupon-actions">
+                                <div class="actions-cell">
+                                    <a href="?edit=<?= $coupon['id'] ?>#coupon-form-card"
+                                       class="btn-icon-action btn-edit"
+                                       title="Edit <?= escHtml($coupon['code']) ?>"
+                                       aria-label="Edit <?= escHtml($coupon['code']) ?>">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i>
+                                    </a>
+                                    <form method="POST" style="display:inline;"
+                                          onsubmit="return confirm('Delete coupon <?= escHtml($coupon['code']) ?>?')">
+                                        <input type="hidden" name="action" value="delete">
+                                        <input type="hidden" name="id" value="<?= $coupon['id'] ?>">
+                                        <button type="submit"
+                                                class="btn-icon-action btn-delete"
+                                                title="Delete <?= escHtml($coupon['code']) ?>"
+                                                aria-label="Delete <?= escHtml($coupon['code']) ?>">
+                                            <i class="bi bi-trash" aria-hidden="true"></i>
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                         <?php endforeach; endif; ?>
@@ -188,8 +198,8 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                 $editCoupon = $editStmt->fetch();
             }
             ?>
-            <div class="form-card">
-                <h3 style="font-family:'Outfit',sans-serif;font-weight:700;color:var(--navy);margin-bottom:20px;">
+            <div class="form-card" id="coupon-form-card">
+                <h3 class="form-section-title">
                     <?= $editCoupon ? '<i class="bi bi-pencil" aria-hidden="true"></i> Edit Coupon' : '<i class="bi bi-plus-lg" aria-hidden="true"></i> Add Coupon' ?>
                 </h3>
                 <form method="POST">
@@ -225,11 +235,17 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                     </div>
 
                     <div class="admin-form-group">
-                        <label class="admin-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-                            <input type="checkbox" name="active" value="1" 
-                                 <?= (!isset($editCoupon) || $editCoupon['active']) ? 'checked' : '' ?>>
-                            Active / Redeemable
-                        </label>
+                        <div class="admin-toggle-row">
+                            <div>
+                                <div class="admin-toggle-title">Active / Redeemable</div>
+                                <div class="admin-toggle-desc">Allow customers to apply this code</div>
+                            </div>
+                            <label class="toggle-switch" aria-label="Active / Redeemable">
+                                <input type="checkbox" name="active" value="1"
+                                       <?= (!isset($editCoupon) || $editCoupon['active']) ? 'checked' : '' ?>>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
                     </div>
 
                     <div class="form-actions">
