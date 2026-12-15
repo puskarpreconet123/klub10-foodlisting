@@ -5,7 +5,7 @@ function require_admin(): void {
     require_login();
     $user = current_user();
     if ($user['role'] !== 'admin') {
-        header('Location: ' . SITE_URL . '/index.php');
+        header('Location: ' . SITE_URL . '/');
         exit;
     }
 }

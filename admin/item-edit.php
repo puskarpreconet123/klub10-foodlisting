@@ -112,14 +112,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
     <nav class="sidebar-nav">
         <div class="nav-section-label">Management</div>
-        <a href="<?= SITE_URL ?>/admin/index.php" class="nav-link"><span class="nav-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span> Orders</a>
-        <a href="<?= SITE_URL ?>/admin/menu.php" class="nav-link"><span class="nav-icon"><i class="bi bi-egg-fried" aria-hidden="true"></i></span> Menu Items</a>
-        <a href="<?= SITE_URL ?>/admin/categories.php" class="nav-link"><span class="nav-icon"><i class="bi bi-folder" aria-hidden="true"></i></span> Categories</a>
-        <a href="<?= SITE_URL ?>/admin/coupons.php" class="nav-link"><span class="nav-icon"><i class="bi bi-tag" aria-hidden="true"></i></span> Coupons</a>
-        <a href="<?= SITE_URL ?>/admin/settings.php" class="nav-link"><span class="nav-icon"><i class="bi bi-palette" aria-hidden="true"></i></span> Branding &amp; Logo</a>
+        <a href="<?= SITE_URL ?>/admin/" class="nav-link"><span class="nav-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span> Orders</a>
+        <a href="<?= SITE_URL ?>/admin/menu" class="nav-link"><span class="nav-icon"><i class="bi bi-egg-fried" aria-hidden="true"></i></span> Menu Items</a>
+        <a href="<?= SITE_URL ?>/admin/categories" class="nav-link"><span class="nav-icon"><i class="bi bi-folder" aria-hidden="true"></i></span> Categories</a>
+        <a href="<?= SITE_URL ?>/admin/coupons" class="nav-link"><span class="nav-icon"><i class="bi bi-tag" aria-hidden="true"></i></span> Coupons</a>
+        <a href="<?= SITE_URL ?>/admin/settings" class="nav-link"><span class="nav-icon"><i class="bi bi-palette" aria-hidden="true"></i></span> Branding &amp; Logo</a>
         <div class="nav-section-label">Actions</div>
-        <a href="<?= SITE_URL ?>/admin/item-edit.php" class="nav-link active"><span class="nav-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span> Add New Item</a>
-        <a href="<?= SITE_URL ?>/index.php" class="nav-link" target="_blank"><span class="nav-icon"><i class="bi bi-globe" aria-hidden="true"></i></span> View Site</a>
+        <a href="<?= SITE_URL ?>/admin/item-edit" class="nav-link active"><span class="nav-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span> Add New Item</a>
+        <a href="<?= SITE_URL ?>/" class="nav-link" target="_blank"><span class="nav-icon"><i class="bi bi-globe" aria-hidden="true"></i></span> View Site</a>
     </nav>
     <div class="sidebar-footer">
         <div class="sidebar-user">
@@ -129,7 +129,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="sidebar-user-role">Administrator</div>
             </div>
         </div>
-        <a href="<?= SITE_URL ?>/logout.php" class="sidebar-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</a>
+        <a href="<?= SITE_URL ?>/logout" class="sidebar-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</a>
     </div>
 </aside>
 
@@ -137,7 +137,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="admin-topbar">
         <div class="topbar-title"><?= $isEdit ? '<i class="bi bi-pencil" aria-hidden="true"></i> Edit Item' : '<i class="bi bi-plus-lg" aria-hidden="true"></i> Add New Item' ?></div>
         <div class="topbar-right">
-            <a href="<?= SITE_URL ?>/admin/menu.php" class="topbar-btn btn-secondary">← Back to Menu</a>
+            <a href="<?= SITE_URL ?>/admin/menu" class="topbar-btn btn-secondary">← Back to Menu</a>
         </div>
     </div>
 
@@ -251,7 +251,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </div>
 
                         <div class="form-actions">
-                            <a href="<?= SITE_URL ?>/admin/menu.php" class="btn-cancel">Cancel</a>
+                            <a href="<?= SITE_URL ?>/admin/menu" class="btn-cancel">Cancel</a>
                             <button type="submit" class="btn-save">
                                 <?= $isEdit ? '<i class="bi bi-floppy" aria-hidden="true"></i> Update Item' : '<i class="bi bi-plus-lg" aria-hidden="true"></i> Add Item' ?>
                             </button>
@@ -282,7 +282,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <?php if ($isEdit): ?>
                     <div class="form-card" style="margin-top:16px;">
                         <div class="form-section-title"><i class="bi bi-link-45deg" aria-hidden="true"></i> Quick Links</div>
-                        <a href="<?= SITE_URL ?>/index.php" target="_blank"
+                        <a href="<?= SITE_URL ?>/" target="_blank"
                            style="display:block;padding:10px;background:var(--bg);border-radius:8px;font-size:.85rem;color:var(--navy);">
                            👁 View on Menu →
                         </a>

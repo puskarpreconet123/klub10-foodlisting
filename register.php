@@ -5,7 +5,7 @@ require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/auth_check.php';
 
 if (is_logged_in()) {
-    header('Location: ' . SITE_URL . '/index.php');
+    header('Location: ' . SITE_URL . '/');
     exit;
 }
 if (isset($_GET['redirect']) && $_GET['redirect'] === 'checkout') {
@@ -30,7 +30,7 @@ $redirect_after = isset($_SESSION['checkout_redirect']) ? 'checkout' : '';
 
 <div class="auth-container">
     <div class="auth-topbar">
-        <a href="<?= SITE_URL ?>/index.php" class="auth-back-link">← Back to Menu</a>
+        <a href="<?= SITE_URL ?>/" class="auth-back-link">← Back to Menu</a>
         <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
             <span class="theme-toggle-icon theme-toggle-icon--sun" aria-hidden="true"><i class="bi bi-sun-fill"></i></span>
             <span class="theme-toggle-icon theme-toggle-icon--moon" aria-hidden="true"><i class="bi bi-moon-stars-fill"></i></span>
@@ -46,8 +46,8 @@ $redirect_after = isset($_SESSION['checkout_redirect']) ? 'checkout' : '';
         </div>
 
         <div class="auth-switcher">
-            <a href="<?= SITE_URL ?>/login.php<?= $redirect_after === 'checkout' ? '?redirect=checkout' : '' ?>" class="auth-switch-tab">Sign In</a>
-            <a href="<?= SITE_URL ?>/register.php<?= $redirect_after === 'checkout' ? '?redirect=checkout' : '' ?>" class="auth-switch-tab active">Create Account</a>
+            <a href="<?= SITE_URL ?>/login<?= $redirect_after === 'checkout' ? '?redirect=checkout' : '' ?>" class="auth-switch-tab">Sign In</a>
+            <a href="<?= SITE_URL ?>/register<?= $redirect_after === 'checkout' ? '?redirect=checkout' : '' ?>" class="auth-switch-tab active">Create Account</a>
         </div>
 
         <div class="auth-alert error"   id="reg-alert"></div>
@@ -128,7 +128,7 @@ $redirect_after = isset($_SESSION['checkout_redirect']) ? 'checkout' : '';
         </form>
 
         <div class="auth-footer">
-            Already have an account? <a href="<?= SITE_URL ?>/login.php<?= $redirect_after === 'checkout' ? '?redirect=checkout' : '' ?>">Sign In</a>
+            Already have an account? <a href="<?= SITE_URL ?>/login<?= $redirect_after === 'checkout' ? '?redirect=checkout' : '' ?>">Sign In</a>
         </div>
 
     </div>

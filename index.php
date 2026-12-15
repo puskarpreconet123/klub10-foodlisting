@@ -211,7 +211,7 @@ include __DIR__ . '/includes/header.php';
 
 <!-- ─── Mobile Bottom Navigation ────────────────────────────── -->
 <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile navigation">
-    <a href="<?= SITE_URL ?>/index.php" class="mobile-bottom-link active">
+    <a href="<?= SITE_URL ?>/" class="mobile-bottom-link active">
         <i class="bi bi-house-door-fill" aria-hidden="true"></i>
         <span>Home</span>
     </a>
@@ -222,7 +222,7 @@ include __DIR__ . '/includes/header.php';
         </span>
         <span>Cart</span>
     </button>
-    <a href="<?= $user ? SITE_URL . '/my-orders.php' : SITE_URL . '/login.php' ?>" class="mobile-bottom-link">
+    <a href="<?= $user ? SITE_URL . '/my-orders' : SITE_URL . '/login' ?>" class="mobile-bottom-link">
         <i class="bi bi-person" aria-hidden="true"></i>
         <span><?= $user ? 'Orders' : 'Account' ?></span>
     </a>

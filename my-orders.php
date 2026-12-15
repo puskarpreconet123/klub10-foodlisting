@@ -53,7 +53,7 @@ include __DIR__ . '/includes/header.php';
             <div class="empty-orders-icon"><i class="bi bi-bag" aria-hidden="true"></i></div>
             <h2 style="font-size:1.25rem;margin-bottom:6px;color:var(--ink);">No orders yet</h2>
             <p style="font-size:.9rem;color:var(--ink-muted);margin-bottom:20px;">Explore our menu and place your first order!</p>
-            <a href="<?= SITE_URL ?>/index.php" class="btn-header btn-primary-pill">Browse Menu</a>
+            <a href="<?= SITE_URL ?>/" class="btn-header btn-primary-pill">Browse Menu</a>
         </div>
     <?php else: ?>
         <?php foreach ($orders as $order):
@@ -89,7 +89,7 @@ include __DIR__ . '/includes/header.php';
 
                 <div class="order-footer">
                     <div class="order-total">Total: <?= format_price($order['total']) ?></div>
-                    <a href="<?= SITE_URL ?>/order-success.php?id=<?= $order['id'] ?>" class="btn-track-order">
+                    <a href="<?= SITE_URL ?>/order-success?id=<?= $order['id'] ?>" class="btn-track-order">
                         Track Order →
                     </a>
                 </div>

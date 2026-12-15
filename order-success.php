@@ -8,12 +8,12 @@ require_login();
 $user = current_user();
 
 $orderId = intval($_GET['id'] ?? 0);
-if (!$orderId) { header('Location: ' . SITE_URL . '/index.php'); exit; }
+if (!$orderId) { header('Location: ' . SITE_URL . '/'); exit; }
 
 $stmt = $pdo->prepare("SELECT * FROM orders WHERE id=? AND user_id=?");
 $stmt->execute([$orderId, $user['id']]);
 $order = $stmt->fetch();
-if (!$order) { header('Location: ' . SITE_URL . '/index.php'); exit; }
+if (!$order) { header('Location: ' . SITE_URL . '/'); exit; }
 
 $iStmt = $pdo->prepare("SELECT * FROM order_items WHERE order_id=?");
 $iStmt->execute([$orderId]);
@@ -132,8 +132,8 @@ include __DIR__ . '/includes/header.php';
     </div>
 
     <div class="success-actions">
-        <a href="<?= SITE_URL ?>/my-orders.php" class="btn-header btn-ghost" style="border:1px solid var(--border);background:var(--surface);">View All Orders</a>
-        <a href="<?= SITE_URL ?>/index.php" class="btn-header btn-primary-pill">Order More</a>
+        <a href="<?= SITE_URL ?>/my-orders" class="btn-header btn-ghost" style="border:1px solid var(--border);background:var(--surface);">View All Orders</a>
+        <a href="<?= SITE_URL ?>/" class="btn-header btn-primary-pill">Order More</a>
     </div>
 </main>
 

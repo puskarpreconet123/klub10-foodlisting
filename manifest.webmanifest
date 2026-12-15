@@ -2,7 +2,7 @@
   "name": "KLUBB 10 Bar & Sky Lounge",
   "short_name": "KLUBB 10",
   "description": "Order gourmet food, fresh seafood, and chef-driven menus from KLUBB 10 Bar & Sky Lounge.",
-  "start_url": "./index.php",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",

@@ -63,14 +63,14 @@ $categories = $pdo->query("SELECT c.*, COUNT(mi.id) as item_count FROM categorie
     </div>
     <nav class="sidebar-nav">
         <div class="nav-section-label">Management</div>
-        <a href="<?= SITE_URL ?>/admin/index.php" class="nav-link"><span class="nav-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span> Orders</a>
-        <a href="<?= SITE_URL ?>/admin/menu.php" class="nav-link"><span class="nav-icon"><i class="bi bi-egg-fried" aria-hidden="true"></i></span> Menu Items</a>
-        <a href="<?= SITE_URL ?>/admin/categories.php" class="nav-link active"><span class="nav-icon"><i class="bi bi-folder" aria-hidden="true"></i></span> Categories</a>
-        <a href="<?= SITE_URL ?>/admin/coupons.php" class="nav-link"><span class="nav-icon"><i class="bi bi-tag" aria-hidden="true"></i></span> Coupons</a>
-        <a href="<?= SITE_URL ?>/admin/settings.php" class="nav-link"><span class="nav-icon"><i class="bi bi-palette" aria-hidden="true"></i></span> Branding &amp; Logo</a>
+        <a href="<?= SITE_URL ?>/admin/" class="nav-link"><span class="nav-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span> Orders</a>
+        <a href="<?= SITE_URL ?>/admin/menu" class="nav-link"><span class="nav-icon"><i class="bi bi-egg-fried" aria-hidden="true"></i></span> Menu Items</a>
+        <a href="<?= SITE_URL ?>/admin/categories" class="nav-link active"><span class="nav-icon"><i class="bi bi-folder" aria-hidden="true"></i></span> Categories</a>
+        <a href="<?= SITE_URL ?>/admin/coupons" class="nav-link"><span class="nav-icon"><i class="bi bi-tag" aria-hidden="true"></i></span> Coupons</a>
+        <a href="<?= SITE_URL ?>/admin/settings" class="nav-link"><span class="nav-icon"><i class="bi bi-palette" aria-hidden="true"></i></span> Branding &amp; Logo</a>
         <div class="nav-section-label">Actions</div>
-        <a href="<?= SITE_URL ?>/admin/item-edit.php" class="nav-link"><span class="nav-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span> Add New Item</a>
-        <a href="<?= SITE_URL ?>/index.php" class="nav-link" target="_blank"><span class="nav-icon"><i class="bi bi-globe" aria-hidden="true"></i></span> View Site</a>
+        <a href="<?= SITE_URL ?>/admin/item-edit" class="nav-link"><span class="nav-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span> Add New Item</a>
+        <a href="<?= SITE_URL ?>/" class="nav-link" target="_blank"><span class="nav-icon"><i class="bi bi-globe" aria-hidden="true"></i></span> View Site</a>
     </nav>
     <div class="sidebar-footer">
         <div class="sidebar-user">
@@ -80,7 +80,7 @@ $categories = $pdo->query("SELECT c.*, COUNT(mi.id) as item_count FROM categorie
                 <div class="sidebar-user-role">Administrator</div>
             </div>
         </div>
-        <a href="<?= SITE_URL ?>/logout.php" class="sidebar-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</a>
+        <a href="<?= SITE_URL ?>/logout" class="sidebar-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</a>
     </div>
 </aside>
 
@@ -200,7 +200,7 @@ $categories = $pdo->query("SELECT c.*, COUNT(mi.id) as item_count FROM categorie
                             <?= $editCat ? '<i class="bi bi-floppy" aria-hidden="true"></i> Update' : '<i class="bi bi-plus-lg" aria-hidden="true"></i> Add Category' ?>
                         </button>
                         <?php if ($editCat): ?>
-                        <a href="<?= SITE_URL ?>/admin/categories.php" class="btn-cancel">Cancel</a>
+                        <a href="<?= SITE_URL ?>/admin/categories" class="btn-cancel">Cancel</a>
                         <?php endif; ?>
                     </div>
                 </form>

@@ -700,12 +700,12 @@ function proceedToCheckout() {
     if (!cart.length) { showToast('Your cart is empty!', 'error'); return; }
     const isLoggedIn = document.documentElement.dataset.loggedIn === '1';
     if (!isLoggedIn) {
-        window.location.href = `${SITE_URL}/login.php?redirect=checkout`;
+        window.location.href = `${SITE_URL}/login?redirect=checkout`;
         return;
     }
     // Save cart to sessionStorage before redirect
     saveCart();
-    window.location.href = `${SITE_URL}/checkout.php`;
+    window.location.href = `${SITE_URL}/checkout`;
 }
 
 // ─── Mobile Cart ──────────────────────────────────────────────

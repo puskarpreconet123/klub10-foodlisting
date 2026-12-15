@@ -12,9 +12,9 @@ function is_logged_in(): bool {
 
 function require_login(string $redirect = ''): void {
     if (!is_logged_in()) {
-        $target = $redirect ?: (SITE_URL . '/login.php');
+        $target = $redirect ?: (SITE_URL . '/login');
         if ($redirect === 'checkout') {
-            header('Location: ' . SITE_URL . '/login.php?redirect=checkout');
+            header('Location: ' . SITE_URL . '/login?redirect=checkout');
         } else {
             header('Location: ' . $target);
         }

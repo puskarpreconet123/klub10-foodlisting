@@ -45,9 +45,9 @@ function handle_login(): void {
     $_SESSION['user_phone'] = $user['phone'] ?? '';
     $_SESSION['user_role']  = $user['role'];
 
-    $redirect = $user['role'] === 'admin' ? SITE_URL . '/admin/' : SITE_URL . '/index.php';
+    $redirect = $user['role'] === 'admin' ? SITE_URL . '/admin/' : SITE_URL . '/';
     if (isset($_SESSION['checkout_redirect']) && $_SESSION['checkout_redirect']) {
-        $redirect = SITE_URL . '/checkout.php';
+        $redirect = SITE_URL . '/checkout';
         unset($_SESSION['checkout_redirect']);
     }
 
@@ -93,9 +93,9 @@ function handle_register(): void {
     $_SESSION['user_phone'] = $phone;
     $_SESSION['user_role']  = 'customer';
 
-    $redirect = SITE_URL . '/index.php';
+    $redirect = SITE_URL . '/';
     if (isset($_SESSION['checkout_redirect']) && $_SESSION['checkout_redirect']) {
-        $redirect = SITE_URL . '/checkout.php';
+        $redirect = SITE_URL . '/checkout';
         unset($_SESSION['checkout_redirect']);
     }
 
@@ -104,5 +104,5 @@ function handle_register(): void {
 
 function handle_logout(): void {
     session_destroy();
-    json_response(['success' => true, 'redirect' => SITE_URL . '/index.php']);
+    json_response(['success' => true, 'redirect' => SITE_URL . '/']);
 }

@@ -24,7 +24,7 @@ function loadCartFromStorage() {
     cart = JSON.parse(sessionStorage.getItem('fh_cart') || '[]');
     if (!cart.length) {
         // Redirect to menu if cart empty
-        window.location.href = SITE_URL + '/index.php';
+        window.location.href = SITE_URL + '/';
     }
 }
 
@@ -196,7 +196,7 @@ async function placeOrder(address, phone, notes, pmMethod, piId) {
     // Clear cart
     sessionStorage.removeItem('fh_cart');
     // Redirect to success
-    window.location.href = `${SITE_URL}/order-success.php?id=${data.order_id}`;
+    window.location.href = `${SITE_URL}/order-success?id=${data.order_id}`;
 }
 
 function showError(msg) {

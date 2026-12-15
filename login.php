@@ -7,7 +7,7 @@ require_once __DIR__ . '/includes/auth_check.php';
 // If already logged in, redirect
 if (is_logged_in()) {
     $user = current_user();
-    header('Location: ' . ($user['role'] === 'admin' ? SITE_URL . '/admin/' : SITE_URL . '/index.php'));
+    header('Location: ' . ($user['role'] === 'admin' ? SITE_URL . '/admin/' : SITE_URL . '/'));
     exit;
 }
 
@@ -35,7 +35,7 @@ $redirect_after = isset($_SESSION['checkout_redirect']) && $_SESSION['checkout_r
 
 <div class="auth-container">
     <div class="auth-topbar">
-        <a href="<?= SITE_URL ?>/index.php" class="auth-back-link">← Back to Menu</a>
+        <a href="<?= SITE_URL ?>/" class="auth-back-link">← Back to Menu</a>
         <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
             <span class="theme-toggle-icon theme-toggle-icon--sun" aria-hidden="true"><i class="bi bi-sun-fill"></i></span>
             <span class="theme-toggle-icon theme-toggle-icon--moon" aria-hidden="true"><i class="bi bi-moon-stars-fill"></i></span>
@@ -54,8 +54,8 @@ $redirect_after = isset($_SESSION['checkout_redirect']) && $_SESSION['checkout_r
         </div>
 
         <div class="auth-switcher">
-            <a href="<?= SITE_URL ?>/login.php<?= $redirect_after === 'checkout' ? '?redirect=checkout' : '' ?>" class="auth-switch-tab active">Sign In</a>
-            <a href="<?= SITE_URL ?>/register.php<?= $redirect_after === 'checkout' ? '?redirect=checkout' : '' ?>" class="auth-switch-tab">Create Account</a>
+            <a href="<?= SITE_URL ?>/login<?= $redirect_after === 'checkout' ? '?redirect=checkout' : '' ?>" class="auth-switch-tab active">Sign In</a>
+            <a href="<?= SITE_URL ?>/register<?= $redirect_after === 'checkout' ? '?redirect=checkout' : '' ?>" class="auth-switch-tab">Create Account</a>
         </div>
 
         <?php if ($redirect_after === 'checkout'): ?>
@@ -109,7 +109,7 @@ $redirect_after = isset($_SESSION['checkout_redirect']) && $_SESSION['checkout_r
         <!-- Footer -->
         <div class="auth-footer">
             Don't have an account?
-            <a href="<?= SITE_URL ?>/register.php<?= $redirect_after === 'checkout' ? '?redirect=checkout' : '' ?>">Create one</a>
+            <a href="<?= SITE_URL ?>/register<?= $redirect_after === 'checkout' ? '?redirect=checkout' : '' ?>">Create one</a>
         </div>
 
     </div>

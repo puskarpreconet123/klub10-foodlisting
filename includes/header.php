@@ -36,7 +36,7 @@ $isHome = ($currentPage === 'index.php');
     <?php endif; ?>
     <div class="header-inner k10-container">
         <?php $lightLogoUrl = get_site_logo_light(); ?>
-        <a href="<?= SITE_URL ?>/index.php" class="logo" aria-label="<?= escHtml(SITE_NAME) ?> Home">
+        <a href="<?= SITE_URL ?>/" class="logo" aria-label="<?= escHtml(SITE_NAME) ?> Home">
             <span class="logo-badge<?= $lightLogoUrl ? ' has-light-logo' : '' ?>">
                 <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= escHtml(SITE_NAME) ?> Logo" class="logo-img--dark">
                 <?php if ($lightLogoUrl): ?>
@@ -47,21 +47,21 @@ $isHome = ($currentPage === 'index.php');
 
         <?php if (!$minimal): ?>
         <nav class="header-nav" aria-label="Main navigation">
-            <a href="<?= SITE_URL ?>/index.php#hero-top" class="header-nav-link<?= $isHome ? ' active' : '' ?>" data-nav="home">Home</a>
-            <a href="<?= SITE_URL ?>/index.php#hero-offers" class="header-nav-link" data-nav="offers">Offers</a>
+            <a href="<?= SITE_URL ?>/#hero-top" class="header-nav-link<?= $isHome ? ' active' : '' ?>" data-nav="home">Home</a>
+            <a href="<?= SITE_URL ?>/#hero-offers" class="header-nav-link" data-nav="offers">Offers</a>
 
             <div class="nav-dropdown" id="header-menu-dropdown-wrap">
-                <a href="<?= SITE_URL ?>/index.php#menu-sections" class="header-nav-link nav-dropdown-trigger" data-nav="menu" aria-haspopup="true" aria-expanded="false">
+                <a href="<?= SITE_URL ?>/#menu-sections" class="header-nav-link nav-dropdown-trigger" data-nav="menu" aria-haspopup="true" aria-expanded="false">
                     Menu <i class="bi bi-chevron-down" aria-hidden="true"></i>
                 </a>
                 <div class="nav-dropdown-menu" id="header-menu-dropdown" role="menu">
-                    <a href="<?= SITE_URL ?>/index.php#menu-sections" class="nav-dropdown-item" role="menuitem">
+                    <a href="<?= SITE_URL ?>/#menu-sections" class="nav-dropdown-item" role="menuitem">
                         <i class="bi bi-grid" aria-hidden="true"></i> All Menu Items
                     </a>
                 </div>
             </div>
         
-            <a href="<?= SITE_URL ?>/index.php#contact-section" class="header-nav-link" data-nav="contact">Contact</a>
+            <a href="<?= SITE_URL ?>/#contact-section" class="header-nav-link" data-nav="contact">Contact</a>
         </nav>
 
         <div class="header-search-wrap">
@@ -78,7 +78,7 @@ $isHome = ($currentPage === 'index.php');
                 <span class="theme-toggle-icon theme-toggle-icon--moon" aria-hidden="true"><i class="bi bi-moon-stars-fill"></i></span>
             </button>
             <?php if ($minimal): ?>
-                <a href="<?= SITE_URL ?>/index.php" class="k10-btn k10-btn--ghost k10-btn--sm">
+                <a href="<?= SITE_URL ?>/" class="k10-btn k10-btn--ghost k10-btn--sm">
                     <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Menu
                 </a>
             <?php else: ?>
@@ -94,7 +94,7 @@ $isHome = ($currentPage === 'index.php');
                                 <i class="bi bi-gear" aria-hidden="true"></i> <span class="btn-text">Admin</span>
                             </a>
                         <?php endif; ?>
-                        <a href="<?= SITE_URL ?>/my-orders.php" class="btn-header btn-ghost<?= $currentPage === 'my-orders.php' ? ' active' : '' ?>">
+                        <a href="<?= SITE_URL ?>/my-orders" class="btn-header btn-ghost<?= $currentPage === 'my-orders.php' ? ' active' : '' ?>">
                             <i class="bi bi-box-seam" aria-hidden="true"></i> <span class="btn-text">My Orders</span>
                         </a>
                         <span class="user-pill">
@@ -106,7 +106,7 @@ $isHome = ($currentPage === 'index.php');
                         </button>
                     </div>
                 <?php else: ?>
-                    <a href="<?= SITE_URL ?>/login.php" class="k10-btn k10-btn--gold k10-btn--sm header-auth-btn">
+                    <a href="<?= SITE_URL ?>/login" class="k10-btn k10-btn--gold k10-btn--sm header-auth-btn">
                         <i class="bi bi-person" aria-hidden="true"></i>
                         <span>Login / Sign Up</span>
                     </a>
@@ -127,22 +127,22 @@ $isHome = ($currentPage === 'index.php');
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
         <div class="mobile-nav-links">
-            <a href="<?= SITE_URL ?>/index.php#hero-top" class="mobile-nav-link<?= $isHome ? ' active' : '' ?>" data-nav="home">
+            <a href="<?= SITE_URL ?>/#hero-top" class="mobile-nav-link<?= $isHome ? ' active' : '' ?>" data-nav="home">
                 <i class="bi bi-house-door" aria-hidden="true"></i> Home
             </a>
-            <a href="<?= SITE_URL ?>/index.php#hero-offers" class="mobile-nav-link" data-nav="offers">
+            <a href="<?= SITE_URL ?>/#hero-offers" class="mobile-nav-link" data-nav="offers">
                 <i class="bi bi-tag" aria-hidden="true"></i> Offers
             </a>
-            <a href="<?= SITE_URL ?>/index.php#menu-sections" class="mobile-nav-link" data-nav="menu">
+            <a href="<?= SITE_URL ?>/#menu-sections" class="mobile-nav-link" data-nav="menu">
                 <i class="bi bi-book" aria-hidden="true"></i> Menu
             </a>
-            <a href="<?= SITE_URL ?>/index.php#contact-section" class="mobile-nav-link" data-nav="contact">
+            <a href="<?= SITE_URL ?>/#contact-section" class="mobile-nav-link" data-nav="contact">
                 <i class="bi bi-telephone" aria-hidden="true"></i> Contact
             </a>
         </div>
         <div class="mobile-nav-actions">
             <?php if ($headerUser): ?>
-                <a href="<?= SITE_URL ?>/my-orders.php" class="k10-btn k10-btn--ghost k10-btn--block">
+                <a href="<?= SITE_URL ?>/my-orders" class="k10-btn k10-btn--ghost k10-btn--block">
                     <i class="bi bi-box-seam" aria-hidden="true"></i> My Orders
                 </a>
                 <?php if (($headerUser['role'] ?? '') === 'admin'): ?>
@@ -154,7 +154,7 @@ $isHome = ($currentPage === 'index.php');
                     <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout (<?= escHtml($headerUser['name']) ?>)
                 </button>
             <?php else: ?>
-                <a href="<?= SITE_URL ?>/login.php" class="k10-btn k10-btn--gold k10-btn--block">
+                <a href="<?= SITE_URL ?>/login" class="k10-btn k10-btn--gold k10-btn--block">
                     <i class="bi bi-person" aria-hidden="true"></i> Login / Sign Up
                 </a>
             <?php endif; ?>
@@ -227,7 +227,7 @@ if (typeof logoutUser !== 'function') {
             var sidebar = document.querySelector('.cart-sidebar');
             var backdrop = document.getElementById('cart-backdrop');
             if (!sidebar) {
-                window.location.href = '<?= SITE_URL ?>/index.php#menu-sections';
+                window.location.href = '<?= SITE_URL ?>/#menu-sections';
                 return;
             }
             if (window.innerWidth <= 1024) {
@@ -245,7 +245,7 @@ if (typeof logoutUser !== 'function') {
     if (headerSearch && !document.getElementById('menu-sections')) {
         headerSearch.addEventListener('keydown', function(e) {
             if (e.key === 'Enter' && headerSearch.value.trim()) {
-                window.location.href = '<?= SITE_URL ?>/index.php?q=' + encodeURIComponent(headerSearch.value.trim());
+                window.location.href = '<?= SITE_URL ?>/?q=' + encodeURIComponent(headerSearch.value.trim());
             }
         });
     }

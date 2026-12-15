@@ -33,14 +33,14 @@ $items = $pdo->query("
     </div>
     <nav class="sidebar-nav">
         <div class="nav-section-label">Management</div>
-        <a href="<?= SITE_URL ?>/admin/index.php" class="nav-link"><span class="nav-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span> Orders</a>
-        <a href="<?= SITE_URL ?>/admin/menu.php" class="nav-link active"><span class="nav-icon"><i class="bi bi-egg-fried" aria-hidden="true"></i></span> Menu Items</a>
-        <a href="<?= SITE_URL ?>/admin/categories.php" class="nav-link"><span class="nav-icon"><i class="bi bi-folder" aria-hidden="true"></i></span> Categories</a>
-        <a href="<?= SITE_URL ?>/admin/coupons.php" class="nav-link"><span class="nav-icon"><i class="bi bi-tag" aria-hidden="true"></i></span> Coupons</a>
-        <a href="<?= SITE_URL ?>/admin/settings.php" class="nav-link"><span class="nav-icon"><i class="bi bi-palette" aria-hidden="true"></i></span> Branding &amp; Logo</a>
+        <a href="<?= SITE_URL ?>/admin/" class="nav-link"><span class="nav-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span> Orders</a>
+        <a href="<?= SITE_URL ?>/admin/menu" class="nav-link active"><span class="nav-icon"><i class="bi bi-egg-fried" aria-hidden="true"></i></span> Menu Items</a>
+        <a href="<?= SITE_URL ?>/admin/categories" class="nav-link"><span class="nav-icon"><i class="bi bi-folder" aria-hidden="true"></i></span> Categories</a>
+        <a href="<?= SITE_URL ?>/admin/coupons" class="nav-link"><span class="nav-icon"><i class="bi bi-tag" aria-hidden="true"></i></span> Coupons</a>
+        <a href="<?= SITE_URL ?>/admin/settings" class="nav-link"><span class="nav-icon"><i class="bi bi-palette" aria-hidden="true"></i></span> Branding &amp; Logo</a>
         <div class="nav-section-label">Actions</div>
-        <a href="<?= SITE_URL ?>/admin/item-edit.php" class="nav-link"><span class="nav-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span> Add New Item</a>
-        <a href="<?= SITE_URL ?>/index.php" class="nav-link" target="_blank"><span class="nav-icon"><i class="bi bi-globe" aria-hidden="true"></i></span> View Site</a>
+        <a href="<?= SITE_URL ?>/admin/item-edit" class="nav-link"><span class="nav-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span> Add New Item</a>
+        <a href="<?= SITE_URL ?>/" class="nav-link" target="_blank"><span class="nav-icon"><i class="bi bi-globe" aria-hidden="true"></i></span> View Site</a>
     </nav>
     <div class="sidebar-footer">
         <div class="sidebar-user">
@@ -50,7 +50,7 @@ $items = $pdo->query("
                 <div class="sidebar-user-role">Administrator</div>
             </div>
         </div>
-        <a href="<?= SITE_URL ?>/logout.php" class="sidebar-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</a>
+        <a href="<?= SITE_URL ?>/logout" class="sidebar-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</a>
     </div>
 </aside>
 
@@ -58,7 +58,7 @@ $items = $pdo->query("
     <div class="admin-topbar">
         <div class="topbar-title"><i class="bi bi-egg-fried" aria-hidden="true"></i> Menu Items</div>
         <div class="topbar-right">
-            <a href="<?= SITE_URL ?>/admin/item-edit.php" class="topbar-btn btn-primary">+ Add New Item</a>
+            <a href="<?= SITE_URL ?>/admin/item-edit" class="topbar-btn btn-primary">+ Add New Item</a>
         </div>
     </div>
 
@@ -87,7 +87,7 @@ $items = $pdo->query("
                     </thead>
                     <tbody>
                         <?php if (empty($items)): ?>
-                        <tr><td colspan="7" style="text-align:center;padding:40px;color:#6B7280;">No items yet. <a href="<?= SITE_URL ?>/admin/item-edit.php" style="color:var(--primary);">Add one!</a></td></tr>
+                        <tr><td colspan="7" style="text-align:center;padding:40px;color:#6B7280;">No items yet. <a href="<?= SITE_URL ?>/admin/item-edit" style="color:var(--primary);">Add one!</a></td></tr>
                         <?php else: foreach ($items as $item): ?>
                         <tr class="searchable-row">
                             <td>
@@ -117,7 +117,7 @@ $items = $pdo->query("
                                 </label>
                             </td>
                             <td>
-                                <a href="<?= SITE_URL ?>/admin/item-edit.php?id=<?= $item['id'] ?>" class="action-btn btn-edit"><i class="bi bi-pencil" aria-hidden="true"></i> Edit</a>
+                                <a href="<?= SITE_URL ?>/admin/item-edit?id=<?= $item['id'] ?>" class="action-btn btn-edit"><i class="bi bi-pencil" aria-hidden="true"></i> Edit</a>
                                 <button class="action-btn btn-delete btn-delete-item" data-item-id="<?= $item['id'] ?>" style="margin-left:4px;"><i class="bi bi-trash" aria-hidden="true"></i> Del</button>
                             </td>
                         </tr>
