@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initHasSizes();
     initMenuTableController();
     initFilters();
+    initCategoryManager();
+    initSidebarCollapse();
     initMobileSidebar();
 });
 
@@ -286,30 +288,81 @@ function initHasSizes() {
     show();
 }
 
-// ─── Menu Table Filtering + Pagination Controller ──────────────
+// ─── Menu Table Filtering + Sorting + Pagination Controller ────
 function initMenuTableController() {
     const table = document.getElementById('menu-items-table');
     if (!table) return;
 
+    const tbody = table.querySelector('tbody');
     const state = {
         search: '',
         categoryId: 'all',
         status: 'all',
+        sort: 'default',
         page: 1,
-        pageSize: 6
+        pageSize: 10
     };
 
     const topSearch = document.getElementById('table-search');
     const cardSearch = document.getElementById('card-search');
     const catTabs = document.querySelectorAll('#menu-category-tabs .cat-tab');
+    const catSelect = document.getElementById('menu-category-select');
+    const sortSelect = document.getElementById('menu-sort-select');
+    const sortableHeaders = document.querySelectorAll('#menu-items-table .sortable-th');
+    const pageSizeSelect = document.getElementById('menu-page-size');
     const filterBtn = document.getElementById('status-filter-btn');
     const filterMenu = document.getElementById('status-filter-menu');
     const filterOpts = document.querySelectorAll('.status-filter-option');
     const summaryEl = document.getElementById('pagination-summary');
     const controlsEl = document.getElementById('pagination-controls');
 
+    const sortRows = (rows) => {
+        const sorted = [...rows];
+        sorted.sort((a, b) => {
+            switch (state.sort) {
+                case 'name-asc':
+                    return (a.dataset.name || '').localeCompare(b.dataset.name || '');
+                case 'name-desc':
+                    return (b.dataset.name || '').localeCompare(a.dataset.name || '');
+                case 'category-asc':
+                    return (a.dataset.categoryName || '').localeCompare(b.dataset.categoryName || '')
+                        || (a.dataset.name || '').localeCompare(b.dataset.name || '');
+                case 'category-desc':
+                    return (b.dataset.categoryName || '').localeCompare(a.dataset.categoryName || '')
+                        || (a.dataset.name || '').localeCompare(b.dataset.name || '');
+                case 'price-asc':
+                    return (parseFloat(a.dataset.price || '0') - parseFloat(b.dataset.price || '0'));
+                case 'price-desc':
+                    return (parseFloat(b.dataset.price || '0') - parseFloat(a.dataset.price || '0'));
+                case 'status-desc':
+                    return (parseInt(b.dataset.active || '0', 10) - parseInt(a.dataset.active || '0', 10)) * -1
+                        || (a.dataset.name || '').localeCompare(b.dataset.name || '');
+                case 'status-asc':
+                    return (parseInt(a.dataset.active || '0', 10) - parseInt(b.dataset.active || '0', 10))
+                        || (a.dataset.name || '').localeCompare(b.dataset.name || '');
+                default:
+                    return parseInt(a.dataset.order || '0', 10) - parseInt(b.dataset.order || '0', 10);
+            }
+        });
+        sorted.forEach(r => tbody.appendChild(r));
+        return sorted;
+    };
+
+    const syncSortUi = () => {
+        if (sortSelect && sortSelect.value !== state.sort) {
+            const hasOption = Array.from(sortSelect.options).some(o => o.value === state.sort);
+            sortSelect.value = hasOption ? state.sort : 'default';
+        }
+        sortableHeaders.forEach(th => {
+            th.classList.remove('sort-asc', 'sort-desc');
+            const key = th.dataset.sortKey;
+            if (state.sort === `${key}-asc`) th.classList.add('sort-asc');
+            if (state.sort === `${key}-desc`) th.classList.add('sort-desc');
+        });
+    };
+
     const apply = () => {
-        const allRows = Array.from(table.querySelectorAll('tbody tr.searchable-row'));
+        const allRows = sortRows(Array.from(table.querySelectorAll('tbody tr.searchable-row')));
         const q = state.search.trim().toLowerCase();
 
         const filtered = allRows.filter(row => {
@@ -322,11 +375,12 @@ function initMenuTableController() {
         });
 
         const total = filtered.length;
-        const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+        const effectiveSize = state.pageSize === 'all' ? Math.max(1, total) : state.pageSize;
+        const totalPages = Math.max(1, Math.ceil(total / effectiveSize));
         if (state.page > totalPages) state.page = totalPages;
 
-        const startIdx = (state.page - 1) * state.pageSize;
-        const endIdx = Math.min(startIdx + state.pageSize, total);
+        const startIdx = (state.page - 1) * effectiveSize;
+        const endIdx = Math.min(startIdx + effectiveSize, total);
 
         allRows.forEach(row => { row.style.display = 'none'; });
         filtered.slice(startIdx, endIdx).forEach((row, idx) => {
@@ -357,22 +411,58 @@ function initMenuTableController() {
         apply();
     };
 
+    const setCategory = (catId) => {
+        state.categoryId = catId || 'all';
+        catTabs.forEach(t => {
+            const isMatch = (t.dataset.categoryId || 'all') === state.categoryId;
+            t.classList.toggle('active', isMatch);
+            t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        if (catSelect && catSelect.value !== state.categoryId) {
+            catSelect.value = state.categoryId;
+        }
+        state.page = 1;
+        apply();
+    };
+
     if (topSearch) topSearch.addEventListener('input', () => handleSearch(topSearch.value));
     if (cardSearch) cardSearch.addEventListener('input', () => handleSearch(cardSearch.value));
 
     catTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            catTabs.forEach(t => {
-                t.classList.remove('active');
-                t.setAttribute('aria-selected', 'false');
-            });
-            tab.classList.add('active');
-            tab.setAttribute('aria-selected', 'true');
-            state.categoryId = tab.dataset.categoryId || 'all';
+        tab.addEventListener('click', () => setCategory(tab.dataset.categoryId || 'all'));
+    });
+
+    if (catSelect) {
+        catSelect.addEventListener('change', () => setCategory(catSelect.value));
+    }
+
+    if (sortSelect) {
+        sortSelect.addEventListener('change', () => {
+            state.sort = sortSelect.value || 'default';
             state.page = 1;
+            syncSortUi();
+            apply();
+        });
+    }
+
+    sortableHeaders.forEach(th => {
+        th.addEventListener('click', () => {
+            const key = th.dataset.sortKey;
+            if (!key) return;
+            state.sort = state.sort === `${key}-asc` ? `${key}-desc` : `${key}-asc`;
+            state.page = 1;
+            syncSortUi();
             apply();
         });
     });
+
+    if (pageSizeSelect) {
+        pageSizeSelect.addEventListener('change', () => {
+            state.pageSize = pageSizeSelect.value === 'all' ? 'all' : (parseInt(pageSizeSelect.value, 10) || 10);
+            state.page = 1;
+            apply();
+        });
+    }
 
     if (filterBtn && filterMenu) {
         filterBtn.addEventListener('click', (e) => {
@@ -438,30 +528,101 @@ function renderPagination(container, currentPage, totalPages, onPage) {
     container.appendChild(makeBtn('»', totalPages, currentPage === totalPages, false, 'Last page'));
 }
 
-// ─── Generic Filters (Orders / Categories / Coupons) ───────────
-function initFilters() {
-    if (document.getElementById('menu-items-table')) return;
+// ─── Generic Paginated & Filtered Tables (Orders / Coupons) ───
+function initPaginatedTable({ tableId, rowSelector, summaryId, controlsId, pageSizeId, statusFilterId, entityLabel }) {
+    const table = document.getElementById(tableId);
+    if (!table) return;
 
-    const statusFilter = document.getElementById('status-filter');
+    const searchInput = document.getElementById('table-search');
+    const statusFilter = statusFilterId ? document.getElementById(statusFilterId) : null;
+    const summaryEl = document.getElementById(summaryId);
+    const controlsEl = document.getElementById(controlsId);
+    const pageSizeSelect = document.getElementById(pageSizeId);
+
+    const state = { search: '', status: '', page: 1, pageSize: 10 };
+
+    const apply = () => {
+        const allRows = Array.from(table.querySelectorAll(`tbody ${rowSelector}`));
+        const q = state.search.trim().toLowerCase();
+
+        const filtered = allRows.filter(row => {
+            const statusMatch = !state.status || row.dataset.status === state.status;
+            const textMatch = !q || row.textContent.toLowerCase().includes(q);
+            return statusMatch && textMatch;
+        });
+
+        const total = filtered.length;
+        const effectiveSize = state.pageSize === 'all' ? Math.max(1, total) : state.pageSize;
+        const totalPages = Math.max(1, Math.ceil(total / effectiveSize));
+        if (state.page > totalPages) state.page = totalPages;
+
+        const startIdx = (state.page - 1) * effectiveSize;
+        const endIdx = Math.min(startIdx + effectiveSize, total);
+
+        allRows.forEach(row => { row.style.display = 'none'; });
+        filtered.slice(startIdx, endIdx).forEach(row => { row.style.display = ''; });
+
+        if (summaryEl) {
+            summaryEl.textContent = total === 0
+                ? `Showing 0 of 0 ${entityLabel}`
+                : `Showing ${startIdx + 1} to ${endIdx} of ${total} ${entityLabel}`;
+        }
+
+        renderPagination(controlsEl, state.page, totalPages, (nextPage) => {
+            state.page = nextPage;
+            apply();
+        });
+    };
+
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            state.search = searchInput.value;
+            state.page = 1;
+            apply();
+        });
+    }
+
     if (statusFilter) {
         statusFilter.addEventListener('change', () => {
-            const val = statusFilter.value;
-            document.querySelectorAll('.order-row').forEach(row => {
-                const rowStatus = row.dataset.status;
-                row.style.display = (!val || rowStatus === val) ? '' : 'none';
-            });
+            state.status = statusFilter.value;
+            state.page = 1;
+            apply();
         });
     }
 
-    const searchFilter = document.getElementById('table-search');
-    if (searchFilter) {
-        searchFilter.addEventListener('input', () => {
-            const q = searchFilter.value.toLowerCase();
-            document.querySelectorAll('.searchable-row').forEach(row => {
-                row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
-            });
+    if (pageSizeSelect) {
+        pageSizeSelect.addEventListener('change', () => {
+            state.pageSize = pageSizeSelect.value === 'all' ? 'all' : (parseInt(pageSizeSelect.value, 10) || 10);
+            state.page = 1;
+            apply();
         });
     }
+
+    apply();
+}
+
+function initFilters() {
+    if (document.getElementById('menu-items-table') || document.getElementById('categories-table')) return;
+
+    initPaginatedTable({
+        tableId: 'orders-table',
+        rowSelector: 'tr.order-row',
+        summaryId: 'orders-pagination-summary',
+        controlsId: 'orders-pagination-controls',
+        pageSizeId: 'orders-page-size',
+        statusFilterId: 'status-filter',
+        entityLabel: 'orders'
+    });
+
+    initPaginatedTable({
+        tableId: 'coupons-table',
+        rowSelector: 'tr.coupon-row',
+        summaryId: 'coupons-pagination-summary',
+        controlsId: 'coupons-pagination-controls',
+        pageSizeId: 'coupons-page-size',
+        statusFilterId: null,
+        entityLabel: 'coupons'
+    });
 }
 
 // ─── Admin Toast ───────────────────────────────────────────────
@@ -501,20 +662,245 @@ function escHtml(str) {
         ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 }
 
+// ─── Category Icon Mapping & Visual Picker ────────────────────
+function getCategoryIcon(categoryName) {
+    const normalized = String(categoryName || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    if (!normalized) return 'utensils';
+
+    const rules = [
+        ['biryani', 'cooking-pot'],
+        ['pizza', 'pizza'],
+        ['pasta', 'utensils-crossed'],
+        ['noodle', 'utensils-crossed'],
+        ['dim sum', 'chef-hat'],
+        ['dimsum', 'chef-hat'],
+        ['sushi', 'fish'],
+        ['salad', 'salad'],
+        ['soup', 'soup'],
+        ['dal', 'soup'],
+        ['thai', 'soup'],
+        ['bread', 'wheat'],
+        ['naan', 'wheat'],
+        ['roti', 'wheat'],
+        ['rice', 'wheat'],
+        ['sauce', 'flame'],
+        ['dessert', 'cake-slice'],
+        ['cake', 'cake-slice'],
+        ['sweet', 'cake-slice'],
+        ['ice cream', 'ice-cream-bowl'],
+        ['mocktail', 'martini'],
+        ['cocktail', 'martini'],
+        ['bar', 'martini'],
+        ['wine', 'wine'],
+        ['coffee', 'coffee'],
+        ['tea', 'coffee'],
+        ['beverage', 'cup-soda'],
+        ['drink', 'cup-soda'],
+        ['juice', 'cup-soda'],
+        ['fish', 'fish'],
+        ['prawn', 'fish'],
+        ['seafood', 'fish'],
+        ['chicken', 'drumstick'],
+        ['mutton', 'beef'],
+        ['lamb', 'beef'],
+        ['beef', 'beef'],
+        ['paneer', 'chef-hat'],
+        ['pan asian', 'flame'],
+        ['continental', 'utensils'],
+        ['veg', 'leaf'],
+        ['starter', 'flame']
+    ];
+
+    for (const [keyword, icon] of rules) {
+        if (normalized.includes(keyword)) return icon;
+    }
+    return 'utensils';
+}
+
+function initCategoryManager() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+    }
+
+    const catTable = document.getElementById('categories-table');
+    const cardSearch = document.getElementById('category-search');
+    const topSearch = document.getElementById('table-search');
+    const catSummary = document.getElementById('cat-pagination-summary');
+    const catControls = document.getElementById('cat-pagination-controls');
+    const catPageSize = document.getElementById('cat-page-size');
+
+    if (catTable) {
+        const catState = { search: '', page: 1, pageSize: 10 };
+
+        const applyCatTable = () => {
+            const allRows = Array.from(catTable.querySelectorAll('tbody tr.cat-row'));
+            const q = catState.search.trim().toLowerCase();
+            const filtered = allRows.filter(row => !q || row.textContent.toLowerCase().includes(q));
+
+            const total = filtered.length;
+            const effectiveSize = catState.pageSize === 'all' ? Math.max(1, total) : catState.pageSize;
+            const totalPages = Math.max(1, Math.ceil(total / effectiveSize));
+            if (catState.page > totalPages) catState.page = totalPages;
+
+            const startIdx = (catState.page - 1) * effectiveSize;
+            const endIdx = Math.min(startIdx + effectiveSize, total);
+
+            allRows.forEach(row => { row.style.display = 'none'; });
+            filtered.slice(startIdx, endIdx).forEach(row => { row.style.display = ''; });
+
+            if (catSummary) {
+                catSummary.textContent = total === 0
+                    ? 'Showing 0 of 0 categories'
+                    : `Showing ${startIdx + 1} to ${endIdx} of ${total} categories`;
+            }
+
+            renderPagination(catControls, catState.page, totalPages, (nextPage) => {
+                catState.page = nextPage;
+                applyCatTable();
+            });
+        };
+
+        const filterCategories = (val) => {
+            catState.search = String(val || '');
+            catState.page = 1;
+            if (cardSearch && cardSearch.value !== val) cardSearch.value = val;
+            if (topSearch && topSearch.value !== val) topSearch.value = val;
+            applyCatTable();
+        };
+
+        if (cardSearch) cardSearch.addEventListener('input', () => filterCategories(cardSearch.value));
+        if (topSearch) topSearch.addEventListener('input', () => filterCategories(topSearch.value));
+        if (catPageSize) {
+            catPageSize.addEventListener('change', () => {
+                catState.pageSize = catPageSize.value === 'all' ? 'all' : (parseInt(catPageSize.value, 10) || 10);
+                catState.page = 1;
+                applyCatTable();
+            });
+        }
+
+        applyCatTable();
+    }
+
+    const addBtn = document.getElementById('add-category-btn');
+    const nameInput = document.getElementById('category-name-input');
+    if (addBtn && nameInput && addBtn.getAttribute('href') === '#category-form-card') {
+        addBtn.addEventListener('click', () => {
+            setTimeout(() => nameInput.focus(), 120);
+        });
+    }
+
+    const picker = document.getElementById('category-icon-picker');
+    const iconInput = document.getElementById('category-icon-input');
+    const previewBadge = document.getElementById('icon-preview-badge');
+    const previewName = document.getElementById('icon-preview-name');
+    const previewHint = document.getElementById('icon-preview-hint');
+    const iconSearch = document.getElementById('icon-picker-search');
+    const form = document.getElementById('category-form');
+    if (!picker || !iconInput) return;
+
+    let manualSelection = form && form.dataset.isEdit === '1';
+    const items = Array.from(picker.querySelectorAll('.icon-picker-item'));
+
+    const selectIcon = (iconName, hintText) => {
+        iconInput.value = iconName;
+        items.forEach(btn => {
+            const match = btn.dataset.icon === iconName;
+            btn.classList.toggle('active', match);
+            btn.setAttribute('aria-selected', match ? 'true' : 'false');
+        });
+        if (previewName) previewName.textContent = iconName;
+        if (previewHint && hintText) previewHint.textContent = hintText;
+        if (previewBadge) {
+            previewBadge.innerHTML = `<i data-lucide="${escHtml(iconName)}" class="k10-lucide-icon" aria-hidden="true"></i>`;
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons({ attrs: { class: 'k10-lucide-icon' }, nameAttr: 'data-lucide' });
+            }
+        }
+    };
+
+    items.forEach(btn => {
+        btn.addEventListener('click', () => {
+            manualSelection = true;
+            selectIcon(btn.dataset.icon, 'Selected category icon');
+        });
+    });
+
+    if (iconSearch) {
+        iconSearch.addEventListener('input', () => {
+            const q = iconSearch.value.trim().toLowerCase();
+            items.forEach(btn => {
+                const tags = (btn.dataset.tags || '').toLowerCase();
+                btn.style.display = !q || tags.includes(q) ? '' : 'none';
+            });
+        });
+    }
+
+    if (nameInput) {
+        nameInput.addEventListener('input', () => {
+            if (manualSelection) return;
+            const suggested = getCategoryIcon(nameInput.value);
+            selectIcon(suggested, 'Auto-matched as you type');
+        });
+    }
+}
+
+// ─── Desktop Collapsible Sidebar ───────────────────────────────
+function initSidebarCollapse() {
+    const STORAGE_KEY = 'k10_admin_sidebar_collapsed';
+    const btn = document.getElementById('sidebar-collapse-toggle');
+    if (!btn) return;
+
+    const syncLabel = (collapsed) => {
+        btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        btn.setAttribute('title', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+        btn.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+    };
+
+    const isCollapsed = document.documentElement.classList.contains('sidebar-collapsed');
+    syncLabel(isCollapsed);
+
+    btn.addEventListener('click', () => {
+        const next = document.documentElement.classList.toggle('sidebar-collapsed');
+        try {
+            localStorage.setItem(STORAGE_KEY, next ? '1' : '0');
+        } catch (e) {}
+        syncLabel(next);
+    });
+}
+
 // ─── Mobile Sidebar ────────────────────────────────────────────
 function initMobileSidebar() {
     const toggleBtn = document.getElementById('admin-mobile-toggle');
     const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
     if (!toggleBtn || !sidebar) return;
+
+    const setOpen = (open) => {
+        sidebar.classList.toggle('open', open);
+        if (backdrop) backdrop.classList.toggle('open', open);
+    };
 
     toggleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        sidebar.classList.toggle('open');
+        setOpen(!sidebar.classList.contains('open'));
     });
+
+    if (backdrop) {
+        backdrop.addEventListener('click', () => setOpen(false));
+    }
 
     document.addEventListener('click', (e) => {
         if (window.innerWidth <= 1024 && sidebar.classList.contains('open') && !sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
-            sidebar.classList.remove('open');
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+            setOpen(false);
         }
     });
 }

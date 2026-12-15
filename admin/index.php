@@ -42,13 +42,14 @@ $statusOptions = ['pending','received','preparing','out_for_delivery','delivered
     <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../assets/css/admin.css') ?>">
     <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">
-    <script>(function(){try{var t=localStorage.getItem('k10_admin_theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+    <script>(function(){try{var t=localStorage.getItem('k10_admin_theme')||'light';document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('k10_admin_sidebar_collapsed')==='1'){document.documentElement.classList.add('sidebar-collapsed');}}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 </head>
 <body>
 <div class="admin-layout">
 
 <?php
 $activeAdminPage = 'orders';
+$adminPageTitle = 'Orders';
 $pendingOrdersCount = (int) $pendingOrders;
 $topbarSearchPlaceholder = 'Search orders or customers...';
 require __DIR__ . '/../includes/admin_sidebar.php';
@@ -109,8 +110,7 @@ require __DIR__ . '/../includes/admin_sidebar.php';
             <div class="table-card-header">
                 <div class="table-card-title">Recent Orders</div>
                 <div class="table-filters">
-                    <input type="text" class="filter-input" id="table-search" placeholder="Search...">
-                    <select class="filter-select" id="status-filter">
+                    <select class="filter-select" id="status-filter" aria-label="Filter orders by status">
                         <option value="">All Statuses</option>
                         <?php foreach ($statusOptions as $s): ?>
                         <option value="<?= $s ?>"><?= get_status_label($s) ?></option>
@@ -120,7 +120,7 @@ require __DIR__ . '/../includes/admin_sidebar.php';
             </div>
 
             <div style="overflow-x:auto;">
-                <table class="data-table">
+                <table class="data-table" id="orders-table">
                     <thead>
                         <tr>
                             <th>Order ID</th>
@@ -135,7 +135,7 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                     </thead>
                     <tbody>
                         <?php if (empty($orders)): ?>
-                        <tr><td colspan="8" style="text-align:center;padding:40px;color:#6B7280;">No orders yet.</td></tr>
+                        <tr><td colspan="8" style="text-align:center;padding:40px;color:var(--text-muted);">No orders yet.</td></tr>
                         <?php else: foreach ($orders as $o): ?>
                         <tr class="order-row searchable-row" data-status="<?= $o['status'] ?>">
                             <td><strong>#<?= $o['id'] ?></strong></td>
@@ -174,6 +174,22 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                         <?php endforeach; endif; ?>
                     </tbody>
                 </table>
+            </div>
+
+            <div class="table-footer">
+                <div class="table-footer-left">
+                    <?php $ordersShownCount = count($orders); ?>
+                    <div class="pagination-summary" id="orders-pagination-summary">
+                        Showing <?= $ordersShownCount ? 1 : 0 ?> to <?= min(10, $ordersShownCount) ?> of <?= $ordersShownCount ?> orders
+                    </div>
+                    <select class="page-size-select" id="orders-page-size" aria-label="Orders per page">
+                        <option value="10" selected>10 / page</option>
+                        <option value="20">20 / page</option>
+                        <option value="50">50 / page</option>
+                        <option value="all">Show All</option>
+                    </select>
+                </div>
+                <div class="table-pagination" id="orders-pagination-controls" aria-label="Orders pagination"></div>
             </div>
         </div>
 

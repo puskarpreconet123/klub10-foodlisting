@@ -64,13 +64,14 @@ $coupons = $pdo->query("SELECT * FROM coupons ORDER BY created_at DESC")->fetchA
     <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../assets/css/admin.css') ?>">
     <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">
-    <script>(function(){try{var t=localStorage.getItem('k10_admin_theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+    <script>(function(){try{var t=localStorage.getItem('k10_admin_theme')||'light';document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('k10_admin_sidebar_collapsed')==='1'){document.documentElement.classList.add('sidebar-collapsed');}}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 </head>
 <body>
 <div class="admin-layout">
 
 <?php
 $activeAdminPage = 'coupons';
+$adminPageTitle = 'Discount Coupons';
 $topbarSearchPlaceholder = 'Search coupons...';
 require __DIR__ . '/../includes/admin_sidebar.php';
 ?>
@@ -105,7 +106,7 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                     <div class="table-card-title">All Coupons (<?= count($coupons) ?>)</div>
                 </div>
                 <div style="overflow-x:auto;">
-                <table class="data-table">
+                <table class="data-table" id="coupons-table">
                     <thead>
                         <tr>
                             <th>Code</th>
@@ -118,9 +119,9 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                     </thead>
                     <tbody>
                         <?php if (empty($coupons)): ?>
-                        <tr><td colspan="6" style="text-align:center;padding:40px;color:#6B7280;">No coupons created yet.</td></tr>
+                        <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted);">No coupons created yet.</td></tr>
                         <?php else: foreach ($coupons as $coupon): ?>
-                        <tr>
+                        <tr class="coupon-row searchable-row">
                             <td><strong style="letter-spacing:0.5px;"><?= escHtml($coupon['code']) ?></strong></td>
                             <td>
                                 <span class="status-badge status-received">
@@ -139,9 +140,9 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                                     <input type="hidden" name="id" value="<?= $coupon['id'] ?>">
                                     <button type="submit" style="background:none;border:none;cursor:pointer;padding:0;outline:none;">
                                         <?php if ($coupon['active']): ?>
-                                            <span class="status-badge" style="background:rgba(16,185,129,0.1);color:#10B981;">Active</span>
+                                            <span class="status-badge status-active">Active</span>
                                         <?php else: ?>
-                                            <span class="status-badge" style="background:rgba(239,68,68,0.1);color:#EF4444;">Inactive</span>
+                                            <span class="status-badge status-inactive">Inactive</span>
                                         <?php endif; ?>
                                     </button>
                                 </form>
@@ -159,6 +160,22 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                         <?php endforeach; endif; ?>
                     </tbody>
                 </table>
+                </div>
+
+                <div class="table-footer">
+                    <div class="table-footer-left">
+                        <?php $couponTotal = count($coupons); ?>
+                        <div class="pagination-summary" id="coupons-pagination-summary">
+                            Showing <?= $couponTotal ? 1 : 0 ?> to <?= min(10, $couponTotal) ?> of <?= $couponTotal ?> coupons
+                        </div>
+                        <select class="page-size-select" id="coupons-page-size" aria-label="Coupons per page">
+                            <option value="10" selected>10 / page</option>
+                            <option value="20">20 / page</option>
+                            <option value="50">50 / page</option>
+                            <option value="all">Show All</option>
+                        </select>
+                    </div>
+                    <div class="table-pagination" id="coupons-pagination-controls" aria-label="Coupons pagination"></div>
                 </div>
             </div>
 

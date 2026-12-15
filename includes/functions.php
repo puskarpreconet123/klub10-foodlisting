@@ -173,17 +173,90 @@ if (!defined('BOOTSTRAP_ICONS_CDN')) {
     define('BOOTSTRAP_ICONS_CDN', 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
 }
 
+if (!defined('LUCIDE_CDN')) {
+    define('LUCIDE_CDN', 'https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js');
+}
+
 /**
- * Render a category icon as a Bootstrap Icon when prefixed with `bi-`,
- * or safely escape legacy emoji/text values from the database.
+ * Intelligently map a menu category name to a verified Lucide food/dining icon.
  */
-function render_category_icon(string $icon): string {
-    $trimmed = trim($icon);
-    if ($trimmed === '') {
-        return '<i class="bi bi-egg-fried" aria-hidden="true"></i>';
+function getCategoryIcon(string $categoryName): string {
+    $normalized = strtolower(trim(preg_replace('/[^a-z0-9]+/i', ' ', $categoryName)));
+    if ($normalized === '') {
+        return 'utensils';
     }
-    if (preg_match('/^bi-[a-z0-9-]+$/i', $trimmed)) {
+
+    $rules = [
+        // Specific dishes & cuisines first
+        'biryani'                                        => 'cooking-pot',
+        'pizza'                                          => 'pizza',
+        'pasta'                                          => 'utensils-crossed',
+        'noodle'                                         => 'utensils-crossed',
+        'dim sum'                                        => 'chef-hat',
+        'dimsum'                                         => 'chef-hat',
+        'sushi'                                          => 'fish',
+        'salad'                                          => 'salad',
+        'soup'                                           => 'soup',
+        'dal'                                            => 'soup',
+        'thai'                                           => 'soup',
+        'bread'                                          => 'wheat',
+        'naan'                                           => 'wheat',
+        'roti'                                           => 'wheat',
+        'rice'                                           => 'wheat',
+        'sauce'                                          => 'flame',
+        'dessert'                                        => 'cake-slice',
+        'cake'                                           => 'cake-slice',
+        'sweet'                                          => 'cake-slice',
+        'ice cream'                                      => 'ice-cream-bowl',
+        'mocktail'                                       => 'martini',
+        'cocktail'                                       => 'martini',
+        'bar'                                            => 'martini',
+        'wine'                                           => 'wine',
+        'coffee'                                         => 'coffee',
+        'tea'                                            => 'coffee',
+        'beverage'                                       => 'cup-soda',
+        'drink'                                          => 'cup-soda',
+        'juice'                                          => 'cup-soda',
+        // Proteins & dietary keywords
+        'fish'                                           => 'fish',
+        'prawn'                                          => 'fish',
+        'seafood'                                        => 'fish',
+        'chicken'                                        => 'drumstick',
+        'mutton'                                         => 'beef',
+        'lamb'                                           => 'beef',
+        'beef'                                           => 'beef',
+        'paneer'                                         => 'chef-hat',
+        'pan asian'                                      => 'flame',
+        'continental'                                    => 'utensils',
+        'veg'                                            => 'leaf',
+        'starter'                                        => 'flame',
+    ];
+
+    foreach ($rules as $keyword => $icon) {
+        if (str_contains($normalized, $keyword)) {
+            return $icon;
+        }
+    }
+
+    return 'utensils';
+}
+
+/**
+ * Render a category icon as a Lucide icon (or legacy Bootstrap Icon when explicitly `bi-*`).
+ * Legacy emoji or empty values automatically resolve via getCategoryIcon($categoryName).
+ */
+function render_category_icon(string $icon, string $categoryName = ''): string {
+    $trimmed = trim($icon);
+
+    if ($trimmed !== '' && preg_match('/^bi-[a-z0-9-]+$/i', $trimmed)) {
         return '<i class="bi ' . strtolower($trimmed) . '" aria-hidden="true"></i>';
     }
-    return escHtml($trimmed);
+
+    if ($trimmed !== '' && preg_match('/^[a-z][a-z0-9-]+$/i', $trimmed)) {
+        $lucideName = strtolower($trimmed);
+    } else {
+        $lucideName = getCategoryIcon($categoryName);
+    }
+
+    return '<i data-lucide="' . escHtml($lucideName) . '" class="k10-lucide-icon" aria-hidden="true"></i>';
 }

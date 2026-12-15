@@ -101,13 +101,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../assets/css/admin.css') ?>">
     <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">
-    <script>(function(){try{var t=localStorage.getItem('k10_admin_theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+    <script>(function(){try{var t=localStorage.getItem('k10_admin_theme')||'light';document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('k10_admin_sidebar_collapsed')==='1'){document.documentElement.classList.add('sidebar-collapsed');}}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 </head>
 <body>
 <div class="admin-layout">
 
 <?php
 $activeAdminPage = 'item-edit';
+$adminPageTitle = $isEdit ? 'Edit Item' : 'Add New Item';
+$adminBreadcrumbs = [
+    ['label' => 'KLUBB 10', 'url' => SITE_URL . '/admin/'],
+    ['label' => 'Menu Items', 'url' => SITE_URL . '/admin/menu'],
+    ['label' => $adminPageTitle],
+];
 $topbarSearchPlaceholder = 'Search menu items...';
 require __DIR__ . '/../includes/admin_sidebar.php';
 ?>

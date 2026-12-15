@@ -100,13 +100,14 @@ $hasCustomHero       = (bool)get_site_setting('hero_bg');
     <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../assets/css/admin.css') ?>">
     <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">
-    <script>(function(){try{var t=localStorage.getItem('k10_admin_theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+    <script>(function(){try{var t=localStorage.getItem('k10_admin_theme')||'light';document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('k10_admin_sidebar_collapsed')==='1'){document.documentElement.classList.add('sidebar-collapsed');}}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 </head>
 <body>
 <div class="admin-layout">
 
 <?php
 $activeAdminPage = 'settings';
+$adminPageTitle = 'Branding & Logo';
 $topbarSearchPlaceholder = 'Search settings...';
 require __DIR__ . '/../includes/admin_sidebar.php';
 ?>
@@ -117,7 +118,7 @@ require __DIR__ . '/../includes/admin_sidebar.php';
     <div class="admin-content">
         <div class="page-hero-header">
             <div class="page-hero-left">
-                <div class="page-hero-icon"><i class="bi bi-image" aria-hidden="true"></i></div>
+                <div class="page-hero-icon"><i class="bi bi-palette" aria-hidden="true"></i></div>
                 <div>
                     <h1 class="page-hero-title">Branding &amp; Logo</h1>
                     <p class="page-hero-subtitle">Customize your storefront logos and hero banner</p>
@@ -142,7 +143,7 @@ require __DIR__ . '/../includes/admin_sidebar.php';
                     Displayed in the site header, hero banner, footer, login/register pages, and admin sidebar.
                 </p>
 
-                <div style="background:var(--navy);border-radius:var(--radius);padding:24px;text-align:center;margin-bottom:20px;">
+                <div style="background:var(--burgundy-deep);border-radius:var(--radius);padding:24px;text-align:center;margin-bottom:20px;">
                     <img src="<?= escHtml($currentLogoUrl) ?>" alt="Current Logo" style="height:64px;width:auto;max-width:100%;object-fit:contain;margin:0 auto;">
                     <div style="font-size:.75rem;color:rgba(255,255,255,.6);margin-top:10px;">
                         <?= $hasCustomLogo ? 'Custom uploaded logo active' : 'Default KLUBB 10 logo active' ?>
