@@ -12,6 +12,18 @@ $items = $pdo->query("
     JOIN categories c ON mi.category_id = c.id
     ORDER BY c.sort_order, mi.sort_order, mi.id
 ")->fetchAll();
+
+$categories = $pdo->query("
+    SELECT c.id, c.name, COUNT(mi.id) as item_count
+    FROM categories c
+    LEFT JOIN menu_items mi ON mi.category_id = c.id
+    GROUP BY c.id
+    ORDER BY c.sort_order, c.id
+")->fetchAll();
+
+$totalCount    = count($items);
+$activeCount   = count(array_filter($items, fn($i) => !empty($i['is_active'])));
+$inactiveCount = $totalCount - $activeCount;
 ?>
 <!DOCTYPE html>
 <html lang="en" data-site-url="<?= SITE_URL ?>">
@@ -22,74 +34,120 @@ $items = $pdo->query("
     <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../assets/css/admin.css') ?>">
     <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">
+    <script>(function(){try{var t=localStorage.getItem('k10_admin_theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 </head>
 <body>
 <div class="admin-layout">
 
-<aside class="admin-sidebar">
-    <div class="sidebar-logo">
-        <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= SITE_NAME ?> Logo" class="sidebar-logo-img">
-        <span class="sidebar-badge">Admin</span>
-    </div>
-    <nav class="sidebar-nav">
-        <div class="nav-section-label">Management</div>
-        <a href="<?= SITE_URL ?>/admin/" class="nav-link"><span class="nav-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span> Orders</a>
-        <a href="<?= SITE_URL ?>/admin/menu" class="nav-link active"><span class="nav-icon"><i class="bi bi-egg-fried" aria-hidden="true"></i></span> Menu Items</a>
-        <a href="<?= SITE_URL ?>/admin/categories" class="nav-link"><span class="nav-icon"><i class="bi bi-folder" aria-hidden="true"></i></span> Categories</a>
-        <a href="<?= SITE_URL ?>/admin/coupons" class="nav-link"><span class="nav-icon"><i class="bi bi-tag" aria-hidden="true"></i></span> Coupons</a>
-        <a href="<?= SITE_URL ?>/admin/settings" class="nav-link"><span class="nav-icon"><i class="bi bi-palette" aria-hidden="true"></i></span> Branding &amp; Logo</a>
-        <div class="nav-section-label">Actions</div>
-        <a href="<?= SITE_URL ?>/admin/item-edit" class="nav-link"><span class="nav-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span> Add New Item</a>
-        <a href="<?= SITE_URL ?>/" class="nav-link" target="_blank"><span class="nav-icon"><i class="bi bi-globe" aria-hidden="true"></i></span> View Site</a>
-    </nav>
-    <div class="sidebar-footer">
-        <div class="sidebar-user">
-            <div class="sidebar-user-avatar"><?= strtoupper(substr($user['name'], 0, 1)) ?></div>
-            <div>
-                <div class="sidebar-user-name"><?= escHtml($user['name']) ?></div>
-                <div class="sidebar-user-role">Administrator</div>
-            </div>
-        </div>
-        <a href="<?= SITE_URL ?>/logout" class="sidebar-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</a>
-    </div>
-</aside>
+<?php
+$activeAdminPage = 'menu';
+$topbarSearchPlaceholder = 'Search menu items...';
+require __DIR__ . '/../includes/admin_sidebar.php';
+?>
 
 <main class="admin-main">
-    <div class="admin-topbar">
-        <div class="topbar-title"><i class="bi bi-egg-fried" aria-hidden="true"></i> Menu Items</div>
-        <div class="topbar-right">
-            <a href="<?= SITE_URL ?>/admin/item-edit" class="topbar-btn btn-primary">+ Add New Item</a>
-        </div>
-    </div>
+    <?php require __DIR__ . '/../includes/admin_topbar.php'; ?>
 
     <div class="admin-content">
 
+        <div class="page-hero-header">
+            <div class="page-hero-left">
+                <div class="page-hero-icon"><i class="bi bi-bell-fill" aria-hidden="true"></i></div>
+                <div>
+                    <h1 class="page-hero-title">Menu Items</h1>
+                    <p class="page-hero-subtitle">Manage your restaurant menu items</p>
+                </div>
+            </div>
+
+            <div class="page-hero-right">
+                <div class="kpi-strip">
+                    <div class="kpi-card">
+                        <div class="kpi-badge total"><i class="bi bi-egg-fried" aria-hidden="true"></i></div>
+                        <div>
+                            <div class="kpi-value" id="kpi-total"><?= $totalCount ?></div>
+                            <div class="kpi-label">Total Items</div>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-badge active"><i class="bi bi-check-lg" aria-hidden="true"></i></div>
+                        <div>
+                            <div class="kpi-value" id="kpi-active"><?= $activeCount ?></div>
+                            <div class="kpi-label">Active</div>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-badge inactive"><i class="bi bi-pause-fill" aria-hidden="true"></i></div>
+                        <div>
+                            <div class="kpi-value" id="kpi-inactive"><?= $inactiveCount ?></div>
+                            <div class="kpi-label">Inactive</div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="<?= SITE_URL ?>/admin/item-edit" class="btn-burgundy-cta">
+                    <i class="bi bi-plus-lg" aria-hidden="true"></i> Add New Item
+                </a>
+            </div>
+        </div>
+
         <div class="table-card">
             <div class="table-card-header">
-                <div class="table-card-title">All Menu Items (<?= count($items) ?>)</div>
+                <div class="category-tabs" id="menu-category-tabs" role="tablist" aria-label="Filter by category">
+                    <button type="button" class="cat-tab active" data-category-id="all" role="tab" aria-selected="true">
+                        All Items (<?= $totalCount ?>)
+                    </button>
+                    <?php foreach ($categories as $cat): ?>
+                    <button type="button" class="cat-tab" data-category-id="<?= (int) $cat['id'] ?>" role="tab" aria-selected="false">
+                        <?= escHtml($cat['name']) ?> (<?= (int) $cat['item_count'] ?>)
+                    </button>
+                    <?php endforeach; ?>
+                </div>
+
                 <div class="table-filters">
-                    <input type="text" class="filter-input" id="table-search" placeholder="Search items...">
+                    <div class="card-search-wrap">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <input type="text" class="filter-input" id="card-search" placeholder="Search items..." aria-label="Search items">
+                    </div>
+
+                    <div class="status-filter-wrap">
+                        <button type="button" class="btn-filter-icon" id="status-filter-btn" title="Filter by status" aria-label="Filter by status" aria-expanded="false">
+                            <i class="bi bi-funnel" aria-hidden="true"></i>
+                        </button>
+                        <div class="status-filter-menu" id="status-filter-menu" role="menu">
+                            <button type="button" class="status-filter-option active" data-status-filter="all">All Statuses</button>
+                            <button type="button" class="status-filter-option" data-status-filter="active">Active Only</button>
+                            <button type="button" class="status-filter-option" data-status-filter="inactive">Inactive Only</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <div style="overflow-x:auto;">
-                <table class="data-table">
+                <table class="data-table" id="menu-items-table">
                     <thead>
                         <tr>
+                            <th>#</th>
                             <th>Image</th>
                             <th>Name</th>
                             <th>Category</th>
                             <th>Base Price</th>
                             <th>Sizes</th>
-                            <th>Active</th>
+                            <th>Status</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php if (empty($items)): ?>
-                        <tr><td colspan="7" style="text-align:center;padding:40px;color:#6B7280;">No items yet. <a href="<?= SITE_URL ?>/admin/item-edit" style="color:var(--primary);">Add one!</a></td></tr>
-                        <?php else: foreach ($items as $item): ?>
-                        <tr class="searchable-row">
+                        <tr id="empty-menu-row">
+                            <td colspan="8" style="text-align:center;padding:44px;color:var(--text-muted);">
+                                No items yet. <a href="<?= SITE_URL ?>/admin/item-edit" style="color:var(--burgundy);font-weight:600;text-decoration:underline;">Add one!</a>
+                            </td>
+                        </tr>
+                        <?php else: foreach ($items as $idx => $item): ?>
+                        <tr class="searchable-row"
+                            data-category-id="<?= (int) $item['category_id'] ?>"
+                            data-active="<?= $item['is_active'] ? '1' : '0' ?>">
+                            <td class="row-index"><?= $idx + 1 ?></td>
                             <td>
                                 <?php
                                     $itemImgSrc = $item['image']
@@ -97,33 +155,55 @@ $items = $pdo->query("
                                         : SITE_URL . '/assets/images/default-food.jpg';
                                 ?>
                                 <img src="<?= $itemImgSrc ?>"
+                                     class="menu-thumb"
                                      onerror="this.onerror=null;this.src='<?= SITE_URL ?>/assets/images/default-food.jpg';"
-                                     alt="<?= escHtml($item['name']) ?>"
-                                     style="width:52px;height:42px;object-fit:cover;border-radius:6px;">
+                                     alt="<?= escHtml($item['name']) ?>">
                             </td>
-                            <td><strong><?= escHtml($item['name']) ?></strong>
-                                <?php if ($item['description']): ?>
-                                    <br><small style="color:var(--text-muted);"><?= escHtml(substr($item['description'], 0, 60)) ?><?= strlen($item['description']) > 60 ? '...' : '' ?></small>
+                            <td>
+                                <div class="item-title-cell"><?= escHtml($item['name']) ?></div>
+                                <?php if (!empty($item['description'])): ?>
+                                    <div class="item-desc-cell"><?= escHtml($item['description']) ?></div>
                                 <?php endif; ?>
                             </td>
-                            <td><?= escHtml($item['category_name']) ?></td>
-                            <td><?= APP_CURRENCY . number_format($item['base_price'], 2) ?></td>
+                            <td>
+                                <span class="category-pill">
+                                    <i class="bi bi-leaf" aria-hidden="true"></i>
+                                    <?= escHtml($item['category_name']) ?>
+                                </span>
+                            </td>
+                            <td class="price-cell"><?= APP_CURRENCY . number_format((float) $item['base_price'], 2) ?></td>
                             <td><?= $item['has_sizes'] ? '<span class="status-badge status-received">Yes</span>' : '—' ?></td>
                             <td>
                                 <label class="toggle-switch">
-                                    <input type="checkbox" class="item-toggle" data-item-id="<?= $item['id'] ?>"
+                                    <input type="checkbox" class="item-toggle" data-item-id="<?= (int) $item['id'] ?>"
                                            <?= $item['is_active'] ? 'checked' : '' ?>>
                                     <span class="toggle-slider"></span>
                                 </label>
                             </td>
                             <td>
-                                <a href="<?= SITE_URL ?>/admin/item-edit?id=<?= $item['id'] ?>" class="action-btn btn-edit"><i class="bi bi-pencil" aria-hidden="true"></i> Edit</a>
-                                <button class="action-btn btn-delete btn-delete-item" data-item-id="<?= $item['id'] ?>" style="margin-left:4px;"><i class="bi bi-trash" aria-hidden="true"></i> Del</button>
+                                <div class="actions-cell">
+                                    <a href="<?= SITE_URL ?>/admin/item-edit?id=<?= (int) $item['id'] ?>" class="action-btn btn-edit">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i> Edit
+                                    </a>
+                                    <button type="button" class="action-btn btn-delete btn-delete-item" data-item-id="<?= (int) $item['id'] ?>">
+                                        <i class="bi bi-trash" aria-hidden="true"></i> Delete
+                                    </button>
+                                    <a href="<?= SITE_URL ?>/admin/item-edit?id=<?= (int) $item['id'] ?>" class="btn-more-dots" title="Item details" aria-label="More options">
+                                        <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                         <?php endforeach; endif; ?>
                     </tbody>
                 </table>
+            </div>
+
+            <div class="table-footer">
+                <div class="pagination-summary" id="pagination-summary">
+                    Showing <?= $totalCount ? 1 : 0 ?> to <?= min(6, $totalCount) ?> of <?= $totalCount ?> items
+                </div>
+                <div class="table-pagination" id="pagination-controls" aria-label="Table pagination"></div>
             </div>
         </div>
 
@@ -131,6 +211,6 @@ $items = $pdo->query("
 </main>
 
 </div>
-<script src="<?= SITE_URL ?>/assets/js/admin.js"></script>
+<script src="<?= SITE_URL ?>/assets/js/admin.js?v=<?= filemtime(__DIR__ . '/../assets/js/admin.js') ?>"></script>
 </body>
 </html>

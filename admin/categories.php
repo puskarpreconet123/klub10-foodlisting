@@ -52,44 +52,30 @@ $categories = $pdo->query("SELECT c.*, COUNT(mi.id) as item_count FROM categorie
     <link rel="stylesheet" href="<?= BOOTSTRAP_ICONS_CDN ?>">
     <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/admin.css?v=<?= filemtime(__DIR__ . '/../assets/css/admin.css') ?>">
     <link rel="icon" href="<?= SITE_URL ?>/assets/images/favicon.png">
+    <script>(function(){try{var t=localStorage.getItem('k10_admin_theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 </head>
 <body>
 <div class="admin-layout">
 
-<aside class="admin-sidebar">
-    <div class="sidebar-logo">
-        <img src="<?= escHtml(get_site_logo()) ?>" alt="<?= SITE_NAME ?> Logo" class="sidebar-logo-img">
-        <span class="sidebar-badge">Admin</span>
-    </div>
-    <nav class="sidebar-nav">
-        <div class="nav-section-label">Management</div>
-        <a href="<?= SITE_URL ?>/admin/" class="nav-link"><span class="nav-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span> Orders</a>
-        <a href="<?= SITE_URL ?>/admin/menu" class="nav-link"><span class="nav-icon"><i class="bi bi-egg-fried" aria-hidden="true"></i></span> Menu Items</a>
-        <a href="<?= SITE_URL ?>/admin/categories" class="nav-link active"><span class="nav-icon"><i class="bi bi-folder" aria-hidden="true"></i></span> Categories</a>
-        <a href="<?= SITE_URL ?>/admin/coupons" class="nav-link"><span class="nav-icon"><i class="bi bi-tag" aria-hidden="true"></i></span> Coupons</a>
-        <a href="<?= SITE_URL ?>/admin/settings" class="nav-link"><span class="nav-icon"><i class="bi bi-palette" aria-hidden="true"></i></span> Branding &amp; Logo</a>
-        <div class="nav-section-label">Actions</div>
-        <a href="<?= SITE_URL ?>/admin/item-edit" class="nav-link"><span class="nav-icon"><i class="bi bi-plus-lg" aria-hidden="true"></i></span> Add New Item</a>
-        <a href="<?= SITE_URL ?>/" class="nav-link" target="_blank"><span class="nav-icon"><i class="bi bi-globe" aria-hidden="true"></i></span> View Site</a>
-    </nav>
-    <div class="sidebar-footer">
-        <div class="sidebar-user">
-            <div class="sidebar-user-avatar"><?= strtoupper(substr($user['name'], 0, 1)) ?></div>
-            <div>
-                <div class="sidebar-user-name"><?= escHtml($user['name']) ?></div>
-                <div class="sidebar-user-role">Administrator</div>
-            </div>
-        </div>
-        <a href="<?= SITE_URL ?>/logout" class="sidebar-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</a>
-    </div>
-</aside>
+<?php
+$activeAdminPage = 'categories';
+$topbarSearchPlaceholder = 'Search categories...';
+require __DIR__ . '/../includes/admin_sidebar.php';
+?>
 
 <main class="admin-main">
-    <div class="admin-topbar">
-        <div class="topbar-title"><i class="bi bi-folder" aria-hidden="true"></i> Categories</div>
-    </div>
+    <?php require __DIR__ . '/../includes/admin_topbar.php'; ?>
 
     <div class="admin-content">
+        <div class="page-hero-header">
+            <div class="page-hero-left">
+                <div class="page-hero-icon"><i class="bi bi-grid" aria-hidden="true"></i></div>
+                <div>
+                    <h1 class="page-hero-title">Categories</h1>
+                    <p class="page-hero-subtitle">Organize your menu into clear sections</p>
+                </div>
+            </div>
+        </div>
 
         <?php if ($successMsg): ?>
         <div class="admin-alert success">✓ <?= escHtml($successMsg) ?></div>

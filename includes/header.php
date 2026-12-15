@@ -263,11 +263,45 @@ if (typeof logoutUser !== 'function') {
     var initNavSpy = function() {
         var navLinks = document.querySelectorAll('.header-nav-link[data-nav], .mobile-nav-link[data-nav]');
         if (!navLinks.length || !document.getElementById('menu-sections')) return;
-        var manualNavLockUntil = 0;
+        var pendingKey = null;
+        var pendingTimer = null;
+
+        var getActiveKey = function() {
+            var activeEl = document.querySelector('.header-nav-link.active[data-nav], .mobile-nav-link.active[data-nav]');
+            return activeEl ? activeEl.getAttribute('data-nav') : '';
+        };
+
+        var clearPendingNav = function() {
+            pendingKey = null;
+            if (pendingTimer) {
+                clearTimeout(pendingTimer);
+                pendingTimer = null;
+            }
+            navLinks.forEach(function(el) {
+                el.classList.remove('nav-pending');
+            });
+        };
+
+        var setPendingNav = function(key) {
+            if (!key || getActiveKey() === key) {
+                clearPendingNav();
+                return;
+            }
+            pendingKey = key;
+            navLinks.forEach(function(el) {
+                el.classList.toggle('nav-pending', el.getAttribute('data-nav') === key);
+            });
+            if (pendingTimer) clearTimeout(pendingTimer);
+            pendingTimer = setTimeout(clearPendingNav, 1800);
+        };
+
         var setActiveNav = function(key) {
             navLinks.forEach(function(el) {
                 el.classList.toggle('active', el.getAttribute('data-nav') === key);
             });
+            if (pendingKey && key === pendingKey) {
+                clearPendingNav();
+            }
         };
 
         var hashToKey = function(hash) {
@@ -279,16 +313,14 @@ if (typeof logoutUser !== 'function') {
         };
 
         if (window.location.hash) {
-            setActiveNav(hashToKey(window.location.hash));
-            manualNavLockUntil = Date.now() + 900;
+            setPendingNav(hashToKey(window.location.hash));
         }
 
         navLinks.forEach(function(link) {
             link.addEventListener('click', function(e) {
                 var key = link.getAttribute('data-nav');
                 if (key) {
-                    setActiveNav(key);
-                    manualNavLockUntil = Date.now() + 900;
+                    setPendingNav(key);
                     if (key === 'home' && document.getElementById('hero-top')) {
                         e.preventDefault();
                         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -301,12 +333,14 @@ if (typeof logoutUser !== 'function') {
         });
 
         window.addEventListener('hashchange', function() {
-            setActiveNav(hashToKey(window.location.hash));
-            manualNavLockUntil = Date.now() + 900;
+            setPendingNav(hashToKey(window.location.hash));
         });
 
         window.addEventListener('scroll', function() {
-            if (Date.now() < manualNavLockUntil) return;
+            if (pendingKey) {
+                if (pendingTimer) clearTimeout(pendingTimer);
+                pendingTimer = setTimeout(clearPendingNav, 300);
+            }
             var scrollY = window.scrollY;
             var winH = window.innerHeight;
             var docH = document.documentElement.scrollHeight;
@@ -316,9 +350,10 @@ if (typeof logoutUser !== 'function') {
             var headerH = (document.getElementById('site-header') || {}).offsetHeight || 74;
 
             if (footerEl && (scrollY + winH >= docH - 60 || footerEl.getBoundingClientRect().top <= winH * 0.55)) {
-                var currentActive = document.querySelector('.header-nav-link.active');
-                var curKey = currentActive ? currentActive.getAttribute('data-nav') : '';
-                if (curKey !== 'about' && curKey !== 'contact') {
+                var curKey = getActiveKey();
+                if (pendingKey === 'about') {
+                    setActiveNav('about');
+                } else if (curKey !== 'about' && curKey !== 'contact') {
                     setActiveNav('contact');
                 }
                 return;
