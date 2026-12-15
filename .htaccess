@@ -1,4 +1,4 @@
-Options -Indexes
+Options -Indexes -MultiViews
 Options +FollowSymLinks
 
 # ─── PHP error handling ───────────────────────────────────────
@@ -17,8 +17,10 @@ php_flag display_errors Off
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Force HTTPS (uncomment on Render / production)
+    # Force HTTPS in production (skip localhost / 127.0.0.1)
+    RewriteCond %{HTTPS} !=on
     RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
     # Block direct access to includes
@@ -28,12 +30,12 @@ php_flag display_errors Off
 
     # Redirect GET /index.php -> / and /page.php -> /page (skip /api/ so API calls never break)
     RewriteCond %{REQUEST_METHOD} ^GET$ [NC]
-    RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
-    RewriteRule ^ / [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L]
 
     RewriteCond %{REQUEST_METHOD} ^GET$ [NC]
     RewriteCond %{THE_REQUEST} \s/+([^.\s]+)\.php[\s?] [NC]
-    RewriteCond %{REQUEST_URI} !^/api/ [NC]
+    RewriteCond %{REQUEST_URI} !(^|/)api/ [NC]
     RewriteRule ^ /%1 [R=301,L]
 
     # Internally serve /page as /page.php when the file exists

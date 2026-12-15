@@ -1,4 +1,31 @@
 <?php
+$requestPath = (string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+$baseDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
+if ($baseDir !== '' && str_starts_with($requestPath, $baseDir)) {
+    $requestPath = substr($requestPath, strlen($baseDir));
+}
+$requestPath = trim($requestPath, '/');
+
+if ($requestPath !== '' && $requestPath !== 'index.php') {
+    if (preg_match('#^(includes|docker|database)(/|$)#i', $requestPath)) {
+        http_response_code(403);
+        exit('Forbidden');
+    }
+    $rootDir = realpath(__DIR__);
+    $targetPhp = realpath(__DIR__ . '/' . $requestPath . '.php');
+    $targetScriptName = ($baseDir !== '' ? $baseDir : '') . '/' . $requestPath . '.php';
+    if ($targetPhp === false && is_dir(__DIR__ . '/' . $requestPath)) {
+        $targetPhp = realpath(__DIR__ . '/' . $requestPath . '/index.php');
+        $targetScriptName = ($baseDir !== '' ? $baseDir : '') . '/' . $requestPath . '/index.php';
+    }
+    if ($targetPhp !== false && $rootDir !== false && str_starts_with($targetPhp, $rootDir . DIRECTORY_SEPARATOR) && is_file($targetPhp)) {
+        $_SERVER['SCRIPT_FILENAME'] = $targetPhp;
+        $_SERVER['SCRIPT_NAME'] = $targetScriptName;
+        require $targetPhp;
+        exit;
+    }
+}
+
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/auth_check.php';
 require_once __DIR__ . '/includes/functions.php';

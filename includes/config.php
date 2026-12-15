@@ -5,11 +5,18 @@
 // ============================================================
 
 // ─── Database (set these in Render Dashboard → Environment) ──
-define('DB_CONNECTION', getenv('DB_CONNECTION') ?: 'sqlite'); // 'sqlite' or 'mysql'
+// define('DB_CONNECTION', getenv('DB_CONNECTION') ?: 'sqlite'); // 'sqlite' or 'mysql'
+// define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+// define('DB_NAME', getenv('DB_NAME') ?: 'klubb10');
+// define('DB_USER', getenv('DB_USER') ?: 'root');
+// define('DB_PASS', getenv('DB_PASS') ?: (getenv('DB_PASSWORD') ?: ''));
+// define('DB_PORT', intval(getenv('DB_PORT') ?: 3306));
+// ─── Database (set these in Render Dashboard → Environment) ──
+define('DB_CONNECTION', getenv('DB_CONNECTION') ?: 'mysql'); // 'sqlite' or 'mysql'
 define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
-define('DB_NAME', getenv('DB_NAME') ?: 'klubb10');
-define('DB_USER', getenv('DB_USER') ?: 'root');
-define('DB_PASS', getenv('DB_PASS') ?: (getenv('DB_PASSWORD') ?: ''));
+define('DB_NAME', getenv('DB_NAME') ?: 'october2026_foodorder');
+define('DB_USER', getenv('DB_USER') ?: 'october2026_foodorderdb');
+define('DB_PASS', getenv('DB_PASS') ?: (getenv('DB_PASSWORD') ?: 'october2026_foodorder@123'));
 define('DB_PORT', intval(getenv('DB_PORT') ?: 3306));
 
 // ─── Site Settings ────────────────────────────────────────────
